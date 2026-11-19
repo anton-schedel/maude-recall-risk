@@ -1,0 +1,20 @@
+# secrets and local tooling
+.env
+.venv/
+.pytest_cache/
+__pycache__/
+.DS_Store
+.claude/
+.superpowers/
+
+# data: public FDA downloads (rebuilt by scripts/freeze) and run outputs; only the small profile summaries are tracked
+data/*
+!data/profile/
+
+# personal data of possible interview partners
+reports/
+research_notes/
+
+# notes, logs, meeting overviews and the bibliography stay local
+docs/
+firstdraft.pptx

@@ -1,0 +1,385 @@
+{
+ "snapshot_date": "2026-08-30",
+ "udi_by_year": {
+  "2014": {
+   "n": 200,
+   "udi_di": 0.0,
+   "udi_public": 0.0
+  },
+  "2015": {
+   "n": 200,
+   "udi_di": 0.0,
+   "udi_public": 0.0
+  },
+  "2016": {
+   "n": 200,
+   "udi_di": 0.06,
+   "udi_public": 0.06
+  },
+  "2017": {
+   "n": 200,
+   "udi_di": 0.33,
+   "udi_public": 0.33
+  },
+  "2018": {
+   "n": 200,
+   "udi_di": 0.38,
+   "udi_public": 0.385
+  },
+  "2019": {
+   "n": 200,
+   "udi_di": 0.66,
+   "udi_public": 0.66
+  },
+  "2020": {
+   "n": 200,
+   "udi_di": 0.86,
+   "udi_public": 0.86
+  },
+  "2021": {
+   "n": 200,
+   "udi_di": 0.595,
+   "udi_public": 0.595
+  },
+  "2022": {
+   "n": 200,
+   "udi_di": 0.93,
+   "udi_public": 0.93
+  },
+  "2023": {
+   "n": 200,
+   "udi_di": 0.52,
+   "udi_public": 0.52
+  },
+  "2024": {
+   "n": 200,
+   "udi_di": 0.865,
+   "udi_public": 0.87
+  },
+  "2025": {
+   "n": 200,
+   "udi_di": 0.675,
+   "udi_public": 0.68
+  },
+  "2026": {
+   "n": 200,
+   "udi_di": 0.875,
+   "udi_public": 0.875
+  }
+ },
+ "event_fields": {
+  "adverse_event_flag": 0.997,
+  "date_added": 1.0,
+  "date_changed": 1.0,
+  "date_facility_aware": 0.222,
+  "date_manufacturer_received": 0.747,
+  "date_of_event": 0.855,
+  "date_received": 1.0,
+  "date_report": 0.98,
+  "date_report_to_fda": 0.005,
+  "date_report_to_manufacturer": 0.148,
+  "device[].brand_name": 0.99,
+  "device[].catalog_number": 0.852,
+  "device[].combination_product_flag": 0.998,
+  "device[].date_received": 0.998,
+  "device[].date_removed_year": 0.313,
+  "device[].date_returned_to_manufacturer": 0.395,
+  "device[].device_age_text": 0.588,
+  "device[].device_availability": 0.998,
+  "device[].device_evaluated_by_manufacturer": 0.473,
+  "device[].device_operator": 0.957,
+  "device[].device_report_product_code": 0.998,
+  "device[].device_sequence_number": 0.998,
+  "device[].expiration_date_of_device": 0.375,
+  "device[].generic_name": 0.997,
+  "device[].implant_date_year": 0.437,
+  "device[].lot_number": 0.685,
+  "device[].manufacturer_d_address_1": 0.958,
+  "device[].manufacturer_d_address_2": 0.113,
+  "device[].manufacturer_d_city": 0.972,
+  "device[].manufacturer_d_country": 0.91,
+  "device[].manufacturer_d_name": 0.998,
+  "device[].manufacturer_d_postal_code": 0.907,
+  "device[].manufacturer_d_state": 0.603,
+  "device[].manufacturer_d_zip_code": 0.907,
+  "device[].manufacturer_d_zip_code_ext": 0.138,
+  "device[].model_number": 0.538,
+  "device[].openfda.device_class": 0.997,
+  "device[].openfda.device_name": 0.997,
+  "device[].openfda.fei_number": 0.005,
+  "device[].openfda.medical_specialty_description": 0.997,
+  "device[].openfda.registration_number": 0.005,
+  "device[].openfda.regulation_number": 0.757,
+  "device[].other_id_number": 0.03,
+  "device[].serviced_by_3rd_party_flag": 0.417,
+  "device[].udi_di": 0.622,
+  "device[].udi_public": 0.625,
+  "device_date_of_manufacturer": 0.277,
+  "event_location": 0.685,
+  "event_type": 1.0,
+  "health_professional": 0.375,
+  "initial_report_to_fda": 0.375,
+  "manufacturer_contact_address_1": 0.318,
+  "manufacturer_contact_address_2": 0.062,
+  "manufacturer_contact_area_code": 0.295,
+  "manufacturer_contact_city": 0.343,
+  "manufacturer_contact_country": 0.32,
+  "manufacturer_contact_exchange": 0.295,
+  "manufacturer_contact_f_name": 0.362,
+  "manufacturer_contact_l_name": 0.362,
+  "manufacturer_contact_pcity": 0.295,
+  "manufacturer_contact_pcountry": 0.003,
+  "manufacturer_contact_phone_number": 0.295,
+  "manufacturer_contact_plocal": 0.295,
+  "manufacturer_contact_postal_code": 0.332,
+  "manufacturer_contact_state": 0.323,
+  "manufacturer_contact_t_name": 0.2,
+  "manufacturer_contact_zip_code": 0.332,
+  "manufacturer_contact_zip_ext": 0.015,
+  "manufacturer_g1_address_1": 0.33,
+  "manufacturer_g1_address_2": 0.032,
+  "manufacturer_g1_city": 0.328,
+  "manufacturer_g1_country": 0.307,
+  "manufacturer_g1_name": 0.332,
+  "manufacturer_g1_postal_code": 0.277,
+  "manufacturer_g1_state": 0.202,
+  "manufacturer_g1_zip_code": 0.277,
+  "manufacturer_g1_zip_code_ext": 0.033,
+  "manufacturer_link_flag": 1.0,
+  "mdr_report_key": 1.0,
+  "mdr_text[].mdr_text_key": 1.0,
+  "mdr_text[].patient_sequence_number": 1.0,
+  "mdr_text[].text": 1.0,
+  "mdr_text[].text_type_code": 1.0,
+  "mfr_report_type": 0.598,
+  "noe_summarized": 1.0,
+  "patient[].date_received": 1.0,
+  "patient[].patient_age": 0.522,
+  "patient[].patient_ethnicity": 0.032,
+  "patient[].patient_problems": 1.0,
+  "patient[].patient_race": 0.007,
+  "patient[].patient_sequence_number": 1.0,
+  "patient[].patient_sex": 0.508,
+  "patient[].patient_weight": 0.123,
+  "patient[].sequence_number_outcome": 1.0,
+  "patient[].sequence_number_treatment": 1.0,
+  "pma_pmn_number": 0.693,
+  "previous_use_code": 0.478,
+  "product_problem_flag": 1.0,
+  "product_problems": 1.0,
+  "remedial_action": 1.0,
+  "removal_correction_number": 0.012,
+  "report_date": 0.148,
+  "report_number": 1.0,
+  "report_source_code": 1.0,
+  "report_to_fda": 0.415,
+  "reporter_country_code": 0.955,
+  "reporter_occupation_code": 1.0,
+  "reporter_state_code": 0.588,
+  "reprocessed_and_reused_flag": 0.97,
+  "single_use_flag": 0.445,
+  "source_type": 1.0,
+  "summary_report_flag": 1.0,
+  "suppl_dates_fda_received": 0.445,
+  "suppl_dates_mfr_received": 0.428,
+  "type_of_report": 1.0
+ },
+ "event_fields_n": 600,
+ "recall_fields": {
+  "action": 1.0,
+  "additional_info_contact": 0.717,
+  "address_1": 1.0,
+  "address_2": 0.167,
+  "cfres_id": 1.0,
+  "city": 1.0,
+  "code_info": 1.0,
+  "country": 0.197,
+  "distribution_pattern": 1.0,
+  "event_date_created": 0.307,
+  "event_date_initiated": 1.0,
+  "event_date_posted": 0.693,
+  "event_date_terminated": 0.603,
+  "firm_fei_number": 1.0,
+  "k_numbers": 0.693,
+  "openfda.device_class": 0.99,
+  "openfda.device_name": 0.99,
+  "openfda.fei_number": 0.99,
+  "openfda.k_number": 0.907,
+  "openfda.medical_specialty_description": 0.99,
+  "openfda.pma_number": 0.077,
+  "openfda.registration_number": 0.99,
+  "openfda.regulation_number": 0.93,
+  "pma_numbers": 0.037,
+  "postal_code": 0.8,
+  "product_code": 0.99,
+  "product_description": 1.0,
+  "product_quantity": 0.977,
+  "product_res_number": 1.0,
+  "reason_for_recall": 1.0,
+  "recall_status": 1.0,
+  "recalling_firm": 1.0,
+  "res_event_number": 1.0,
+  "root_cause_description": 1.0,
+  "state": 0.927
+ },
+ "recall_fields_n": 300,
+ "enforcement_fields": {
+  "address_1": 1.0,
+  "address_2": 0.127,
+  "center_classification_date": 1.0,
+  "city": 1.0,
+  "classification": 1.0,
+  "code_info": 0.997,
+  "country": 1.0,
+  "distribution_pattern": 1.0,
+  "event_id": 1.0,
+  "initial_firm_notification": 0.99,
+  "more_code_info": 0.04,
+  "postal_code": 0.883,
+  "product_description": 1.0,
+  "product_quantity": 0.947,
+  "product_type": 1.0,
+  "reason_for_recall": 0.993,
+  "recall_initiation_date": 1.0,
+  "recall_number": 1.0,
+  "recalling_firm": 1.0,
+  "report_date": 1.0,
+  "state": 0.883,
+  "status": 1.0,
+  "termination_date": 0.657,
+  "voluntary_mandated": 1.0
+ },
+ "enforcement_fields_n": 300,
+ "event_top_codes_raw": [
+  {
+   "term": "DZE",
+   "count": 3864627
+  },
+  {
+   "term": "QBJ",
+   "count": 2174195
+  },
+  {
+   "term": "FRN",
+   "count": 1827009
+  },
+  {
+   "term": "QFG",
+   "count": 1260826
+  },
+  {
+   "term": "OYC",
+   "count": 890539
+  },
+  {
+   "term": "OZP",
+   "count": 885752
+  },
+  {
+   "term": "LZG",
+   "count": 539077
+  },
+  {
+   "term": "OZO",
+   "count": 439398
+  },
+  {
+   "term": "NBW",
+   "count": 431358
+  },
+  {
+   "term": "LWS",
+   "count": 379353
+  }
+ ],
+ "code_table": {
+  "DZE": {
+   "device_name": "Implant, Endosseous, Root-Form",
+   "specialty": "Dental",
+   "device_class": "2",
+   "regulation": "872.3640",
+   "event_reports": 3864627,
+   "recalls": 211
+  },
+  "QBJ": {
+   "device_name": "Integrated Continuous Glucose Monitoring System, Factory Calibrated",
+   "specialty": "Clinical Chemistry",
+   "device_class": "2",
+   "regulation": "862.1355",
+   "event_reports": 2174195,
+   "recalls": 23
+  },
+  "FRN": {
+   "device_name": "Pump, Infusion",
+   "specialty": "General Hospital",
+   "device_class": "2",
+   "regulation": "880.5725",
+   "event_reports": 1827009,
+   "recalls": 718
+  },
+  "QFG": {
+   "device_name": "Alternate Controller Enabled Insulin Infusion Pump",
+   "specialty": "Clinical Chemistry",
+   "device_class": "2",
+   "regulation": "880.5730",
+   "event_reports": 1260826,
+   "recalls": 21
+  },
+  "OYC": {
+   "device_name": "Pump, Infusion, Insulin, To Be Used With Invasive Glucose Sensor",
+   "specialty": "Unknown",
+   "device_class": "3",
+   "regulation": "",
+   "event_reports": 890539,
+   "recalls": 34
+  },
+  "OZP": {
+   "device_name": "Automated Insulin Dosing Device System, Single Hormonal Control",
+   "specialty": "Unknown",
+   "device_class": "3",
+   "regulation": "",
+   "event_reports": 885752,
+   "recalls": 23
+  },
+  "FPA": {
+   "device_name": "Set, Administration, Intravascular",
+   "specialty": "General Hospital",
+   "device_class": "2",
+   "regulation": "880.5440",
+   "event_reports": 309978,
+   "recalls": 1084
+  },
+  "LRO": {
+   "device_name": "General Surgery Tray",
+   "specialty": "General, Plastic Surgery",
+   "device_class": "2",
+   "regulation": "878.4370",
+   "event_reports": 20596,
+   "recalls": 1054
+  },
+  "JWH": {
+   "device_name": "Prosthesis, Knee, Patellofemorotibial, Semi-Constrained, Cemented, Polymer/Metal/Polymer",
+   "specialty": "Orthopedic",
+   "device_class": "2",
+   "regulation": "888.3560",
+   "event_reports": 157471,
+   "recalls": 983
+  },
+  "JAK": {
+   "device_name": "System, X-Ray, Tomography, Computed",
+   "specialty": "Radiology",
+   "device_class": "2",
+   "regulation": "892.1750",
+   "event_reports": 5243,
+   "recalls": 861
+  },
+  "LNH": {
+   "device_name": "System, Nuclear Magnetic Resonance Imaging",
+   "specialty": "Radiology",
+   "device_class": "2",
+   "regulation": "892.1000",
+   "event_reports": 4713,
+   "recalls": 699
+  }
+ }
+}

@@ -1,0 +1,1384 @@
+{
+ "snapshot_date": "2026-08-30",
+ "event": {
+  "adverse_event_flag": {
+   "n_buckets": 4,
+   "top": [
+    [
+     "N",
+     15974319
+    ],
+    [
+     "Y",
+     9684606
+    ],
+    [
+     "",
+     51596
+    ],
+    [
+     "*",
+     948
+    ]
+   ]
+  },
+  "device.combination_product_flag": {
+   "n_buckets": 0,
+   "top": [],
+   "note": "not countable"
+  },
+  "device.device_availability": {
+   "n_buckets": 10,
+   "top": [
+    [
+     "No",
+     13908230
+    ],
+    [
+     "Device was returned to manufacturer",
+     8204480
+    ],
+    [
+     "Yes",
+     2737269
+    ],
+    [
+     "No answer provided",
+     780237
+    ],
+    [
+     "",
+     74259
+    ],
+    [
+     "I",
+     1751
+    ]
+   ]
+  },
+  "device.device_evaluated_by_manufacturer": {
+   "n_buckets": 7,
+   "top": [
+    [
+     "",
+     9580222
+    ],
+    [
+     "Y",
+     5535876
+    ],
+    [
+     "N",
+     4345181
+    ],
+    [
+     "R",
+     4031410
+    ],
+    [
+     "*",
+     2204279
+    ],
+    [
+     "I",
+     977
+    ]
+   ]
+  },
+  "device.device_operator": {
+   "n_buckets": 48,
+   "top": [
+    [
+     "HEALTH PROFESSIONAL",
+     12019225
+    ],
+    [
+     "LAY USER/PATIENT",
+     9497932
+    ],
+    [
+     "OTHER",
+     1727739
+    ],
+    [
+     "",
+     1121804
+    ],
+    [
+     "0",
+     518421
+    ],
+    [
+     "I",
+     307725
+    ]
+   ]
+  },
+  "device.device_report_product_code": {
+   "n_buckets": 1000,
+   "top": [
+    [
+     "DZE",
+     3864627
+    ],
+    [
+     "QBJ",
+     2174195
+    ],
+    [
+     "FRN",
+     1827009
+    ],
+    [
+     "QFG",
+     1260826
+    ],
+    [
+     "OYC",
+     890539
+    ],
+    [
+     "OZP",
+     885752
+    ]
+   ]
+  },
+  "device.manufacturer_d_country": {
+   "n_buckets": 160,
+   "top": [
+    [
+     "US",
+     16481945
+    ],
+    [
+     "",
+     2086522
+    ],
+    [
+     "SZ",
+     1533081
+    ],
+    [
+     "SW",
+     1384783
+    ],
+    [
+     "*",
+     691491
+    ],
+    [
+     "GM",
+     530788
+    ]
+   ]
+  },
+  "device.manufacturer_d_state": {
+   "n_buckets": 67,
+   "top": [
+    [
+     "",
+     8903443
+    ],
+    [
+     "CA",
+     8307966
+    ],
+    [
+     "PR",
+     1702494
+    ],
+    [
+     "MA",
+     962603
+    ],
+    [
+     "PA",
+     906458
+    ],
+    [
+     "IN",
+     768756
+    ]
+   ]
+  },
+  "device.openfda.device_class": {
+   "n_buckets": 6,
+   "top": [
+    [
+     "2",
+     16784939
+    ],
+    [
+     "3",
+     7762446
+    ],
+    [
+     "1",
+     963288
+    ],
+    [
+     "U",
+     89575
+    ],
+    [
+     "N",
+     56513
+    ],
+    [
+     "f",
+     20541
+    ]
+   ]
+  },
+  "device.openfda.medical_specialty_description": {
+   "n_buckets": 21,
+   "top": [
+    [
+     "Unknown",
+     6315359
+    ],
+    [
+     "Clinical Chemistry",
+     4402611
+    ],
+    [
+     "Dental",
+     3965981
+    ],
+    [
+     "General Hospital",
+     3267332
+    ],
+    [
+     "Cardiovascular",
+     1505479
+    ],
+    [
+     "General, Plastic Surgery",
+     1419044
+    ]
+   ]
+  },
+  "device.openfda.regulation_number": {
+   "n_buckets": 1000,
+   "top": [
+    [
+     "",
+     6315359
+    ],
+    [
+     "872.3640",
+     3865052
+    ],
+    [
+     "880.5725",
+     2455293
+    ],
+    [
+     "862.1355",
+     2343104
+    ],
+    [
+     "880.5730",
+     1260826
+    ],
+    [
+     "862.1345",
+     550843
+    ]
+   ]
+  },
+  "device.other_id_number": {
+   "n_buckets": 1000,
+   "top": [
+    [
+     "",
+     22928277
+    ],
+    [
+     "NA",
+     1400489
+    ],
+    [
+     "*",
+     215624
+    ],
+    [
+     "N/A",
+     94196
+    ],
+    [
+     "ASKU",
+     74060
+    ],
+    [
+     "1-1960Z86",
+     63265
+    ]
+   ]
+  },
+  "device.serviced_by_3rd_party_flag": {
+   "n_buckets": 0,
+   "top": [],
+   "note": "not countable"
+  },
+  "event_location": {
+   "n_buckets": 59,
+   "top": [
+    [
+     "",
+     15267084
+    ],
+    [
+     "I",
+     6895321
+    ],
+    [
+     "OTHER",
+     1710090
+    ],
+    [
+     "HOSPITAL",
+     739954
+    ],
+    [
+     "OUTPATIENT TREATMENT FACILITY",
+     711373
+    ],
+    [
+     "NOT APPLICABLE",
+     115376
+    ]
+   ]
+  },
+  "event_type": {
+   "n_buckets": 6,
+   "top": [
+    [
+     "Malfunction",
+     15975902
+    ],
+    [
+     "Injury",
+     9346364
+    ],
+    [
+     "Death",
+     229717
+    ],
+    [
+     "Other",
+     102004
+    ],
+    [
+     "",
+     56487
+    ],
+    [
+     "No answer provided",
+     995
+    ]
+   ]
+  },
+  "health_professional": {
+   "n_buckets": 6,
+   "top": [
+    [
+     "",
+     17921121
+    ],
+    [
+     "Y",
+     6054240
+    ],
+    [
+     "N",
+     1702257
+    ],
+    [
+     "*",
+     32428
+    ],
+    [
+     "I",
+     1422
+    ],
+    [
+     "U",
+     1
+    ]
+   ]
+  },
+  "initial_report_to_fda": {
+   "n_buckets": 6,
+   "top": [
+    [
+     "",
+     16627861
+    ],
+    [
+     "No",
+     8029505
+    ],
+    [
+     "Yes",
+     1020591
+    ],
+    [
+     "Unknown",
+     30700
+    ],
+    [
+     "I",
+     1601
+    ],
+    [
+     "No answer provided",
+     1211
+    ]
+   ]
+  },
+  "manufacturer_g1_country": {
+   "n_buckets": 109,
+   "top": [
+    [
+     "",
+     16956921
+    ],
+    [
+     "US",
+     4640646
+    ],
+    [
+     "SZ",
+     885573
+    ],
+    [
+     "*",
+     625596
+    ],
+    [
+     "SW",
+     559416
+    ],
+    [
+     "GM",
+     360282
+    ]
+   ]
+  },
+  "manufacturer_g1_state": {
+   "n_buckets": 58,
+   "top": [
+    [
+     "",
+     20964458
+    ],
+    [
+     "CA",
+     2054661
+    ],
+    [
+     "PR",
+     652833
+    ],
+    [
+     "PA",
+     431194
+    ],
+    [
+     "MA",
+     378233
+    ],
+    [
+     "TX",
+     174943
+    ]
+   ]
+  },
+  "manufacturer_link_flag": {
+   "n_buckets": 2,
+   "top": [
+    [
+     "Y",
+     24407423
+    ],
+    [
+     "N",
+     1304046
+    ]
+   ]
+  },
+  "mfr_report_type": {
+   "n_buckets": 0,
+   "top": [],
+   "note": "not countable"
+  },
+  "noe_summarized": {
+   "n_buckets": 503,
+   "top": [
+    [
+     "1",
+     25636972
+    ],
+    [
+     "0",
+     51786
+    ],
+    [
+     "2",
+     5069
+    ],
+    [
+     "3",
+     2916
+    ],
+    [
+     "4",
+     1995
+    ],
+    [
+     "123",
+     1548
+    ]
+   ]
+  },
+  "patient.patient_age": {
+   "n_buckets": 1000,
+   "top": [
+    [
+     "",
+     8364663
+    ],
+    [
+     "NA",
+     3439227
+    ],
+    [
+     "65 YR",
+     290109
+    ],
+    [
+     "UNKNOWN",
+     283260
+    ],
+    [
+     "60 YR",
+     281272
+    ],
+    [
+     "62 YR",
+     271097
+    ]
+   ]
+  },
+  "patient.patient_problems": {
+   "n_buckets": 1000,
+   "top": [
+    [
+     "No Clinical Signs, Symptoms or Conditions",
+     9294992
+    ],
+    [
+     "No Consequences Or Impact To Patient",
+     2928618
+    ],
+    [
+     "No Known Impact Or Consequence To Patient",
+     2614376
+    ],
+    [
+     "Failure of Implant",
+     1858957
+    ],
+    [
+     "Insufficient Information",
+     1210230
+    ],
+    [
+     "Pain",
+     1125098
+    ]
+   ]
+  },
+  "patient.patient_race": {
+   "n_buckets": 46,
+   "top": [
+    [
+     "",
+     25297064
+    ],
+    [
+     "White",
+     189532
+    ],
+    [
+     "Black Or African American",
+     26784
+    ],
+    [
+     "Asian",
+     21323
+    ],
+    [
+     "American Indian Or Alaskan Native",
+     1967
+    ],
+    [
+     "Native Hawaiian Or Other Pacific Islander",
+     853
+    ]
+   ]
+  },
+  "patient.patient_sex": {
+   "n_buckets": 5,
+   "top": [
+    [
+     "",
+     11961577
+    ],
+    [
+     "Unknown",
+     6058915
+    ],
+    [
+     "Male",
+     4096109
+    ],
+    [
+     "Female",
+     3361286
+    ],
+    [
+     "Prefer Not To Disclose",
+     60580
+    ]
+   ]
+  },
+  "patient.patient_weight": {
+   "n_buckets": 1000,
+   "top": [
+    [
+     "",
+     21250147
+    ],
+    [
+     "68",
+     70554
+    ],
+    [
+     "68 KG",
+     67090
+    ],
+    [
+     "73",
+     66475
+    ],
+    [
+     "73 KG",
+     65562
+    ],
+    [
+     "82",
+     62798
+    ]
+   ]
+  },
+  "pma_pmn_number": {
+   "n_buckets": 0,
+   "top": [],
+   "note": "not countable"
+  },
+  "previous_use_code": {
+   "n_buckets": 7,
+   "top": [
+    [
+     "",
+     12821170
+    ],
+    [
+     "I",
+     6746533
+    ],
+    [
+     "U",
+     2534547
+    ],
+    [
+     "R",
+     1983344
+    ],
+    [
+     "A",
+     1575291
+    ],
+    [
+     "*",
+     33155
+    ]
+   ]
+  },
+  "product_problem_flag": {
+   "n_buckets": 4,
+   "top": [
+    [
+     "Y",
+     17964789
+    ],
+    [
+     "N",
+     7662080
+    ],
+    [
+     "*",
+     46455
+    ],
+    [
+     "",
+     38145
+    ]
+   ]
+  },
+  "product_problems": {
+   "n_buckets": 885,
+   "top": [
+    [
+     "Failure to Osseointegrate",
+     2428256
+    ],
+    [
+     "Adverse Event Without Identified Device or Use Problem",
+     1914301
+    ],
+    [
+     "Break",
+     1208933
+    ],
+    [
+     "Wireless Communication Problem",
+     1137797
+    ],
+    [
+     "Device Displays Incorrect Message",
+     996197
+    ],
+    [
+     "Crack",
+     897539
+    ]
+   ]
+  },
+  "remedial_action": {
+   "n_buckets": 13,
+   "top": [
+    [
+     "",
+     22216517
+    ],
+    [
+     "Recall",
+     2268327
+    ],
+    [
+     "Other",
+     727609
+    ],
+    [
+     "Notification",
+     237763
+    ],
+    [
+     "Replace",
+     209969
+    ],
+    [
+     "Repair",
+     163050
+    ]
+   ]
+  },
+  "removal_correction_number": {
+   "n_buckets": 1000,
+   "top": [
+    [
+     "",
+     21892665
+    ],
+    [
+     "NA",
+     1122199
+    ],
+    [
+     "Z-1768-2019",
+     408617
+    ],
+    [
+     "N/A",
+     245497
+    ],
+    [
+     "Z-0026-2018",
+     233413
+    ],
+    [
+     "Z-1974-2021",
+     173002
+    ]
+   ]
+  },
+  "report_source_code": {
+   "n_buckets": 4,
+   "top": [
+    [
+     "Manufacturer report",
+     24405422
+    ],
+    [
+     "Distributor report",
+     928480
+    ],
+    [
+     "Voluntary report",
+     224726
+    ],
+    [
+     "User Facility report",
+     152841
+    ]
+   ]
+  },
+  "report_to_fda": {
+   "n_buckets": 7,
+   "top": [
+    [
+     "",
+     13357037
+    ],
+    [
+     "N",
+     5188239
+    ],
+    [
+     "*",
+     5015016
+    ],
+    [
+     "Y",
+     1992146
+    ],
+    [
+     "I",
+     72675
+    ],
+    [
+     "A",
+     69623
+    ]
+   ]
+  },
+  "reporter_country_code": {
+   "n_buckets": 0,
+   "top": [],
+   "note": "not countable"
+  },
+  "reporter_occupation_code": {
+   "n_buckets": 94,
+   "top": [
+    [
+     "OTHER",
+     8769480
+    ],
+    [
+     "DENTIST",
+     3761869
+    ],
+    [
+     "003",
+     3615026
+    ],
+    [
+     "PHYSICIAN",
+     3329139
+    ],
+    [
+     "OTHER HEALTH CARE PROFESSIONAL",
+     2172170
+    ],
+    [
+     "PATIENT",
+     1020923
+    ]
+   ]
+  },
+  "reporter_state_code": {
+   "n_buckets": 0,
+   "top": [],
+   "note": "not countable"
+  },
+  "reprocessed_and_reused_flag": {
+   "n_buckets": 5,
+   "top": [
+    [
+     "N",
+     23737575
+    ],
+    [
+     "",
+     1444382
+    ],
+    [
+     "I",
+     326278
+    ],
+    [
+     "Y",
+     200934
+    ],
+    [
+     "*",
+     2300
+    ]
+   ]
+  },
+  "single_use_flag": {
+   "n_buckets": 5,
+   "top": [
+    [
+     "",
+     12865797
+    ],
+    [
+     "Y",
+     6562127
+    ],
+    [
+     "N",
+     6273594
+    ],
+    [
+     "*",
+     8119
+    ],
+    [
+     "I",
+     1832
+    ]
+   ]
+  },
+  "source_type": {
+   "n_buckets": 83,
+   "top": [
+    [
+     "Health Professional",
+     6571076
+    ],
+    [
+     "Foreign",
+     5812774
+    ],
+    [
+     "Consumer",
+     5579459
+    ],
+    [
+     "Company representation",
+     4736123
+    ],
+    [
+     "CONSUMER",
+     2467942
+    ],
+    [
+     "Other",
+     2328269
+    ]
+   ]
+  },
+  "summary_report_flag": {
+   "n_buckets": 0,
+   "top": [],
+   "note": "not countable"
+  },
+  "type_of_report": {
+   "n_buckets": 3,
+   "top": [
+    [
+     "Initial submission",
+     25519556
+    ],
+    [
+     "Followup",
+     8365527
+    ],
+    [
+     "",
+     140190
+    ]
+   ]
+  }
+ },
+ "recall": {
+  "action": {
+   "n_buckets": 0,
+   "top": [],
+   "note": "not countable"
+  },
+  "country": {
+   "n_buckets": 40,
+   "top": [
+    [
+     "PR",
+     855
+    ],
+    [
+     "Germany",
+     474
+    ],
+    [
+     "United Kingdom",
+     390
+    ],
+    [
+     "Netherlands",
+     345
+    ],
+    [
+     "Switzerland",
+     316
+    ],
+    [
+     "Sweden",
+     303
+    ]
+   ]
+  },
+  "openfda.device_class": {
+   "n_buckets": 6,
+   "top": [
+    [
+     "2",
+     43652
+    ],
+    [
+     "1",
+     9735
+    ],
+    [
+     "3",
+     3680
+    ],
+    [
+     "U",
+     368
+    ],
+    [
+     "N",
+     306
+    ],
+    [
+     "f",
+     23
+    ]
+   ]
+  },
+  "openfda.medical_specialty_description": {
+   "n_buckets": 21,
+   "top": [
+    [
+     "Orthopedic",
+     7824
+    ],
+    [
+     "Cardiovascular",
+     6831
+    ],
+    [
+     "General, Plastic Surgery",
+     6726
+    ],
+    [
+     "Radiology",
+     6309
+    ],
+    [
+     "General Hospital",
+     6247
+    ],
+    [
+     "Gastroenterology, Urology",
+     4364
+    ]
+   ]
+  },
+  "openfda.regulation_number": {
+   "n_buckets": 1000,
+   "top": [
+    [
+     "",
+     3411
+    ],
+    [
+     "880.5440",
+     1535
+    ],
+    [
+     "878.4800",
+     1262
+    ],
+    [
+     "878.4370",
+     1217
+    ],
+    [
+     "876.1500",
+     1164
+    ],
+    [
+     "880.5725",
+     1084
+    ]
+   ]
+  },
+  "product_code": {
+   "n_buckets": 1000,
+   "top": [
+    [
+     "FPA",
+     1084
+    ],
+    [
+     "LRO",
+     1054
+    ],
+    [
+     "JWH",
+     983
+    ],
+    [
+     "JAK",
+     861
+    ],
+    [
+     "FRN",
+     718
+    ],
+    [
+     "LNH",
+     699
+    ]
+   ]
+  },
+  "recall_status": {
+   "n_buckets": 3,
+   "top": [
+    [
+     "Terminated",
+     44631
+    ],
+    [
+     "Open, Classified",
+     13974
+    ],
+    [
+     "Completed",
+     444
+    ]
+   ]
+  },
+  "root_cause_description": {
+   "n_buckets": 43,
+   "top": [
+    [
+     "Other",
+     8928
+    ],
+    [
+     "Device Design",
+     7642
+    ],
+    [
+     "Under Investigation by firm",
+     6848
+    ],
+    [
+     "Process control",
+     6516
+    ],
+    [
+     "Nonconforming Material/Component",
+     5899
+    ],
+    [
+     "Software design",
+     3463
+    ]
+   ]
+  },
+  "state": {
+   "n_buckets": 115,
+   "top": [
+    [
+     "CA",
+     7260
+    ],
+    [
+     "MA",
+     5012
+    ],
+    [
+     "IN",
+     4967
+    ],
+    [
+     "IL",
+     4249
+    ],
+    [
+     "PA",
+     3917
+    ],
+    [
+     "NJ",
+     3165
+    ]
+   ]
+  }
+ },
+ "enforcement": {
+  "classification": {
+   "n_buckets": 4,
+   "top": [
+    [
+     "Class II",
+     35141
+    ],
+    [
+     "Class I",
+     3625
+    ],
+    [
+     "Class III",
+     1027
+    ],
+    [
+     "Not Yet Classified",
+     1
+    ]
+   ]
+  },
+  "country": {
+   "n_buckets": 40,
+   "top": [
+    [
+     "United States",
+     36068
+    ],
+    [
+     "Germany",
+     445
+    ],
+    [
+     "Netherlands",
+     338
+    ],
+    [
+     "United Kingdom",
+     335
+    ],
+    [
+     "Switzerland",
+     311
+    ],
+    [
+     "Sweden",
+     289
+    ]
+   ]
+  },
+  "initial_firm_notification": {
+   "n_buckets": 10,
+   "top": [
+    [
+     "Letter",
+     30231
+    ],
+    [
+     "E-Mail",
+     4509
+    ],
+    [
+     "Two or more of the following: Email, Fax, Letter, Press Release, Telephone, Visit",
+     3029
+    ],
+    [
+     "Telephone",
+     622
+    ],
+    [
+     "N/A",
+     502
+    ],
+    [
+     "",
+     402
+    ]
+   ]
+  },
+  "product_type": {
+   "n_buckets": 1,
+   "top": [
+    [
+     "Devices",
+     39794
+    ]
+   ]
+  },
+  "state": {
+   "n_buckets": 53,
+   "top": [
+    [
+     "CA",
+     4646
+    ],
+    [
+     "MA",
+     3484
+    ],
+    [
+     "IL",
+     3244
+    ],
+    [
+     "PA",
+     2963
+    ],
+    [
+     "IN",
+     2560
+    ],
+    [
+     "N/A",
+     2078
+    ]
+   ]
+  },
+  "status": {
+   "n_buckets": 3,
+   "top": [
+    [
+     "Terminated",
+     25319
+    ],
+    [
+     "Ongoing",
+     13856
+    ],
+    [
+     "Completed",
+     619
+    ]
+   ]
+  }
+ },
+ "api_calls": 72
+}

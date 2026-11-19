@@ -1,0 +1,7799 @@
+{
+ "snapshot_date": "2026-08-30",
+ "note": "counts via openFDA API; no API key; MAUDE updates weekly",
+ "totals": {
+  "event": 25711469,
+  "recall": 59049,
+  "enforcement": 39794
+ },
+ "date_bounds": {
+  "device/event": {
+   "field": "date_received",
+   "earliest": "19000923",
+   "latest": "20260731"
+  },
+  "device/recall": {
+   "field": "event_date_initiated",
+   "earliest": "0010-08-17",
+   "latest": "2026-08-18"
+  },
+  "device/enforcement": {
+   "field": "recall_initiation_date",
+   "earliest": "19301211",
+   "latest": "20260717"
+  }
+ },
+ "event_per_year": {
+  "1991": 15,
+  "1992": 3099,
+  "1993": 4410,
+  "1994": 11272,
+  "1995": 9758,
+  "1996": 32789,
+  "1997": 77691,
+  "1998": 61652,
+  "1999": 52909,
+  "2000": 52569,
+  "2001": 58391,
+  "2002": 69598,
+  "2003": 77013,
+  "2004": 81817,
+  "2005": 98951,
+  "2006": 119670,
+  "2007": 171373,
+  "2008": 194481,
+  "2009": 241976,
+  "2010": 303313,
+  "2011": 445385,
+  "2012": 486324,
+  "2013": 679740,
+  "2014": 862116,
+  "2015": 861800,
+  "2016": 867447,
+  "2017": 936901,
+  "2018": 1048082,
+  "2019": 1328955,
+  "2020": 1564999,
+  "2021": 2028309,
+  "2022": 2945385,
+  "2023": 2339806,
+  "2024": 2627150,
+  "2025": 2888003,
+  "2026": 2078319
+ },
+ "recall_per_year": {
+  "2000": 13,
+  "2001": 15,
+  "2002": 238,
+  "2003": 1266,
+  "2004": 1607,
+  "2005": 1611,
+  "2006": 1540,
+  "2007": 1911,
+  "2008": 2554,
+  "2009": 2682,
+  "2010": 2984,
+  "2011": 2514,
+  "2012": 2196,
+  "2013": 2419,
+  "2014": 2729,
+  "2015": 2907,
+  "2016": 3029,
+  "2017": 3313,
+  "2018": 3013,
+  "2019": 3010,
+  "2020": 2602,
+  "2021": 2260,
+  "2022": 2276,
+  "2023": 2610,
+  "2024": 3277,
+  "2025": 2837,
+  "2026": 1613
+ },
+ "enforcement_per_year": {
+  "2004": 0,
+  "2005": 3,
+  "2006": 12,
+  "2007": 12,
+  "2008": 19,
+  "2009": 93,
+  "2010": 65,
+  "2011": 210,
+  "2012": 1550,
+  "2013": 2437,
+  "2014": 2729,
+  "2015": 2907,
+  "2016": 3029,
+  "2017": 3313,
+  "2018": 3013,
+  "2019": 3010,
+  "2020": 2602,
+  "2021": 2260,
+  "2022": 2276,
+  "2023": 2610,
+  "2024": 3278,
+  "2025": 2837,
+  "2026": 1528
+ },
+ "event_event_type": [
+  {
+   "term": "Malfunction",
+   "count": 15975902
+  },
+  {
+   "term": "Injury",
+   "count": 9346364
+  },
+  {
+   "term": "Death",
+   "count": 229717
+  },
+  {
+   "term": "Other",
+   "count": 102004
+  },
+  {
+   "term": "",
+   "count": 56487
+  },
+  {
+   "term": "No answer provided",
+   "count": 995
+  }
+ ],
+ "event_source_type": [
+  {
+   "term": "Health Professional",
+   "count": 6571076
+  },
+  {
+   "term": "Foreign",
+   "count": 5812774
+  },
+  {
+   "term": "Consumer",
+   "count": 5579459
+  },
+  {
+   "term": "Company representation",
+   "count": 4736123
+  },
+  {
+   "term": "CONSUMER",
+   "count": 2467942
+  },
+  {
+   "term": "Other",
+   "count": 2328269
+  },
+  {
+   "term": "COMPANY REPRESENTATIVE",
+   "count": 2321103
+  },
+  {
+   "term": "User facility",
+   "count": 2046605
+  },
+  {
+   "term": "",
+   "count": 1495524
+  },
+  {
+   "term": "HEALTH PROFESSIONAL",
+   "count": 1349240
+  },
+  {
+   "term": "FOREIGN",
+   "count": 1175524
+  },
+  {
+   "term": "Distributor",
+   "count": 1113015
+  },
+  {
+   "term": "FOREIG",
+   "count": 879125
+  },
+  {
+   "term": "HEALTH",
+   "count": 755884
+  },
+  {
+   "term": "OTHER",
+   "count": 585405
+  },
+  {
+   "term": "DISTRIBUTOR",
+   "count": 430792
+  },
+  {
+   "term": "USER FACILITY",
+   "count": 246174
+  },
+  {
+   "term": "Study",
+   "count": 142188
+  },
+  {
+   "term": "USER FACI",
+   "count": 134259
+  },
+  {
+   "term": "CONSUM",
+   "count": 114218
+  },
+  {
+   "term": "Literature",
+   "count": 98270
+  },
+  {
+   "term": "DISTRI",
+   "count": 83930
+  },
+  {
+   "term": "U",
+   "count": 83342
+  },
+  {
+   "term": "USER F",
+   "count": 68289
+  },
+  {
+   "term": "HEALTH PR",
+   "count": 60675
+  },
+  {
+   "term": "HEALTH PROFESSION",
+   "count": 48868
+  },
+  {
+   "term": "Invalid data",
+   "count": 42775
+  },
+  {
+   "term": "STUDY",
+   "count": 33284
+  },
+  {
+   "term": "LITERATURE",
+   "count": 32624
+  },
+  {
+   "term": "O",
+   "count": 22458
+  },
+  {
+   "term": "Unknown",
+   "count": 21395
+  },
+  {
+   "term": "COMPANY REPRESENTATI",
+   "count": 21163
+  },
+  {
+   "term": "L",
+   "count": 20233
+  },
+  {
+   "term": "USE",
+   "count": 18714
+  },
+  {
+   "term": "LITERATUR",
+   "count": 11769
+  },
+  {
+   "term": "HEALTH PROFE",
+   "count": 6485
+  },
+  {
+   "term": "S",
+   "count": 5083
+  },
+  {
+   "term": "HEALTH P",
+   "count": 4634
+  },
+  {
+   "term": "HEALTH PROF",
+   "count": 4246
+  },
+  {
+   "term": "COMPANY REPRESENT",
+   "count": 3853
+  },
+  {
+   "term": "HEALTH PROFESSI",
+   "count": 3488
+  },
+  {
+   "term": "OTH",
+   "count": 2334
+  },
+  {
+   "term": "HE",
+   "count": 2311
+  },
+  {
+   "term": "LITERA",
+   "count": 2201
+  },
+  {
+   "term": "STU",
+   "count": 1530
+  },
+  {
+   "term": "HEA",
+   "count": 925
+  },
+  {
+   "term": "HEALTH PROFESS",
+   "count": 807
+  },
+  {
+   "term": "UNKNOWN",
+   "count": 742
+  },
+  {
+   "term": "CON",
+   "count": 378
+  },
+  {
+   "term": "USER FACILI",
+   "count": 337
+  },
+  {
+   "term": "USER FACILIT",
+   "count": 336
+  },
+  {
+   "term": "FOREI",
+   "count": 332
+  },
+  {
+   "term": "COMPANY REPRES",
+   "count": 282
+  },
+  {
+   "term": "USER",
+   "count": 210
+  },
+  {
+   "term": "FOR",
+   "count": 171
+  },
+  {
+   "term": "USER FACIL",
+   "count": 145
+  },
+  {
+   "term": "LIT",
+   "count": 139
+  },
+  {
+   "term": "HEALT",
+   "count": 35
+  },
+  {
+   "term": "USER FAC",
+   "count": 30
+  },
+  {
+   "term": "FORE",
+   "count": 29
+  },
+  {
+   "term": "LITERATU",
+   "count": 27
+  },
+  {
+   "term": "HEALTH PROFESSIONA",
+   "count": 19
+  },
+  {
+   "term": "STUD",
+   "count": 19
+  },
+  {
+   "term": "DIS",
+   "count": 18
+  },
+  {
+   "term": "COMPANY REP",
+   "count": 17
+  },
+  {
+   "term": "UNK",
+   "count": 15
+  },
+  {
+   "term": "US",
+   "count": 14
+  },
+  {
+   "term": "FO",
+   "count": 12
+  },
+  {
+   "term": "DISTRIBU",
+   "count": 11
+  },
+  {
+   "term": "HEAL",
+   "count": 11
+  },
+  {
+   "term": "NA",
+   "count": 11
+  },
+  {
+   "term": "OT",
+   "count": 4
+  },
+  {
+   "term": "UNKNOW",
+   "count": 4
+  },
+  {
+   "term": "USER FA",
+   "count": 4
+  },
+  {
+   "term": "COMPANY REPRESENTATIV",
+   "count": 3
+  },
+  {
+   "term": "CONS",
+   "count": 2
+  },
+  {
+   "term": "NI",
+   "count": 2
+  },
+  {
+   "term": "COMPA",
+   "count": 1
+  },
+  {
+   "term": "COMPANY",
+   "count": 1
+  },
+  {
+   "term": "COMPANY REPRESENTA",
+   "count": 1
+  },
+  {
+   "term": "H",
+   "count": 1
+  },
+  {
+   "term": "HEALTH PRO",
+   "count": 1
+  },
+  {
+   "term": "OTHE",
+   "count": 1
+  }
+ ],
+ "event_reporter_occupation": [
+  {
+   "term": "OTHER",
+   "count": 8769480
+  },
+  {
+   "term": "DENTIST",
+   "count": 3761869
+  },
+  {
+   "term": "003",
+   "count": 3615026
+  },
+  {
+   "term": "PHYSICIAN",
+   "count": 3329139
+  },
+  {
+   "term": "OTHER HEALTH CARE PROFESSIONAL",
+   "count": 2172170
+  },
+  {
+   "term": "PATIENT",
+   "count": 1020923
+  },
+  {
+   "term": "NURSE",
+   "count": 477634
+  },
+  {
+   "term": "BIOMEDICAL ENGINEER",
+   "count": 463384
+  },
+  {
+   "term": "NOT APPLICABLE",
+   "count": 374961
+  },
+  {
+   "term": "HEALTH PROFESSIONAL",
+   "count": 356428
+  },
+  {
+   "term": "MEDICAL EQUIPMENT COMPANY TECHNICIAN/REPRESENTATIVE",
+   "count": 227103
+  },
+  {
+   "term": "UNKNOWN",
+   "count": 197629
+  },
+  {
+   "term": "ATTORNEY",
+   "count": 156967
+  },
+  {
+   "term": "RISK MANAGER",
+   "count": 124200
+  },
+  {
+   "term": "",
+   "count": 97863
+  },
+  {
+   "term": "PHARMACIST",
+   "count": 82618
+  },
+  {
+   "term": "505",
+   "count": 71127
+  },
+  {
+   "term": "INVALID DATA",
+   "count": 70752
+  },
+  {
+   "term": "PATIENT FAMILY MEMBER OR FRIEND",
+   "count": 60378
+  },
+  {
+   "term": "501",
+   "count": 60204
+  },
+  {
+   "term": "LAY USER/PATIENT",
+   "count": 46303
+  },
+  {
+   "term": "SERVICE AND TESTING PERSONNEL",
+   "count": 38539
+  },
+  {
+   "term": "NO INFORMATION",
+   "count": 29791
+  },
+  {
+   "term": "OTHER CAREGIVERS",
+   "count": 23329
+  },
+  {
+   "term": "MEDICAL TECHNOLOGIST",
+   "count": 17233
+  },
+  {
+   "term": "AUDIOLOGIST",
+   "count": 14556
+  },
+  {
+   "term": "117",
+   "count": 9228
+  },
+  {
+   "term": "PHYSICIAN ASSISTANT",
+   "count": 8734
+  },
+  {
+   "term": "SERVICE PERSONNEL",
+   "count": 7406
+  },
+  {
+   "term": "RESPIRATORY THERAPIST",
+   "count": 6676
+  },
+  {
+   "term": "EMERGENCY MEDICAL TECHNICIAN",
+   "count": 3274
+  },
+  {
+   "term": "RADIOLOGIC TECHNOLOGIST",
+   "count": 3020
+  },
+  {
+   "term": "PARAMEDIC",
+   "count": 2931
+  },
+  {
+   "term": "2",
+   "count": 1576
+  },
+  {
+   "term": "MEDICAL ASSISTANT",
+   "count": 1301
+  },
+  {
+   "term": "DENTAL ASSISTANT",
+   "count": 1145
+  },
+  {
+   "term": "HOSPITAL SERVICE TECHNICIAN",
+   "count": 1079
+  },
+  {
+   "term": "1",
+   "count": 993
+  },
+  {
+   "term": "PHYSICIST",
+   "count": 970
+  },
+  {
+   "term": "0",
+   "count": 807
+  }
+ ],
+ "event_top_product_codes": [],
+ "event_top_specialty": [
+  {
+   "term": "Unknown",
+   "count": 6315359
+  },
+  {
+   "term": "Clinical Chemistry",
+   "count": 4402611
+  },
+  {
+   "term": "Dental",
+   "count": 3965981
+  },
+  {
+   "term": "General Hospital",
+   "count": 3267332
+  },
+  {
+   "term": "Cardiovascular",
+   "count": 1505479
+  },
+  {
+   "term": "General, Plastic Surgery",
+   "count": 1419044
+  },
+  {
+   "term": "Gastroenterology, Urology",
+   "count": 1352524
+  },
+  {
+   "term": "Orthopedic",
+   "count": 1262163
+  },
+  {
+   "term": "Anesthesiology",
+   "count": 929396
+  },
+  {
+   "term": "Neurology",
+   "count": 257288
+  },
+  {
+   "term": "Ophthalmic",
+   "count": 248070
+  },
+  {
+   "term": "Radiology",
+   "count": 224863
+  },
+  {
+   "term": "Obstetrics/Gynecology",
+   "count": 158372
+  },
+  {
+   "term": "Physical Medicine",
+   "count": 113067
+  },
+  {
+   "term": "Ear, Nose, Throat",
+   "count": 100708
+  },
+  {
+   "term": "Hematology",
+   "count": 90881
+  },
+  {
+   "term": "Microbiology",
+   "count": 47576
+  },
+  {
+   "term": "Immunology",
+   "count": 7135
+  },
+  {
+   "term": "Pathology",
+   "count": 5035
+  },
+  {
+   "term": "Clinical Toxicology",
+   "count": 4101
+  },
+  {
+   "term": "Medical Genetics",
+   "count": 11
+  }
+ ],
+ "event_top_device_names": [
+  {
+   "term": "Implant, Endosseous, Root-Form",
+   "count": 3864627
+  },
+  {
+   "term": "Integrated Continuous Glucose Monitoring System, Factory Calibrated",
+   "count": 2174195
+  },
+  {
+   "term": "Pump, Infusion",
+   "count": 1827009
+  },
+  {
+   "term": "Alternate Controller Enabled Insulin Infusion Pump",
+   "count": 1260826
+  },
+  {
+   "term": "Pump, Infusion, Insulin, To Be Used With Invasive Glucose Sensor",
+   "count": 890539
+  },
+  {
+   "term": "Automated Insulin Dosing Device System, Single Hormonal Control",
+   "count": 885752
+  },
+  {
+   "term": "Pump, Infusion, Insulin",
+   "count": 539077
+  },
+  {
+   "term": "Automated Insulin Dosing , Threshold Suspend",
+   "count": 439398
+  },
+  {
+   "term": "System, Test, Blood Glucose, Over The Counter",
+   "count": 431358
+  },
+  {
+   "term": "Implantable Cardioverter Defibrillator (Non-Crt)",
+   "count": 379353
+  },
+  {
+   "term": "Stimulator, Spinal-Cord, Totally Implanted For Pain Relief",
+   "count": 375710
+  },
+  {
+   "term": "Permanent Pacemaker Electrode",
+   "count": 325343
+  },
+  {
+   "term": "Sensor, Glucose, Invasive, Non-Adjunctive",
+   "count": 324715
+  },
+  {
+   "term": "Set, Administration, Intravascular",
+   "count": 309977
+  },
+  {
+   "term": "Ventilator, Non-Continuous (Respirator)",
+   "count": 300898
+  },
+  {
+   "term": "Sensor, Glucose, Invasive",
+   "count": 281941
+  },
+  {
+   "term": "Automated External Defibrillators (Non-Wearable)",
+   "count": 268697
+  },
+  {
+   "term": "Prosthesis, Breast, Noninflatable, Internal, Silicone Gel-Filled",
+   "count": 229178
+  },
+  {
+   "term": "Drug Eluting Permanent Right Ventricular (Rv) Or Right Atrial (Ra) Pacemaker Electrodes",
+   "count": 228094
+  },
+  {
+   "term": "Ventilator, Continuous, Facility Use",
+   "count": 212024
+  },
+  {
+   "term": "Mesh, Surgical, Polymeric",
+   "count": 170120
+  },
+  {
+   "term": "Staple, Implantable",
+   "count": 169612
+  },
+  {
+   "term": "Defibrillator, Automatic Implantable Cardioverter, With Cardiac Resynchronization (Crt-D)",
+   "count": 169573
+  },
+  {
+   "term": "Integrated Continuous Glucose Monitoring System, Factory Calibrated, Not For Use With Automated Insulin Delivery Systems",
+   "count": 165468
+  },
+  {
+   "term": "System, Peritoneal, Automatic Delivery",
+   "count": 164500
+  },
+  {
+   "term": "Prosthesis, Knee, Patellofemorotibial, Semi-Constrained, Cemented, Polymer/Metal/Polymer",
+   "count": 157471
+  },
+  {
+   "term": "Ventricular (Assist) Bypass",
+   "count": 157431
+  },
+  {
+   "term": "Implantable Pulse Generator, Pacemaker (Non-Crt)",
+   "count": 156369
+  },
+  {
+   "term": "Wearable Automated External Defibrillator",
+   "count": 148775
+  },
+  {
+   "term": "Prosthesis, Hip, Semi-Constrained (Metal Uncemented Acetabular Component)",
+   "count": 138399
+  },
+  {
+   "term": "System, Surgical, Computer Controlled Instrument",
+   "count": 137980
+  },
+  {
+   "term": "Permanent Defibrillator Electrodes",
+   "count": 137720
+  },
+  {
+   "term": "Coronary Drug-Eluting Stent",
+   "count": 128715
+  },
+  {
+   "term": "Device, Hemostasis, Vascular",
+   "count": 123919
+  },
+  {
+   "term": "Electrosurgical, Cutting & Coagulation & Accessories",
+   "count": 117697
+  },
+  {
+   "term": "Prosthesis, Breast, Inflatable, Internal, Saline",
+   "count": 117618
+  },
+  {
+   "term": "Sensor, Glucose, Invasive, Non-Adjunctive, Factory-Calibrated, User-Initiated",
+   "count": 117148
+  },
+  {
+   "term": "Pump, Infusion, Implanted, Programmable",
+   "count": 116799
+  },
+  {
+   "term": "Cabinet, Table And Tray, Anesthesia",
+   "count": 97989
+  },
+  {
+   "term": "Pulse Generator, Permanent, Implantable",
+   "count": 95144
+  },
+  {
+   "term": "Bed, Ac-Powered Adjustable Hospital",
+   "count": 93774
+  },
+  {
+   "term": "System, X-Ray, Fluoroscopic, Image-Intensified",
+   "count": 90606
+  },
+  {
+   "term": "Prosthesis, Hip, Semi-Constrained, Metal/Polymer, Porous Uncemented",
+   "count": 89781
+  },
+  {
+   "term": "Laparoscope, General & Plastic Surgery",
+   "count": 83414
+  },
+  {
+   "term": "Stimulator, Electrical, Implantable, For Incontinence",
+   "count": 82555
+  },
+  {
+   "term": "Orthopedic Manual Surgical Instrument",
+   "count": 81214
+  },
+  {
+   "term": "Intraocular Lens",
+   "count": 79358
+  },
+  {
+   "term": "Analyzer, Chemistry (Photometric, Discrete), For Clinical Use",
+   "count": 78872
+  },
+  {
+   "term": "Colonoscope And Accessories, Flexible/Rigid",
+   "count": 78298
+  },
+  {
+   "term": "Aortic Valve, Prosthesis, Percutaneously Delivered",
+   "count": 78144
+  }
+ ],
+ "recall_top_product_codes": [
+  {
+   "term": "FPA",
+   "count": 1084
+  },
+  {
+   "term": "LRO",
+   "count": 1054
+  },
+  {
+   "term": "JWH",
+   "count": 983
+  },
+  {
+   "term": "JAK",
+   "count": 861
+  },
+  {
+   "term": "FRN",
+   "count": 718
+  },
+  {
+   "term": "LNH",
+   "count": 699
+  },
+  {
+   "term": "HSB",
+   "count": 690
+  },
+  {
+   "term": "GEI",
+   "count": 644
+  },
+  {
+   "term": "OWB",
+   "count": 624
+  },
+  {
+   "term": "DQY",
+   "count": 620
+  },
+  {
+   "term": "IYE",
+   "count": 562
+  },
+  {
+   "term": "JJE",
+   "count": 561
+  },
+  {
+   "term": "DWF",
+   "count": 560
+  },
+  {
+   "term": "LLZ",
+   "count": 554
+  },
+  {
+   "term": "LXH",
+   "count": 526
+  },
+  {
+   "term": "FSY",
+   "count": 453
+  },
+  {
+   "term": "FGE",
+   "count": 450
+  },
+  {
+   "term": "KPS",
+   "count": 443
+  },
+  {
+   "term": "FOZ",
+   "count": 394
+  },
+  {
+   "term": "DYB",
+   "count": 389
+  },
+  {
+   "term": "HWC",
+   "count": 388
+  },
+  {
+   "term": "MKJ",
+   "count": 334
+  },
+  {
+   "term": "LJS",
+   "count": 332
+  },
+  {
+   "term": "CBK",
+   "count": 323
+  },
+  {
+   "term": "FMI",
+   "count": 309
+  },
+  {
+   "term": "FMF",
+   "count": 305
+  },
+  {
+   "term": "IYN",
+   "count": 298
+  },
+  {
+   "term": "LPH",
+   "count": 297
+  },
+  {
+   "term": "HRS",
+   "count": 286
+  },
+  {
+   "term": "DQO",
+   "count": 284
+  },
+  {
+   "term": "MHX",
+   "count": 283
+  },
+  {
+   "term": "GCJ",
+   "count": 274
+  },
+  {
+   "term": "MSD",
+   "count": 270
+  },
+  {
+   "term": "NJL",
+   "count": 269
+  },
+  {
+   "term": "KNT",
+   "count": 268
+  },
+  {
+   "term": "DTQ",
+   "count": 267
+  },
+  {
+   "term": "MUJ",
+   "count": 267
+  },
+  {
+   "term": "IZI",
+   "count": 259
+  },
+  {
+   "term": "DQX",
+   "count": 258
+  },
+  {
+   "term": "HBE",
+   "count": 258
+  },
+  {
+   "term": "JDI",
+   "count": 255
+  },
+  {
+   "term": "N/A",
+   "count": 253
+  },
+  {
+   "term": "KDD",
+   "count": 249
+  },
+  {
+   "term": "NAY",
+   "count": 248
+  },
+  {
+   "term": "GKZ",
+   "count": 244
+  },
+  {
+   "term": "KOG",
+   "count": 237
+  },
+  {
+   "term": "LON",
+   "count": 237
+  },
+  {
+   "term": "DRS",
+   "count": 236
+  },
+  {
+   "term": "OJH",
+   "count": 233
+  },
+  {
+   "term": "BTR",
+   "count": 226
+  },
+  {
+   "term": "GDW",
+   "count": 225
+  },
+  {
+   "term": "NHA",
+   "count": 225
+  },
+  {
+   "term": "JAA",
+   "count": 223
+  },
+  {
+   "term": "OEZ",
+   "count": 221
+  },
+  {
+   "term": "CAZ",
+   "count": 220
+  },
+  {
+   "term": "JQP",
+   "count": 220
+  },
+  {
+   "term": "LWS",
+   "count": 219
+  },
+  {
+   "term": "KDI",
+   "count": 217
+  },
+  {
+   "term": "KWQ",
+   "count": 214
+  },
+  {
+   "term": "MNI",
+   "count": 213
+  },
+  {
+   "term": "DZE",
+   "count": 211
+  },
+  {
+   "term": "FMG",
+   "count": 205
+  },
+  {
+   "term": "CAI",
+   "count": 203
+  },
+  {
+   "term": "KWA",
+   "count": 203
+  },
+  {
+   "term": "GEX",
+   "count": 200
+  },
+  {
+   "term": "HAW",
+   "count": 197
+  },
+  {
+   "term": "MEH",
+   "count": 196
+  },
+  {
+   "term": "MQB",
+   "count": 195
+  },
+  {
+   "term": "DSP",
+   "count": 194
+  },
+  {
+   "term": "CHL",
+   "count": 184
+  },
+  {
+   "term": "NKB",
+   "count": 181
+  },
+  {
+   "term": "LZO",
+   "count": 177
+  },
+  {
+   "term": "MIH",
+   "count": 176
+  },
+  {
+   "term": "BSZ",
+   "count": 173
+  },
+  {
+   "term": "IZL",
+   "count": 170
+  },
+  {
+   "term": "JKA",
+   "count": 170
+  },
+  {
+   "term": "KPR",
+   "count": 168
+  },
+  {
+   "term": "LRS",
+   "count": 162
+  },
+  {
+   "term": "EOQ",
+   "count": 160
+  },
+  {
+   "term": "FNL",
+   "count": 155
+  },
+  {
+   "term": "HNN",
+   "count": 155
+  },
+  {
+   "term": "NIK",
+   "count": 153
+  },
+  {
+   "term": "KWS",
+   "count": 152
+  },
+  {
+   "term": "ITX",
+   "count": 147
+  },
+  {
+   "term": "FSA",
+   "count": 141
+  },
+  {
+   "term": "LJT",
+   "count": 141
+  },
+  {
+   "term": "NBW",
+   "count": 137
+  },
+  {
+   "term": "LKK",
+   "count": 132
+  },
+  {
+   "term": "DSQ",
+   "count": 131
+  },
+  {
+   "term": "JOH",
+   "count": 131
+  },
+  {
+   "term": "GAM",
+   "count": 130
+  },
+  {
+   "term": "FYA",
+   "count": 129
+  },
+  {
+   "term": "DQA",
+   "count": 128
+  },
+  {
+   "term": "HRX",
+   "count": 126
+  },
+  {
+   "term": "LZG",
+   "count": 126
+  },
+  {
+   "term": "DQK",
+   "count": 124
+  },
+  {
+   "term": "KRO",
+   "count": 123
+  },
+  {
+   "term": "KNS",
+   "count": 121
+  },
+  {
+   "term": "LOX",
+   "count": 121
+  },
+  {
+   "term": "MQV",
+   "count": 120
+  },
+  {
+   "term": "BSO",
+   "count": 119
+  },
+  {
+   "term": "FDE",
+   "count": 119
+  },
+  {
+   "term": "MAX",
+   "count": 115
+  },
+  {
+   "term": "HTW",
+   "count": 114
+  },
+  {
+   "term": "LWP",
+   "count": 113
+  },
+  {
+   "term": "MBI",
+   "count": 113
+  },
+  {
+   "term": "OLO",
+   "count": 112
+  },
+  {
+   "term": "PIF",
+   "count": 112
+  },
+  {
+   "term": "JEY",
+   "count": 111
+  },
+  {
+   "term": "LFL",
+   "count": 109
+  },
+  {
+   "term": "MEB",
+   "count": 109
+  },
+  {
+   "term": "JXG",
+   "count": 108
+  },
+  {
+   "term": "DTZ",
+   "count": 107
+  },
+  {
+   "term": "GCY",
+   "count": 107
+  },
+  {
+   "term": "KOD",
+   "count": 107
+  },
+  {
+   "term": "GEH",
+   "count": 106
+  },
+  {
+   "term": "KNW",
+   "count": 106
+  },
+  {
+   "term": "KPO",
+   "count": 106
+  },
+  {
+   "term": "LRP",
+   "count": 106
+  },
+  {
+   "term": "HSX",
+   "count": 104
+  },
+  {
+   "term": "LCP",
+   "count": 103
+  },
+  {
+   "term": "MBH",
+   "count": 102
+  },
+  {
+   "term": "HWE",
+   "count": 101
+  },
+  {
+   "term": "JDW",
+   "count": 100
+  },
+  {
+   "term": "BRY",
+   "count": 99
+  },
+  {
+   "term": "DPS",
+   "count": 98
+  },
+  {
+   "term": "MCY",
+   "count": 98
+  },
+  {
+   "term": "BTM",
+   "count": 97
+  },
+  {
+   "term": "MAI",
+   "count": 97
+  },
+  {
+   "term": "KRA",
+   "count": 96
+  },
+  {
+   "term": "LGW",
+   "count": 96
+  },
+  {
+   "term": "NJT",
+   "count": 92
+  },
+  {
+   "term": "OES",
+   "count": 92
+  },
+  {
+   "term": "JJY",
+   "count": 91
+  },
+  {
+   "term": "KKX",
+   "count": 91
+  },
+  {
+   "term": "OKV",
+   "count": 91
+  },
+  {
+   "term": "BSY",
+   "count": 89
+  },
+  {
+   "term": "CAC",
+   "count": 89
+  },
+  {
+   "term": "CGA",
+   "count": 89
+  },
+  {
+   "term": "KTT",
+   "count": 89
+  },
+  {
+   "term": "OEQ",
+   "count": 89
+  },
+  {
+   "term": "OJG",
+   "count": 89
+  },
+  {
+   "term": "KWY",
+   "count": 88
+  },
+  {
+   "term": "DSY",
+   "count": 86
+  },
+  {
+   "term": "NDN",
+   "count": 86
+  },
+  {
+   "term": "NIP",
+   "count": 86
+  },
+  {
+   "term": "HWT",
+   "count": 85
+  },
+  {
+   "term": "CCK",
+   "count": 84
+  },
+  {
+   "term": "EZL",
+   "count": 84
+  },
+  {
+   "term": "HTO",
+   "count": 83
+  },
+  {
+   "term": "DSI",
+   "count": 82
+  },
+  {
+   "term": "FRO",
+   "count": 82
+  },
+  {
+   "term": "GBX",
+   "count": 82
+  },
+  {
+   "term": "IYO",
+   "count": 82
+  },
+  {
+   "term": "BZD",
+   "count": 81
+  },
+  {
+   "term": "JXM",
+   "count": 81
+  },
+  {
+   "term": "MIE",
+   "count": 80
+  },
+  {
+   "term": "HBA",
+   "count": 78
+  },
+  {
+   "term": "JWY",
+   "count": 78
+  },
+  {
+   "term": "MWI",
+   "count": 77
+  },
+  {
+   "term": "CAE",
+   "count": 76
+  },
+  {
+   "term": "FPO",
+   "count": 76
+  },
+  {
+   "term": "FTM",
+   "count": 76
+  },
+  {
+   "term": "MDB",
+   "count": 76
+  },
+  {
+   "term": "MDM",
+   "count": 76
+  },
+  {
+   "term": "DXY",
+   "count": 75
+  },
+  {
+   "term": "HQL",
+   "count": 75
+  },
+  {
+   "term": "BWN",
+   "count": 74
+  },
+  {
+   "term": "HQC",
+   "count": 74
+  },
+  {
+   "term": "BTO",
+   "count": 73
+  },
+  {
+   "term": "FQO",
+   "count": 73
+  },
+  {
+   "term": "FTL",
+   "count": 73
+  },
+  {
+   "term": "GJS",
+   "count": 73
+  },
+  {
+   "term": "JIX",
+   "count": 73
+  },
+  {
+   "term": "OGR",
+   "count": 73
+  },
+  {
+   "term": "EBF",
+   "count": 71
+  },
+  {
+   "term": "ITI",
+   "count": 71
+  },
+  {
+   "term": "OHM",
+   "count": 71
+  },
+  {
+   "term": "ONB",
+   "count": 71
+  },
+  {
+   "term": "BTT",
+   "count": 70
+  },
+  {
+   "term": "DWJ",
+   "count": 70
+  },
+  {
+   "term": "LPL",
+   "count": 70
+  },
+  {
+   "term": "OJK",
+   "count": 70
+  },
+  {
+   "term": "DXT",
+   "count": 69
+  },
+  {
+   "term": "OXQ",
+   "count": 69
+  },
+  {
+   "term": "HCG",
+   "count": 68
+  },
+  {
+   "term": "HRY",
+   "count": 68
+  },
+  {
+   "term": "KWP",
+   "count": 68
+  },
+  {
+   "term": "PHX",
+   "count": 68
+  },
+  {
+   "term": "ESW",
+   "count": 67
+  },
+  {
+   "term": "GDY",
+   "count": 66
+  },
+  {
+   "term": "KOB",
+   "count": 66
+  },
+  {
+   "term": "MNT",
+   "count": 64
+  },
+  {
+   "term": "CEM",
+   "count": 63
+  },
+  {
+   "term": "FTN",
+   "count": 62
+  },
+  {
+   "term": "KPE",
+   "count": 62
+  },
+  {
+   "term": "JCT",
+   "count": 61
+  },
+  {
+   "term": "KDJ",
+   "count": 61
+  },
+  {
+   "term": "LHI",
+   "count": 61
+  },
+  {
+   "term": "NGT",
+   "count": 61
+  },
+  {
+   "term": "DTL",
+   "count": 59
+  },
+  {
+   "term": "LHN",
+   "count": 58
+  },
+  {
+   "term": "DXE",
+   "count": 57
+  },
+  {
+   "term": "KTW",
+   "count": 57
+  },
+  {
+   "term": "MDS",
+   "count": 57
+  },
+  {
+   "term": "NDP",
+   "count": 57
+  },
+  {
+   "term": "JSO",
+   "count": 56
+  },
+  {
+   "term": "MMI",
+   "count": 56
+  },
+  {
+   "term": "FAD",
+   "count": 55
+  },
+  {
+   "term": "JIT",
+   "count": 55
+  },
+  {
+   "term": "NBH",
+   "count": 55
+  },
+  {
+   "term": "FCG",
+   "count": 54
+  },
+  {
+   "term": "GET",
+   "count": 54
+  },
+  {
+   "term": "HBG",
+   "count": 54
+  },
+  {
+   "term": "CCW",
+   "count": 53
+  },
+  {
+   "term": "OHD",
+   "count": 53
+  },
+  {
+   "term": "DWC",
+   "count": 52
+  },
+  {
+   "term": "GWM",
+   "count": 52
+  },
+  {
+   "term": "JAQ",
+   "count": 52
+  },
+  {
+   "term": "FKX",
+   "count": 51
+  },
+  {
+   "term": "LFR",
+   "count": 51
+  },
+  {
+   "term": "FRG",
+   "count": 50
+  },
+  {
+   "term": "KWL",
+   "count": 50
+  },
+  {
+   "term": "NQP",
+   "count": 50
+  },
+  {
+   "term": "DYG",
+   "count": 49
+  },
+  {
+   "term": "FTD",
+   "count": 49
+  },
+  {
+   "term": "MAL",
+   "count": 49
+  },
+  {
+   "term": "OXO",
+   "count": 49
+  },
+  {
+   "term": "DWE",
+   "count": 48
+  },
+  {
+   "term": "JGS",
+   "count": 48
+  },
+  {
+   "term": "KGX",
+   "count": 48
+  },
+  {
+   "term": "NLH",
+   "count": 48
+  },
+  {
+   "term": "OFF",
+   "count": 48
+  },
+  {
+   "term": "DTN",
+   "count": 47
+  },
+  {
+   "term": "FGX",
+   "count": 47
+  },
+  {
+   "term": "HSN",
+   "count": 47
+  },
+  {
+   "term": "JTN",
+   "count": 47
+  },
+  {
+   "term": "KCY",
+   "count": 47
+  },
+  {
+   "term": "OMP",
+   "count": 47
+  },
+  {
+   "term": "QKP",
+   "count": 47
+  },
+  {
+   "term": "JLW",
+   "count": 46
+  },
+  {
+   "term": "JTR",
+   "count": 46
+  },
+  {
+   "term": "MEA",
+   "count": 46
+  },
+  {
+   "term": "MHY",
+   "count": 46
+  },
+  {
+   "term": "MLR",
+   "count": 46
+  },
+  {
+   "term": "MQP",
+   "count": 46
+  },
+  {
+   "term": "FZP",
+   "count": 45
+  },
+  {
+   "term": "OGJ",
+   "count": 45
+  },
+  {
+   "term": "CAW",
+   "count": 44
+  },
+  {
+   "term": "GAD",
+   "count": 44
+  },
+  {
+   "term": "KGO",
+   "count": 44
+  },
+  {
+   "term": "MLS",
+   "count": 44
+  },
+  {
+   "term": "NZW",
+   "count": 44
+  },
+  {
+   "term": "FCM",
+   "count": 43
+  },
+  {
+   "term": "FMZ",
+   "count": 43
+  },
+  {
+   "term": "JHI",
+   "count": 43
+  },
+  {
+   "term": "JPA",
+   "count": 43
+  },
+  {
+   "term": "MVU",
+   "count": 43
+  },
+  {
+   "term": "OZD",
+   "count": 43
+  },
+  {
+   "term": "FBK",
+   "count": 42
+  },
+  {
+   "term": "JJX",
+   "count": 42
+  },
+  {
+   "term": "BYG",
+   "count": 41
+  },
+  {
+   "term": "JEA",
+   "count": 41
+  },
+  {
+   "term": "MBP",
+   "count": 41
+  },
+  {
+   "term": "MUE",
+   "count": 41
+  },
+  {
+   "term": "NEP",
+   "count": 41
+  },
+  {
+   "term": "PUI",
+   "count": 41
+  },
+  {
+   "term": "DRE",
+   "count": 40
+  },
+  {
+   "term": "DRY",
+   "count": 40
+  },
+  {
+   "term": "FEB",
+   "count": 40
+  },
+  {
+   "term": "FRC",
+   "count": 40
+  },
+  {
+   "term": "IOR",
+   "count": 40
+  },
+  {
+   "term": "KFM",
+   "count": 40
+  },
+  {
+   "term": "NEW",
+   "count": 40
+  },
+  {
+   "term": "NVZ",
+   "count": 40
+  },
+  {
+   "term": "QJR",
+   "count": 40
+  },
+  {
+   "term": "HBC",
+   "count": 39
+  },
+  {
+   "term": "LTW",
+   "count": 39
+  },
+  {
+   "term": "BZA",
+   "count": 38
+  },
+  {
+   "term": "FDT",
+   "count": 38
+  },
+  {
+   "term": "GCX",
+   "count": 38
+  },
+  {
+   "term": "KCT",
+   "count": 38
+  },
+  {
+   "term": "KDC",
+   "count": 38
+  },
+  {
+   "term": "MOS",
+   "count": 38
+  },
+  {
+   "term": "NIE",
+   "count": 38
+  },
+  {
+   "term": "OJV",
+   "count": 38
+  },
+  {
+   "term": "FWZ",
+   "count": 37
+  },
+  {
+   "term": "HQE",
+   "count": 37
+  },
+  {
+   "term": "LYJ",
+   "count": 37
+  },
+  {
+   "term": "OFT",
+   "count": 37
+  },
+  {
+   "term": "CAF",
+   "count": 36
+  },
+  {
+   "term": "DXN",
+   "count": 36
+  },
+  {
+   "term": "FMT",
+   "count": 36
+  },
+  {
+   "term": "FSM",
+   "count": 36
+  },
+  {
+   "term": "GAA",
+   "count": 36
+  },
+  {
+   "term": "HEB",
+   "count": 36
+  },
+  {
+   "term": "JDR",
+   "count": 36
+  },
+  {
+   "term": "JEQ",
+   "count": 36
+  },
+  {
+   "term": "JQW",
+   "count": 36
+  },
+  {
+   "term": "MJJ",
+   "count": 36
+  },
+  {
+   "term": "MQF",
+   "count": 36
+  },
+  {
+   "term": "OEV",
+   "count": 36
+  },
+  {
+   "term": "OVD",
+   "count": 36
+  },
+  {
+   "term": "DPW",
+   "count": 35
+  },
+  {
+   "term": "EIH",
+   "count": 35
+  },
+  {
+   "term": "FJK",
+   "count": 35
+  },
+  {
+   "term": "IOQ",
+   "count": 35
+  },
+  {
+   "term": "LTF",
+   "count": 35
+  },
+  {
+   "term": "NCX",
+   "count": 35
+  },
+  {
+   "term": "LOD",
+   "count": 34
+  },
+  {
+   "term": "MCW",
+   "count": 34
+  },
+  {
+   "term": "MRM",
+   "count": 34
+  },
+  {
+   "term": "OAE",
+   "count": 34
+  },
+  {
+   "term": "OYC",
+   "count": 34
+  },
+  {
+   "term": "DTR",
+   "count": 33
+  },
+  {
+   "term": "FJL",
+   "count": 33
+  },
+  {
+   "term": "FMQ",
+   "count": 33
+  },
+  {
+   "term": "KDQ",
+   "count": 33
+  },
+  {
+   "term": "KQO",
+   "count": 33
+  },
+  {
+   "term": "LGZ",
+   "count": 33
+  },
+  {
+   "term": "LOM",
+   "count": 33
+  },
+  {
+   "term": "NPT",
+   "count": 33
+  },
+  {
+   "term": "OFP",
+   "count": 33
+  },
+  {
+   "term": "OGE",
+   "count": 33
+  },
+  {
+   "term": "HQB",
+   "count": 32
+  },
+  {
+   "term": "HQF",
+   "count": 32
+  },
+  {
+   "term": "HTY",
+   "count": 32
+  },
+  {
+   "term": "HXX",
+   "count": 32
+  },
+  {
+   "term": "JOW",
+   "count": 32
+  },
+  {
+   "term": "KHO",
+   "count": 32
+  },
+  {
+   "term": "KMI",
+   "count": 32
+  },
+  {
+   "term": "LIT",
+   "count": 32
+  },
+  {
+   "term": "MCM",
+   "count": 32
+  },
+  {
+   "term": "NRA",
+   "count": 32
+  },
+  {
+   "term": "CHP",
+   "count": 31
+  },
+  {
+   "term": "ETN",
+   "count": 31
+  },
+  {
+   "term": "GKP",
+   "count": 31
+  },
+  {
+   "term": "JJH",
+   "count": 31
+  },
+  {
+   "term": "KWT",
+   "count": 31
+  },
+  {
+   "term": "LDD",
+   "count": 31
+  },
+  {
+   "term": "MEC",
+   "count": 31
+  },
+  {
+   "term": "QKO",
+   "count": 31
+  },
+  {
+   "term": "FQM",
+   "count": 30
+  },
+  {
+   "term": "GXP",
+   "count": 30
+  },
+  {
+   "term": "KPA",
+   "count": 30
+  },
+  {
+   "term": "KWI",
+   "count": 30
+  },
+  {
+   "term": "LRR",
+   "count": 30
+  },
+  {
+   "term": "MMP",
+   "count": 30
+  },
+  {
+   "term": "NTE",
+   "count": 30
+  },
+  {
+   "term": "NYU",
+   "count": 30
+  },
+  {
+   "term": "OOI",
+   "count": 30
+  },
+  {
+   "term": "PPM",
+   "count": 30
+  },
+  {
+   "term": "BTL",
+   "count": 29
+  },
+  {
+   "term": "ERL",
+   "count": 29
+  },
+  {
+   "term": "FQH",
+   "count": 29
+  },
+  {
+   "term": "FZX",
+   "count": 29
+  },
+  {
+   "term": "GXI",
+   "count": 29
+  },
+  {
+   "term": "HIF",
+   "count": 29
+  },
+  {
+   "term": "IWB",
+   "count": 29
+  },
+  {
+   "term": "JFY",
+   "count": 29
+  },
+  {
+   "term": "JSG",
+   "count": 29
+  },
+  {
+   "term": "LZS",
+   "count": 29
+  },
+  {
+   "term": "MAV",
+   "count": 29
+  },
+  {
+   "term": "MKQ",
+   "count": 29
+  },
+  {
+   "term": "CAH",
+   "count": 28
+  },
+  {
+   "term": "CGN",
+   "count": 28
+  },
+  {
+   "term": "FPK",
+   "count": 28
+  },
+  {
+   "term": "GAP",
+   "count": 28
+  },
+  {
+   "term": "GAW",
+   "count": 28
+  },
+  {
+   "term": "HGM",
+   "count": 28
+  },
+  {
+   "term": "HMX",
+   "count": 28
+  },
+  {
+   "term": "LXG",
+   "count": 28
+  },
+  {
+   "term": "NKE",
+   "count": 28
+  },
+  {
+   "term": "NSX",
+   "count": 28
+  },
+  {
+   "term": "DHB",
+   "count": 27
+  },
+  {
+   "term": "DXQ",
+   "count": 27
+  },
+  {
+   "term": "FGB",
+   "count": 27
+  },
+  {
+   "term": "GDC",
+   "count": 27
+  },
+  {
+   "term": "GEY",
+   "count": 27
+  },
+  {
+   "term": "HTZ",
+   "count": 27
+  },
+  {
+   "term": "HWA",
+   "count": 27
+  },
+  {
+   "term": "ITJ",
+   "count": 27
+  },
+  {
+   "term": "KXJ",
+   "count": 27
+  },
+  {
+   "term": "LMF",
+   "count": 27
+  },
+  {
+   "term": "NEY",
+   "count": 27
+  },
+  {
+   "term": "DQR",
+   "count": 26
+  },
+  {
+   "term": "DRF",
+   "count": 26
+  },
+  {
+   "term": "DXC",
+   "count": 26
+  },
+  {
+   "term": "GBR",
+   "count": 26
+  },
+  {
+   "term": "HWJ",
+   "count": 26
+  },
+  {
+   "term": "IMD",
+   "count": 26
+  },
+  {
+   "term": "IXR",
+   "count": 26
+  },
+  {
+   "term": "JDB",
+   "count": 26
+  },
+  {
+   "term": "KGI",
+   "count": 26
+  },
+  {
+   "term": "LPM",
+   "count": 26
+  },
+  {
+   "term": "LTI",
+   "count": 26
+  },
+  {
+   "term": "LWJ",
+   "count": 26
+  },
+  {
+   "term": "NRY",
+   "count": 26
+  },
+  {
+   "term": "OAR",
+   "count": 26
+  },
+  {
+   "term": "OJF",
+   "count": 26
+  },
+  {
+   "term": "OYE",
+   "count": 26
+  },
+  {
+   "term": "EAJ",
+   "count": 25
+  },
+  {
+   "term": "FBQ",
+   "count": 25
+  },
+  {
+   "term": "FDF",
+   "count": 25
+  },
+  {
+   "term": "GIO",
+   "count": 25
+  },
+  {
+   "term": "INM",
+   "count": 25
+  },
+  {
+   "term": "KGC",
+   "count": 25
+  },
+  {
+   "term": "LCX",
+   "count": 25
+  },
+  {
+   "term": "MRG",
+   "count": 25
+  },
+  {
+   "term": "NIM",
+   "count": 25
+  },
+  {
+   "term": "OCC",
+   "count": 25
+  },
+  {
+   "term": "OFG",
+   "count": 25
+  },
+  {
+   "term": "OIB",
+   "count": 25
+  },
+  {
+   "term": "cac",
+   "count": 25
+  },
+  {
+   "term": "BRZ",
+   "count": 24
+  },
+  {
+   "term": "DKZ",
+   "count": 24
+  },
+  {
+   "term": "DPT",
+   "count": 24
+  },
+  {
+   "term": "FPD",
+   "count": 24
+  },
+  {
+   "term": "GBZ",
+   "count": 24
+  },
+  {
+   "term": "GEA",
+   "count": 24
+  },
+  {
+   "term": "GWO",
+   "count": 24
+  },
+  {
+   "term": "GZL",
+   "count": 24
+  },
+  {
+   "term": "HGI",
+   "count": 24
+  },
+  {
+   "term": "IRT",
+   "count": 24
+  },
+  {
+   "term": "JCX",
+   "count": 24
+  },
+  {
+   "term": "JOJ",
+   "count": 24
+  },
+  {
+   "term": "JSI",
+   "count": 24
+  },
+  {
+   "term": "LZH",
+   "count": 24
+  },
+  {
+   "term": "LZP",
+   "count": 24
+  },
+  {
+   "term": "MNL",
+   "count": 24
+  },
+  {
+   "term": "OHQ",
+   "count": 24
+  },
+  {
+   "term": "OUG",
+   "count": 24
+  },
+  {
+   "term": "PCH",
+   "count": 24
+  },
+  {
+   "term": "BZO",
+   "count": 23
+  },
+  {
+   "term": "CBT",
+   "count": 23
+  },
+  {
+   "term": "CHH",
+   "count": 23
+  },
+  {
+   "term": "DIO",
+   "count": 23
+  },
+  {
+   "term": "FNG",
+   "count": 23
+  },
+  {
+   "term": "FYD",
+   "count": 23
+  },
+  {
+   "term": "GAT",
+   "count": 23
+  },
+  {
+   "term": "GWQ",
+   "count": 23
+  },
+  {
+   "term": "GXQ",
+   "count": 23
+  },
+  {
+   "term": "HTT",
+   "count": 23
+  },
+  {
+   "term": "INN",
+   "count": 23
+  },
+  {
+   "term": "KGN",
+   "count": 23
+  },
+  {
+   "term": "KGZ",
+   "count": 23
+  },
+  {
+   "term": "LKD",
+   "count": 23
+  },
+  {
+   "term": "LPN",
+   "count": 23
+  },
+  {
+   "term": "MRA",
+   "count": 23
+  },
+  {
+   "term": "NWU",
+   "count": 23
+  },
+  {
+   "term": "OBJ",
+   "count": 23
+  },
+  {
+   "term": "OZP",
+   "count": 23
+  },
+  {
+   "term": "QBJ",
+   "count": 23
+  },
+  {
+   "term": "CFR",
+   "count": 22
+  },
+  {
+   "term": "CHI",
+   "count": 22
+  },
+  {
+   "term": "CJE",
+   "count": 22
+  },
+  {
+   "term": "DRO",
+   "count": 22
+  },
+  {
+   "term": "DTK",
+   "count": 22
+  },
+  {
+   "term": "FAJ",
+   "count": 22
+  },
+  {
+   "term": "GCQ",
+   "count": 22
+  },
+  {
+   "term": "GFD",
+   "count": 22
+  },
+  {
+   "term": "GWG",
+   "count": 22
+  },
+  {
+   "term": "ILO",
+   "count": 22
+  },
+  {
+   "term": "INI",
+   "count": 22
+  },
+  {
+   "term": "JJW",
+   "count": 22
+  },
+  {
+   "term": "MAF",
+   "count": 22
+  },
+  {
+   "term": "MJC",
+   "count": 22
+  },
+  {
+   "term": "MPB",
+   "count": 22
+  },
+  {
+   "term": "NBC",
+   "count": 22
+  },
+  {
+   "term": "OAD",
+   "count": 22
+  },
+  {
+   "term": "BTA",
+   "count": 21
+  },
+  {
+   "term": "CEW",
+   "count": 21
+  },
+  {
+   "term": "DXJ",
+   "count": 21
+  },
+  {
+   "term": "FFK",
+   "count": 21
+  },
+  {
+   "term": "FMH",
+   "count": 21
+  },
+  {
+   "term": "GXZ",
+   "count": 21
+  },
+  {
+   "term": "JDS",
+   "count": 21
+  },
+  {
+   "term": "JIS",
+   "count": 21
+  },
+  {
+   "term": "JLS",
+   "count": 21
+  },
+  {
+   "term": "JTO",
+   "count": 21
+  },
+  {
+   "term": "KNQ",
+   "count": 21
+  },
+  {
+   "term": "LCJ",
+   "count": 21
+  },
+  {
+   "term": "LNX",
+   "count": 21
+  },
+  {
+   "term": "LPB",
+   "count": 21
+  },
+  {
+   "term": "MED",
+   "count": 21
+  },
+  {
+   "term": "MJN",
+   "count": 21
+  },
+  {
+   "term": "MNS",
+   "count": 21
+  },
+  {
+   "term": "MSX",
+   "count": 21
+  },
+  {
+   "term": "OCZ",
+   "count": 21
+  },
+  {
+   "term": "OFA",
+   "count": 21
+  },
+  {
+   "term": "PWY",
+   "count": 21
+  },
+  {
+   "term": "QFG",
+   "count": 21
+  },
+  {
+   "term": "RCE",
+   "count": 21
+  },
+  {
+   "term": "CDP",
+   "count": 20
+  },
+  {
+   "term": "CDT",
+   "count": 20
+  },
+  {
+   "term": "CFN",
+   "count": 20
+  },
+  {
+   "term": "DOF",
+   "count": 20
+  },
+  {
+   "term": "DRX",
+   "count": 20
+  },
+  {
+   "term": "DWS",
+   "count": 20
+  },
+  {
+   "term": "DXZ",
+   "count": 20
+  },
+  {
+   "term": "DZI",
+   "count": 20
+  },
+  {
+   "term": "FHW",
+   "count": 20
+  },
+  {
+   "term": "GBS",
+   "count": 20
+  },
+  {
+   "term": "GDF",
+   "count": 20
+  },
+  {
+   "term": "GTY",
+   "count": 20
+  },
+  {
+   "term": "GXY",
+   "count": 20
+  },
+  {
+   "term": "IKX",
+   "count": 20
+  },
+  {
+   "term": "ILY",
+   "count": 20
+  },
+  {
+   "term": "JDC",
+   "count": 20
+  },
+  {
+   "term": "KLE",
+   "count": 20
+  },
+  {
+   "term": "KOY",
+   "count": 20
+  },
+  {
+   "term": "KYZ",
+   "count": 20
+  },
+  {
+   "term": "LRW",
+   "count": 20
+  },
+  {
+   "term": "LZD",
+   "count": 20
+  },
+  {
+   "term": "MBF",
+   "count": 20
+  },
+  {
+   "term": "NQX",
+   "count": 20
+  },
+  {
+   "term": "NUJ",
+   "count": 20
+  },
+  {
+   "term": "OFX",
+   "count": 20
+  },
+  {
+   "term": "OHG",
+   "count": 20
+  },
+  {
+   "term": "PAD",
+   "count": 20
+  },
+  {
+   "term": "PEN",
+   "count": 20
+  },
+  {
+   "term": "CDZ",
+   "count": 19
+  },
+  {
+   "term": "CIG",
+   "count": 19
+  },
+  {
+   "term": "GBK",
+   "count": 19
+  },
+  {
+   "term": "GFA",
+   "count": 19
+  },
+  {
+   "term": "HET",
+   "count": 19
+  },
+  {
+   "term": "HSD",
+   "count": 19
+  },
+  {
+   "term": "ILQ",
+   "count": 19
+  },
+  {
+   "term": "IOL",
+   "count": 19
+  },
+  {
+   "term": "IZZ",
+   "count": 19
+  },
+  {
+   "term": "JCW",
+   "count": 19
+  },
+  {
+   "term": "JIY",
+   "count": 19
+  },
+  {
+   "term": "KHE",
+   "count": 19
+  },
+  {
+   "term": "KHP",
+   "count": 19
+  },
+  {
+   "term": "KNX",
+   "count": 19
+  },
+  {
+   "term": "KRD",
+   "count": 19
+  },
+  {
+   "term": "KWZ",
+   "count": 19
+  },
+  {
+   "term": "LLI",
+   "count": 19
+  },
+  {
+   "term": "LMB",
+   "count": 19
+  },
+  {
+   "term": "MAY",
+   "count": 19
+  },
+  {
+   "term": "MDR",
+   "count": 19
+  },
+  {
+   "term": "NAD",
+   "count": 19
+  },
+  {
+   "term": "NIG",
+   "count": 19
+  },
+  {
+   "term": "NWB",
+   "count": 19
+  },
+  {
+   "term": "OJU",
+   "count": 19
+  },
+  {
+   "term": "PXI",
+   "count": 19
+  },
+  {
+   "term": "CKA",
+   "count": 18
+  },
+  {
+   "term": "EHD",
+   "count": 18
+  },
+  {
+   "term": "FDI",
+   "count": 18
+  },
+  {
+   "term": "FLE",
+   "count": 18
+  },
+  {
+   "term": "FLL",
+   "count": 18
+  },
+  {
+   "term": "GBM",
+   "count": 18
+  },
+  {
+   "term": "HBB",
+   "count": 18
+  },
+  {
+   "term": "JAI",
+   "count": 18
+  },
+  {
+   "term": "JDG",
+   "count": 18
+  },
+  {
+   "term": "JDZ",
+   "count": 18
+  },
+  {
+   "term": "JSM",
+   "count": 18
+  },
+  {
+   "term": "JZO",
+   "count": 18
+  },
+  {
+   "term": "LIP",
+   "count": 18
+  },
+  {
+   "term": "LPS",
+   "count": 18
+  },
+  {
+   "term": "MOI",
+   "count": 18
+  },
+  {
+   "term": "OBC",
+   "count": 18
+  },
+  {
+   "term": "OCX",
+   "count": 18
+  },
+  {
+   "term": "PQP",
+   "count": 18
+  },
+  {
+   "term": "BSP",
+   "count": 17
+  },
+  {
+   "term": "CAN",
+   "count": 17
+  },
+  {
+   "term": "DCK",
+   "count": 17
+  },
+  {
+   "term": "DYF",
+   "count": 17
+  },
+  {
+   "term": "FMK",
+   "count": 17
+  },
+  {
+   "term": "FSO",
+   "count": 17
+  },
+  {
+   "term": "GFG",
+   "count": 17
+  },
+  {
+   "term": "HHW",
+   "count": 17
+  },
+  {
+   "term": "HWW",
+   "count": 17
+  },
+  {
+   "term": "IQA",
+   "count": 17
+  },
+  {
+   "term": "IQI",
+   "count": 17
+  },
+  {
+   "term": "ISY",
+   "count": 17
+  },
+  {
+   "term": "JJQ",
+   "count": 17
+  },
+  {
+   "term": "KDT",
+   "count": 17
+  },
+  {
+   "term": "KMJ",
+   "count": 17
+  },
+  {
+   "term": "KYX",
+   "count": 17
+  },
+  {
+   "term": "LNI",
+   "count": 17
+  },
+  {
+   "term": "LRJ",
+   "count": 17
+  },
+  {
+   "term": "MEG",
+   "count": 17
+  },
+  {
+   "term": "MID",
+   "count": 17
+  },
+  {
+   "term": "MWS",
+   "count": 17
+  },
+  {
+   "term": "NVR",
+   "count": 17
+  },
+  {
+   "term": "OCL",
+   "count": 17
+  },
+  {
+   "term": "OEA",
+   "count": 17
+  },
+  {
+   "term": "PGW",
+   "count": 17
+  },
+  {
+   "term": "BSR",
+   "count": 16
+  },
+  {
+   "term": "DOP",
+   "count": 16
+  },
+  {
+   "term": "EBI",
+   "count": 16
+  },
+  {
+   "term": "EMA",
+   "count": 16
+  },
+  {
+   "term": "GGN",
+   "count": 16
+  },
+  {
+   "term": "GWF",
+   "count": 16
+  },
+  {
+   "term": "HAB",
+   "count": 16
+  },
+  {
+   "term": "HNR",
+   "count": 16
+  },
+  {
+   "term": "INK",
+   "count": 16
+  },
+  {
+   "term": "JOL",
+   "count": 16
+  },
+  {
+   "term": "JPK",
+   "count": 16
+  },
+  {
+   "term": "JQC",
+   "count": 16
+  },
+  {
+   "term": "KXA",
+   "count": 16
+  },
+  {
+   "term": "LNO",
+   "count": 16
+  },
+  {
+   "term": "MCZ",
+   "count": 16
+  },
+  {
+   "term": "MRN",
+   "count": 16
+  },
+  {
+   "term": "MVN",
+   "count": 16
+  },
+  {
+   "term": "NOU",
+   "count": 16
+  },
+  {
+   "term": "OHR",
+   "count": 16
+  },
+  {
+   "term": "OWL",
+   "count": 16
+  },
+  {
+   "term": "BYD",
+   "count": 15
+  },
+  {
+   "term": "CGX",
+   "count": 15
+  },
+  {
+   "term": "DHR",
+   "count": 15
+  },
+  {
+   "term": "DTW",
+   "count": 15
+  },
+  {
+   "term": "ECX",
+   "count": 15
+  },
+  {
+   "term": "FIP",
+   "count": 15
+  },
+  {
+   "term": "FTC",
+   "count": 15
+  },
+  {
+   "term": "GBW",
+   "count": 15
+  },
+  {
+   "term": "HWX",
+   "count": 15
+  },
+  {
+   "term": "JAC",
+   "count": 15
+  },
+  {
+   "term": "JDQ",
+   "count": 15
+  },
+  {
+   "term": "JHX",
+   "count": 15
+  },
+  {
+   "term": "KNK",
+   "count": 15
+  },
+  {
+   "term": "LDF",
+   "count": 15
+  },
+  {
+   "term": "LDJ",
+   "count": 15
+  },
+  {
+   "term": "LFX",
+   "count": 15
+  },
+  {
+   "term": "LGX",
+   "count": 15
+  },
+  {
+   "term": "MJO",
+   "count": 15
+  },
+  {
+   "term": "MLV",
+   "count": 15
+  },
+  {
+   "term": "MNH",
+   "count": 15
+  },
+  {
+   "term": "MPH",
+   "count": 15
+  },
+  {
+   "term": "MQL",
+   "count": 15
+  },
+  {
+   "term": "MUU",
+   "count": 15
+  },
+  {
+   "term": "NHB",
+   "count": 15
+  },
+  {
+   "term": "NSB",
+   "count": 15
+  },
+  {
+   "term": "OSR",
+   "count": 15
+  },
+  {
+   "term": "PWL",
+   "count": 15
+  },
+  {
+   "term": "DHA",
+   "count": 14
+  },
+  {
+   "term": "DQE",
+   "count": 14
+  },
+  {
+   "term": "ELW",
+   "count": 14
+  },
+  {
+   "term": "EPT",
+   "count": 14
+  },
+  {
+   "term": "ETD",
+   "count": 14
+  },
+  {
+   "term": "EZN",
+   "count": 14
+  },
+  {
+   "term": "FCH",
+   "count": 14
+  },
+  {
+   "term": "FEG",
+   "count": 14
+  },
+  {
+   "term": "FTR",
+   "count": 14
+  },
+  {
+   "term": "GAR",
+   "count": 14
+  },
+  {
+   "term": "GAZ",
+   "count": 14
+  },
+  {
+   "term": "HBL",
+   "count": 14
+  },
+  {
+   "term": "HBT",
+   "count": 14
+  },
+  {
+   "term": "HFX",
+   "count": 14
+  },
+  {
+   "term": "HIH",
+   "count": 14
+  },
+  {
+   "term": "HTD",
+   "count": 14
+  },
+  {
+   "term": "IZH",
+   "count": 14
+  },
+  {
+   "term": "JIN",
+   "count": 14
+  },
+  {
+   "term": "JJJ",
+   "count": 14
+  },
+  {
+   "term": "KDG",
+   "count": 14
+  },
+  {
+   "term": "KQM",
+   "count": 14
+  },
+  {
+   "term": "KZD",
+   "count": 14
+  },
+  {
+   "term": "LBI",
+   "count": 14
+  },
+  {
+   "term": "LXT",
+   "count": 14
+  },
+  {
+   "term": "LYC",
+   "count": 14
+  },
+  {
+   "term": "LYL",
+   "count": 14
+  },
+  {
+   "term": "MCX",
+   "count": 14
+  },
+  {
+   "term": "MGQ",
+   "count": 14
+  },
+  {
+   "term": "NEU",
+   "count": 14
+  },
+  {
+   "term": "NFJ",
+   "count": 14
+  },
+  {
+   "term": "NPQ",
+   "count": 14
+  },
+  {
+   "term": "PPB",
+   "count": 14
+  },
+  {
+   "term": "cck",
+   "count": 14
+  },
+  {
+   "term": "CAD",
+   "count": 13
+  },
+  {
+   "term": "CGN--",
+   "count": 13
+  },
+  {
+   "term": "CIT",
+   "count": 13
+  },
+  {
+   "term": "DAP",
+   "count": 13
+  },
+  {
+   "term": "DJG",
+   "count": 13
+  },
+  {
+   "term": "ECO",
+   "count": 13
+  },
+  {
+   "term": "EFQ",
+   "count": 13
+  },
+  {
+   "term": "EJL",
+   "count": 13
+  },
+  {
+   "term": "EZB",
+   "count": 13
+  },
+  {
+   "term": "EZD",
+   "count": 13
+  },
+  {
+   "term": "FNM",
+   "count": 13
+  },
+  {
+   "term": "GDZ",
+   "count": 13
+  },
+  {
+   "term": "GES",
+   "count": 13
+  },
+  {
+   "term": "GFF",
+   "count": 13
+  },
+  {
+   "term": "GGP",
+   "count": 13
+  },
+  {
+   "term": "GIF",
+   "count": 13
+  },
+  {
+   "term": "HAX",
+   "count": 13
+  },
+  {
+   "term": "HQX",
+   "count": 13
+  },
+  {
+   "term": "ISH",
+   "count": 13
+  },
+  {
+   "term": "IWO",
+   "count": 13
+  },
+  {
+   "term": "IWZ",
+   "count": 13
+  },
+  {
+   "term": "IYB",
+   "count": 13
+  },
+  {
+   "term": "JGJ",
+   "count": 13
+  },
+  {
+   "term": "JJF",
+   "count": 13
+  },
+  {
+   "term": "KOC",
+   "count": 13
+  },
+  {
+   "term": "KPQ",
+   "count": 13
+  },
+  {
+   "term": "KWD",
+   "count": 13
+  },
+  {
+   "term": "KYW",
+   "count": 13
+  },
+  {
+   "term": "LCD",
+   "count": 13
+  },
+  {
+   "term": "LIB",
+   "count": 13
+  },
+  {
+   "term": "LKF",
+   "count": 13
+  },
+  {
+   "term": "LKJ",
+   "count": 13
+  },
+  {
+   "term": "LRG",
+   "count": 13
+  },
+  {
+   "term": "LTT",
+   "count": 13
+  },
+  {
+   "term": "MOM",
+   "count": 13
+  },
+  {
+   "term": "NDC",
+   "count": 13
+  },
+  {
+   "term": "NDJ",
+   "count": 13
+  },
+  {
+   "term": "NSU",
+   "count": 13
+  },
+  {
+   "term": "OUT",
+   "count": 13
+  },
+  {
+   "term": "OWD",
+   "count": 13
+  },
+  {
+   "term": "PHC",
+   "count": 13
+  },
+  {
+   "term": "PNG",
+   "count": 13
+  },
+  {
+   "term": "PWI",
+   "count": 13
+  },
+  {
+   "term": "CBH",
+   "count": 12
+  },
+  {
+   "term": "CDD",
+   "count": 12
+  },
+  {
+   "term": "CEC",
+   "count": 12
+  },
+  {
+   "term": "DDR",
+   "count": 12
+  },
+  {
+   "term": "DPZ",
+   "count": 12
+  },
+  {
+   "term": "DRG",
+   "count": 12
+  },
+  {
+   "term": "DRM",
+   "count": 12
+  },
+  {
+   "term": "DSA",
+   "count": 12
+  },
+  {
+   "term": "DWA",
+   "count": 12
+  },
+  {
+   "term": "FDS",
+   "count": 12
+  },
+  {
+   "term": "FED",
+   "count": 12
+  },
+  {
+   "term": "FKP",
+   "count": 12
+  },
+  {
+   "term": "FPP",
+   "count": 12
+  },
+  {
+   "term": "FST",
+   "count": 12
+  },
+  {
+   "term": "FXX",
+   "count": 12
+  },
+  {
+   "term": "IKZ",
+   "count": 12
+  },
+  {
+   "term": "IME",
+   "count": 12
+  },
+  {
+   "term": "ITQ",
+   "count": 12
+  },
+  {
+   "term": "JAD",
+   "count": 12
+  },
+  {
+   "term": "JDK",
+   "count": 12
+  },
+  {
+   "term": "KFF",
+   "count": 12
+  },
+  {
+   "term": "KLI",
+   "count": 12
+  },
+  {
+   "term": "KNC",
+   "count": 12
+  },
+  {
+   "term": "KQT",
+   "count": 12
+  },
+  {
+   "term": "KTI",
+   "count": 12
+  },
+  {
+   "term": "LDP",
+   "count": 12
+  },
+  {
+   "term": "LEH",
+   "count": 12
+  },
+  {
+   "term": "LJE",
+   "count": 12
+  },
+  {
+   "term": "LKN",
+   "count": 12
+  },
+  {
+   "term": "LMD",
+   "count": 12
+  },
+  {
+   "term": "LOL",
+   "count": 12
+  },
+  {
+   "term": "LTJ",
+   "count": 12
+  },
+  {
+   "term": "MAQ",
+   "count": 12
+  },
+  {
+   "term": "MBL",
+   "count": 12
+  },
+  {
+   "term": "MGB",
+   "count": 12
+  },
+  {
+   "term": "MLM",
+   "count": 12
+  },
+  {
+   "term": "MNB",
+   "count": 12
+  },
+  {
+   "term": "NFK",
+   "count": 12
+  },
+  {
+   "term": "NLM",
+   "count": 12
+  },
+  {
+   "term": "NOE",
+   "count": 12
+  },
+  {
+   "term": "NXA",
+   "count": 12
+  },
+  {
+   "term": "OVE",
+   "count": 12
+  },
+  {
+   "term": "PTI",
+   "count": 12
+  },
+  {
+   "term": "REA",
+   "count": 12
+  },
+  {
+   "term": "BTS",
+   "count": 11
+  },
+  {
+   "term": "CAL",
+   "count": 11
+  },
+  {
+   "term": "CGZ",
+   "count": 11
+  },
+  {
+   "term": "DIP",
+   "count": 11
+  },
+  {
+   "term": "DRC",
+   "count": 11
+  },
+  {
+   "term": "DRT",
+   "count": 11
+  },
+  {
+   "term": "DTS",
+   "count": 11
+  },
+  {
+   "term": "DZJ",
+   "count": 11
+  },
+  {
+   "term": "FCL",
+   "count": 11
+  },
+  {
+   "term": "FKG",
+   "count": 11
+  },
+  {
+   "term": "GXN",
+   "count": 11
+  },
+  {
+   "term": "HGC",
+   "count": 11
+  },
+  {
+   "term": "HST",
+   "count": 11
+  },
+  {
+   "term": "IEO",
+   "count": 11
+  },
+  {
+   "term": "IKD",
+   "count": 11
+  },
+  {
+   "term": "IKY",
+   "count": 11
+  },
+  {
+   "term": "IWJ",
+   "count": 11
+  },
+  {
+   "term": "JEB",
+   "count": 11
+  },
+  {
+   "term": "JHS",
+   "count": 11
+  },
+  {
+   "term": "JIF",
+   "count": 11
+  },
+  {
+   "term": "JOZ",
+   "count": 11
+  },
+  {
+   "term": "JTQ",
+   "count": 11
+  },
+  {
+   "term": "KNN",
+   "count": 11
+  },
+  {
+   "term": "KRG",
+   "count": 11
+  },
+  {
+   "term": "KSB",
+   "count": 11
+  },
+  {
+   "term": "KYG",
+   "count": 11
+  },
+  {
+   "term": "LBR",
+   "count": 11
+  },
+  {
+   "term": "LCO",
+   "count": 11
+  },
+  {
+   "term": "LDS",
+   "count": 11
+  },
+  {
+   "term": "LLH",
+   "count": 11
+  },
+  {
+   "term": "LQR",
+   "count": 11
+  },
+  {
+   "term": "LYR",
+   "count": 11
+  },
+  {
+   "term": "MZP",
+   "count": 11
+  },
+  {
+   "term": "NBE",
+   "count": 11
+  },
+  {
+   "term": "NGY",
+   "count": 11
+  },
+  {
+   "term": "NJR",
+   "count": 11
+  },
+  {
+   "term": "NKX",
+   "count": 11
+  },
+  {
+   "term": "NPL",
+   "count": 11
+  },
+  {
+   "term": "NPM",
+   "count": 11
+  },
+  {
+   "term": "OBO",
+   "count": 11
+  },
+  {
+   "term": "ODP",
+   "count": 11
+  },
+  {
+   "term": "OZO",
+   "count": 11
+  },
+  {
+   "term": "PAM",
+   "count": 11
+  },
+  {
+   "term": "PFF",
+   "count": 11
+  },
+  {
+   "term": "PKD",
+   "count": 11
+  },
+  {
+   "term": "QLT",
+   "count": 11
+  },
+  {
+   "term": "BYE",
+   "count": 10
+  },
+  {
+   "term": "CBI",
+   "count": 10
+  },
+  {
+   "term": "CEK",
+   "count": 10
+  },
+  {
+   "term": "CGS",
+   "count": 10
+  },
+  {
+   "term": "CIC",
+   "count": 10
+  },
+  {
+   "term": "CJY",
+   "count": 10
+  },
+  {
+   "term": "DIF",
+   "count": 10
+  },
+  {
+   "term": "DRA",
+   "count": 10
+  },
+  {
+   "term": "DXF",
+   "count": 10
+  },
+  {
+   "term": "DXH",
+   "count": 10
+  },
+  {
+   "term": "DXO",
+   "count": 10
+  },
+  {
+   "term": "ECN",
+   "count": 10
+  },
+  {
+   "term": "ELC",
+   "count": 10
+  },
+  {
+   "term": "EZC",
+   "count": 10
+  },
+  {
+   "term": "FFA",
+   "count": 10
+  },
+  {
+   "term": "FFL",
+   "count": 10
+  },
+  {
+   "term": "FFT",
+   "count": 10
+  },
+  {
+   "term": "FHI",
+   "count": 10
+  },
+  {
+   "term": "FKR",
+   "count": 10
+  },
+  {
+   "term": "GAG",
+   "count": 10
+  },
+  {
+   "term": "GEN",
+   "count": 10
+  },
+  {
+   "term": "GFO",
+   "count": 10
+  },
+  {
+   "term": "GKA",
+   "count": 10
+  },
+  {
+   "term": "GKL",
+   "count": 10
+  },
+  {
+   "term": "GNX",
+   "count": 10
+  },
+  {
+   "term": "GYB",
+   "count": 10
+  },
+  {
+   "term": "HNO",
+   "count": 10
+  },
+  {
+   "term": "HOZ",
+   "count": 10
+  },
+  {
+   "term": "IDP",
+   "count": 10
+  },
+  {
+   "term": "ILJ",
+   "count": 10
+  },
+  {
+   "term": "ISA",
+   "count": 10
+  },
+  {
+   "term": "ISW",
+   "count": 10
+  },
+  {
+   "term": "JBP",
+   "count": 10
+  },
+  {
+   "term": "KIJ",
+   "count": 10
+  },
+  {
+   "term": "KMW",
+   "count": 10
+  },
+  {
+   "term": "KXG",
+   "count": 10
+  },
+  {
+   "term": "KZH",
+   "count": 10
+  },
+  {
+   "term": "LHC",
+   "count": 10
+  },
+  {
+   "term": "LNR",
+   "count": 10
+  },
+  {
+   "term": "LRK",
+   "count": 10
+  },
+  {
+   "term": "MLT",
+   "count": 10
+  },
+  {
+   "term": "MSW",
+   "count": 10
+  },
+  {
+   "term": "NGE",
+   "count": 10
+  },
+  {
+   "term": "NHJ",
+   "count": 10
+  },
+  {
+   "term": "OCY",
+   "count": 10
+  },
+  {
+   "term": "ODG",
+   "count": 10
+  },
+  {
+   "term": "OKE",
+   "count": 10
+  },
+  {
+   "term": "OVN",
+   "count": 10
+  },
+  {
+   "term": "OWQ",
+   "count": 10
+  },
+  {
+   "term": "PER",
+   "count": 10
+  },
+  {
+   "term": "PND",
+   "count": 10
+  },
+  {
+   "term": "QEW",
+   "count": 10
+  },
+  {
+   "term": "QLG",
+   "count": 10
+  },
+  {
+   "term": "CCQ",
+   "count": 9
+  },
+  {
+   "term": "CGJ",
+   "count": 9
+  },
+  {
+   "term": "CGL",
+   "count": 9
+  },
+  {
+   "term": "DHX",
+   "count": 9
+  },
+  {
+   "term": "DKB",
+   "count": 9
+  },
+  {
+   "term": "DLZ",
+   "count": 9
+  },
+  {
+   "term": "DWO",
+   "count": 9
+  },
+  {
+   "term": "EMF",
+   "count": 9
+  },
+  {
+   "term": "EZW",
+   "count": 9
+  },
+  {
+   "term": "FAS",
+   "count": 9
+  },
+  {
+   "term": "FBN",
+   "count": 9
+  },
+  {
+   "term": "FWM",
+   "count": 9
+  },
+  {
+   "term": "FZW",
+   "count": 9
+  },
+  {
+   "term": "GDJ",
+   "count": 9
+  },
+  {
+   "term": "GHH",
+   "count": 9
+  },
+  {
+   "term": "GIM",
+   "count": 9
+  },
+  {
+   "term": "HKI",
+   "count": 9
+  },
+  {
+   "term": "HWN",
+   "count": 9
+  },
+  {
+   "term": "IMA",
+   "count": 9
+  },
+  {
+   "term": "INP",
+   "count": 9
+  },
+  {
+   "term": "INX",
+   "count": 9
+  },
+  {
+   "term": "IZD",
+   "count": 9
+  },
+  {
+   "term": "JFM",
+   "count": 9
+  },
+  {
+   "term": "JOS",
+   "count": 9
+  },
+  {
+   "term": "JPI",
+   "count": 9
+  },
+  {
+   "term": "JSS",
+   "count": 9
+  },
+  {
+   "term": "JTC",
+   "count": 9
+  },
+  {
+   "term": "JTS",
+   "count": 9
+  },
+  {
+   "term": "JTY",
+   "count": 9
+  },
+  {
+   "term": "KKO",
+   "count": 9
+  },
+  {
+   "term": "KKY",
+   "count": 9
+  },
+  {
+   "term": "KQZ",
+   "count": 9
+  },
+  {
+   "term": "KRR",
+   "count": 9
+  },
+  {
+   "term": "KTN",
+   "count": 9
+  },
+  {
+   "term": "LBH",
+   "count": 9
+  },
+  {
+   "term": "LBS",
+   "count": 9
+  },
+  {
+   "term": "LFZ",
+   "count": 9
+  },
+  {
+   "term": "LKB",
+   "count": 9
+  },
+  {
+   "term": "LYU",
+   "count": 9
+  },
+  {
+   "term": "MEQ",
+   "count": 9
+  },
+  {
+   "term": "MGO",
+   "count": 9
+  },
+  {
+   "term": "MLN",
+   "count": 9
+  },
+  {
+   "term": "MQG",
+   "count": 9
+  },
+  {
+   "term": "MQN",
+   "count": 9
+  },
+  {
+   "term": "MRR",
+   "count": 9
+  },
+  {
+   "term": "MTD",
+   "count": 9
+  },
+  {
+   "term": "MTF",
+   "count": 9
+  },
+  {
+   "term": "MUH",
+   "count": 9
+  },
+  {
+   "term": "NA",
+   "count": 9
+  },
+  {
+   "term": "NAC",
+   "count": 9
+  },
+  {
+   "term": "NHX",
+   "count": 9
+  },
+  {
+   "term": "NQI",
+   "count": 9
+  },
+  {
+   "term": "OII",
+   "count": 9
+  },
+  {
+   "term": "OUO",
+   "count": 9
+  },
+  {
+   "term": "PDJ",
+   "count": 9
+  },
+  {
+   "term": "PLF",
+   "count": 9
+  },
+  {
+   "term": "QAN",
+   "count": 9
+  },
+  {
+   "term": "QOF",
+   "count": 9
+  },
+  {
+   "term": "CEO",
+   "count": 8
+  },
+  {
+   "term": "CFJ",
+   "count": 8
+  },
+  {
+   "term": "CFP",
+   "count": 8
+  },
+  {
+   "term": "DTB",
+   "count": 8
+  },
+  {
+   "term": "DXG",
+   "count": 8
+  },
+  {
+   "term": "DYE",
+   "count": 8
+  },
+  {
+   "term": "DZL",
+   "count": 8
+  },
+  {
+   "term": "EFB",
+   "count": 8
+  },
+  {
+   "term": "EJF",
+   "count": 8
+  },
+  {
+   "term": "EKC",
+   "count": 8
+  },
+  {
+   "term": "EOB",
+   "count": 8
+  },
+  {
+   "term": "EOX",
+   "count": 8
+  },
+  {
+   "term": "FET",
+   "count": 8
+  },
+  {
+   "term": "FGA",
+   "count": 8
+  },
+  {
+   "term": "FJS",
+   "count": 8
+  },
+  {
+   "term": "FLF",
+   "count": 8
+  },
+  {
+   "term": "FPB",
+   "count": 8
+  },
+  {
+   "term": "GAX",
+   "count": 8
+  },
+  {
+   "term": "GBO",
+   "count": 8
+  },
+  {
+   "term": "GCB",
+   "count": 8
+  },
+  {
+   "term": "GDO",
+   "count": 8
+  },
+  {
+   "term": "GKR",
+   "count": 8
+  },
+  {
+   "term": "HDC",
+   "count": 8
+  },
+  {
+   "term": "HDD",
+   "count": 8
+  },
+  {
+   "term": "HFM",
+   "count": 8
+  },
+  {
+   "term": "HGX",
+   "count": 8
+  },
+  {
+   "term": "HJO",
+   "count": 8
+  },
+  {
+   "term": "HWQ",
+   "count": 8
+  },
+  {
+   "term": "HXC",
+   "count": 8
+  },
+  {
+   "term": "HXI",
+   "count": 8
+  },
+  {
+   "term": "IWE",
+   "count": 8
+  },
+  {
+   "term": "JAF",
+   "count": 8
+  },
+  {
+   "term": "JDO",
+   "count": 8
+  },
+  {
+   "term": "JTW",
+   "count": 8
+  },
+  {
+   "term": "JTZ",
+   "count": 8
+  },
+  {
+   "term": "KGB",
+   "count": 8
+  },
+  {
+   "term": "KLS",
+   "count": 8
+  },
+  {
+   "term": "KRI",
+   "count": 8
+  },
+  {
+   "term": "LKQ",
+   "count": 8
+  },
+  {
+   "term": "LTK",
+   "count": 8
+  },
+  {
+   "term": "LZC",
+   "count": 8
+  },
+  {
+   "term": "LZN",
+   "count": 8
+  },
+  {
+   "term": "MRZ",
+   "count": 8
+  },
+  {
+   "term": "MTA",
+   "count": 8
+  },
+  {
+   "term": "MVC",
+   "count": 8
+  },
+  {
+   "term": "NEK",
+   "count": 8
+  },
+  {
+   "term": "NPD",
+   "count": 8
+  },
+  {
+   "term": "NPJ",
+   "count": 8
+  },
+  {
+   "term": "NWR",
+   "count": 8
+  },
+  {
+   "term": "OCK",
+   "count": 8
+  },
+  {
+   "term": "OFQ",
+   "count": 8
+  },
+  {
+   "term": "ONN",
+   "count": 8
+  },
+  {
+   "term": "OOE",
+   "count": 8
+  },
+  {
+   "term": "OZN",
+   "count": 8
+  },
+  {
+   "term": "PXP",
+   "count": 8
+  },
+  {
+   "term": "QTF",
+   "count": 8
+  },
+  {
+   "term": "RHP",
+   "count": 8
+  },
+  {
+   "term": "SFD",
+   "count": 8
+  },
+  {
+   "term": "BTC",
+   "count": 7
+  },
+  {
+   "term": "BZE",
+   "count": 7
+  },
+  {
+   "term": "CBL",
+   "count": 7
+  },
+  {
+   "term": "CBP",
+   "count": 7
+  },
+  {
+   "term": "CCX",
+   "count": 7
+  },
+  {
+   "term": "CGR",
+   "count": 7
+  },
+  {
+   "term": "CIN",
+   "count": 7
+  },
+  {
+   "term": "DBF",
+   "count": 7
+  },
+  {
+   "term": "DHN",
+   "count": 7
+  },
+  {
+   "term": "DIS",
+   "count": 7
+  },
+  {
+   "term": "DJR",
+   "count": 7
+  },
+  {
+   "term": "EGJ",
+   "count": 7
+  },
+  {
+   "term": "EKB",
+   "count": 7
+  },
+  {
+   "term": "EZY",
+   "count": 7
+  },
+  {
+   "term": "FAQ",
+   "count": 7
+  },
+  {
+   "term": "FBO",
+   "count": 7
+  },
+  {
+   "term": "FEO",
+   "count": 7
+  },
+  {
+   "term": "FFX",
+   "count": 7
+  },
+  {
+   "term": "FGY",
+   "count": 7
+  },
+  {
+   "term": "FIE",
+   "count": 7
+  },
+  {
+   "term": "FJI",
+   "count": 7
+  },
+  {
+   "term": "FLD",
+   "count": 7
+  },
+  {
+   "term": "FLG",
+   "count": 7
+  },
+  {
+   "term": "FNJ",
+   "count": 7
+  },
+  {
+   "term": "FOS",
+   "count": 7
+  },
+  {
+   "term": "FRW",
+   "count": 7
+  },
+  {
+   "term": "FSH",
+   "count": 7
+  },
+  {
+   "term": "GAB",
+   "count": 7
+  },
+  {
+   "term": "GCD",
+   "count": 7
+  }
+ ],
+ "recall_root_causes": [
+  {
+   "term": "Other",
+   "count": 8928
+  },
+  {
+   "term": "Device Design",
+   "count": 7642
+  },
+  {
+   "term": "Under Investigation by firm",
+   "count": 6848
+  },
+  {
+   "term": "Process control",
+   "count": 6516
+  },
+  {
+   "term": "Nonconforming Material/Component",
+   "count": 5899
+  },
+  {
+   "term": "Software design",
+   "count": 3463
+  },
+  {
+   "term": "Packaging",
+   "count": 1663
+  },
+  {
+   "term": "Component design/selection",
+   "count": 1607
+  },
+  {
+   "term": "Packaging process control",
+   "count": 1454
+  },
+  {
+   "term": "Process design",
+   "count": 1203
+  },
+  {
+   "term": "Employee error",
+   "count": 1162
+  },
+  {
+   "term": "No Marketing Application",
+   "count": 954
+  },
+  {
+   "term": "Process change control",
+   "count": 922
+  },
+  {
+   "term": "Error in labeling",
+   "count": 896
+  },
+  {
+   "term": "Package design/selection",
+   "count": 848
+  },
+  {
+   "term": "Labeling design",
+   "count": 845
+  },
+  {
+   "term": "Material/Component Contamination",
+   "count": 709
+  },
+  {
+   "term": "Unknown/Undetermined by firm",
+   "count": 650
+  },
+  {
+   "term": "Equipment maintenance",
+   "count": 641
+  },
+  {
+   "term": "Labeling Change Control",
+   "count": 603
+  },
+  {
+   "term": "Labeling mix-ups",
+   "count": 571
+  },
+  {
+   "term": "Component change control",
+   "count": 527
+  },
+  {
+   "term": "Mixed-up of materials/components",
+   "count": 434
+  },
+  {
+   "term": "Radiation Control for Health and Safety Act",
+   "count": 418
+  },
+  {
+   "term": "Labeling False and Misleading",
+   "count": 392
+  },
+  {
+   "term": "Pending",
+   "count": 344
+  },
+  {
+   "term": "Use error",
+   "count": 323
+  },
+  {
+   "term": "Storage",
+   "count": 306
+  },
+  {
+   "term": "Packaging change control",
+   "count": 304
+  },
+  {
+   "term": "Vendor change control",
+   "count": 288
+  },
+  {
+   "term": "Environmental control",
+   "count": 249
+  },
+  {
+   "term": "Software Design Change",
+   "count": 226
+  },
+  {
+   "term": "Software change control",
+   "count": 218
+  },
+  {
+   "term": "Incorrect or no expiration date",
+   "count": 187
+  },
+  {
+   "term": "Software Manufacturing/Software Deployment",
+   "count": 137
+  },
+  {
+   "term": "Software design (manufacturing process)",
+   "count": 128
+  },
+  {
+   "term": "Reprocessing Controls",
+   "count": 114
+  },
+  {
+   "term": "PMA",
+   "count": 109
+  },
+  {
+   "term": "Manufacturing material removal",
+   "count": 98
+  },
+  {
+   "term": "Software in the Use Environment",
+   "count": 82
+  },
+  {
+   "term": "Release of Material/Component prior to receiving test results",
+   "count": 76
+  },
+  {
+   "term": "Finished device change control",
+   "count": 48
+  },
+  {
+   "term": "Counterfeit",
+   "count": 4
+  }
+ ],
+ "recall_status": [
+  {
+   "term": "Terminated",
+   "count": 44631
+  },
+  {
+   "term": "Open, Classified",
+   "count": 13974
+  },
+  {
+   "term": "Completed",
+   "count": 444
+  }
+ ],
+ "enforcement_classification": [
+  {
+   "term": "Class II",
+   "count": 35141
+  },
+  {
+   "term": "Class I",
+   "count": 3625
+  },
+  {
+   "term": "Class III",
+   "count": 1027
+  },
+  {
+   "term": "Not Yet Classified",
+   "count": 1
+  }
+ ],
+ "enforcement_voluntary": [
+  {
+   "term": "Voluntary: Firm initiated",
+   "count": 39493
+  },
+  {
+   "term": "FDA Mandated",
+   "count": 283
+  },
+  {
+   "term": "",
+   "count": 10
+  },
+  {
+   "term": "N/A",
+   "count": 8
+  }
+ ],
+ "enforcement_notification": [
+  {
+   "term": "Letter",
+   "count": 30231
+  },
+  {
+   "term": "E-Mail",
+   "count": 4509
+  },
+  {
+   "term": "Two or more of the following: Email, Fax, Letter, Press Release, Telephone, Visit",
+   "count": 3029
+  },
+  {
+   "term": "Telephone",
+   "count": 622
+  },
+  {
+   "term": "N/A",
+   "count": 502
+  },
+  {
+   "term": "",
+   "count": 402
+  },
+  {
+   "term": "Visit",
+   "count": 239
+  },
+  {
+   "term": "Other",
+   "count": 167
+  },
+  {
+   "term": "Press Release",
+   "count": 82
+  },
+  {
+   "term": "FAX",
+   "count": 11
+  }
+ ],
+ "enforcement_status": [
+  {
+   "term": "Terminated",
+   "count": 25319
+  },
+  {
+   "term": "Ongoing",
+   "count": 13856
+  },
+  {
+   "term": "Completed",
+   "count": 619
+  }
+ ],
+ "event_type_by_year": {
+  "2000": [
+   {
+    "term": "Malfunction",
+    "count": 30118
+   },
+   {
+    "term": "Injury",
+    "count": 16677
+   },
+   {
+    "term": "Other",
+    "count": 3994
+   },
+   {
+    "term": "Death",
+    "count": 1331
+   },
+   {
+    "term": "",
+    "count": 449
+   }
+  ],
+  "2005": [
+   {
+    "term": "Malfunction",
+    "count": 57187
+   },
+   {
+    "term": "Injury",
+    "count": 30639
+   },
+   {
+    "term": "Other",
+    "count": 7314
+   },
+   {
+    "term": "Death",
+    "count": 2496
+   },
+   {
+    "term": "",
+    "count": 1315
+   }
+  ],
+  "2010": [
+   {
+    "term": "Malfunction",
+    "count": 175213
+   },
+   {
+    "term": "Injury",
+    "count": 111229
+   },
+   {
+    "term": "Other",
+    "count": 8083
+   },
+   {
+    "term": "Death",
+    "count": 6291
+   },
+   {
+    "term": "",
+    "count": 2496
+   },
+   {
+    "term": "No answer provided",
+    "count": 1
+   }
+  ],
+  "2015": [
+   {
+    "term": "Malfunction",
+    "count": 592387
+   },
+   {
+    "term": "Injury",
+    "count": 247523
+   },
+   {
+    "term": "Death",
+    "count": 17530
+   },
+   {
+    "term": "",
+    "count": 2971
+   },
+   {
+    "term": "Other",
+    "count": 1383
+   },
+   {
+    "term": "No answer provided",
+    "count": 6
+   }
+  ],
+  "2018": [
+   {
+    "term": "Malfunction",
+    "count": 699332
+   },
+   {
+    "term": "Injury",
+    "count": 338329
+   },
+   {
+    "term": "Death",
+    "count": 9727
+   },
+   {
+    "term": "",
+    "count": 340
+   },
+   {
+    "term": "No answer provided",
+    "count": 329
+   },
+   {
+    "term": "Other",
+    "count": 25
+   }
+  ],
+  "2021": [
+   {
+    "term": "Malfunction",
+    "count": 1198383
+   },
+   {
+    "term": "Injury",
+    "count": 819944
+   },
+   {
+    "term": "Death",
+    "count": 9552
+   },
+   {
+    "term": "",
+    "count": 341
+   },
+   {
+    "term": "No answer provided",
+    "count": 81
+   },
+   {
+    "term": "Other",
+    "count": 8
+   }
+  ],
+  "2024": [
+   {
+    "term": "Malfunction",
+    "count": 1482075
+   },
+   {
+    "term": "Injury",
+    "count": 1129339
+   },
+   {
+    "term": "Death",
+    "count": 15258
+   },
+   {
+    "term": "Other",
+    "count": 423
+   },
+   {
+    "term": "No answer provided",
+    "count": 55
+   }
+  ]
+ },
+ "enforcement_classification_by_year": {
+  "2006": [
+   {
+    "term": "Class II",
+    "count": 8
+   },
+   {
+    "term": "Class I",
+    "count": 3
+   },
+   {
+    "term": "Class III",
+    "count": 1
+   }
+  ],
+  "2010": [
+   {
+    "term": "Class II",
+    "count": 60
+   },
+   {
+    "term": "Class III",
+    "count": 5
+   }
+  ],
+  "2014": [
+   {
+    "term": "Class II",
+    "count": 2116
+   },
+   {
+    "term": "Class I",
+    "count": 554
+   },
+   {
+    "term": "Class III",
+    "count": 59
+   }
+  ],
+  "2018": [
+   {
+    "term": "Class II",
+    "count": 2849
+   },
+   {
+    "term": "Class I",
+    "count": 98
+   },
+   {
+    "term": "Class III",
+    "count": 66
+   }
+  ],
+  "2022": [
+   {
+    "term": "Class II",
+    "count": 2039
+   },
+   {
+    "term": "Class I",
+    "count": 177
+   },
+   {
+    "term": "Class III",
+    "count": 60
+   }
+  ],
+  "2025": [
+   {
+    "term": "Class II",
+    "count": 2350
+   },
+   {
+    "term": "Class I",
+    "count": 377
+   },
+   {
+    "term": "Class III",
+    "count": 110
+   }
+  ]
+ },
+ "infusion_scope": {
+  "FRN": {
+   "event_total": 1827009,
+   "recall_total": 718
+  },
+  "QFG": {
+   "event_total": 1260826,
+   "recall_total": 21
+  },
+  "OYC": {
+   "event_total": 890539,
+   "recall_total": 34
+  },
+  "LZG": {
+   "event_total": 539077,
+   "recall_total": 126
+  },
+  "LKK": {
+   "event_total": 116799,
+   "recall_total": 132
+  },
+  "MEA": {
+   "event_total": 32663,
+   "recall_total": 46
+  },
+  "MEB": {
+   "event_total": 33422,
+   "recall_total": 109
+  },
+  "LZH": {
+   "event_total": 14912,
+   "recall_total": 24
+  },
+  "QJY": {
+   "event_total": 351,
+   "recall_total": 0
+  },
+  "MRH": {
+   "event_total": 134,
+   "recall_total": 0
+  },
+  "LDR": {
+   "event_total": 73,
+   "recall_total": 5
+  },
+  "OPP": {
+   "event_total": 33,
+   "recall_total": 1
+  },
+  "FIH": {
+   "event_total": 140,
+   "recall_total": 0
+  },
+  "LZF": {
+   "event_total": 2,
+   "recall_total": 1
+  }
+ },
+ "event_fill": {
+  "_overall": {
+   "event_type": 25711469,
+   "date_of_event": 22047808,
+   "source_type": 25711469,
+   "reporter_occupation_code": 25711469,
+   "product_problems": 25578128,
+   "summary_report_flag": 25711469,
+   "health_professional": 25711469,
+   "remedial_action": 25711469,
+   "number_devices_in_event": 25711469,
+   "adverse_event_flag": 25711469,
+   "device.brand_name": 25697946,
+   "device.generic_name": 25697946,
+   "device.model_number": 25697946,
+   "device.lot_number": 25697946,
+   "device.udi_di": 25446404,
+   "device.device_report_product_code": 25697946,
+   "device.manufacturer_d_name": 25697946,
+   "device.openfda.regulation_number": 25675588,
+   "mdr_text.text": 25472483
+  },
+  "1995": {
+   "event_type": 9758,
+   "date_of_event": 7493,
+   "source_type": 9758,
+   "reporter_occupation_code": 9758,
+   "product_problems": 7390,
+   "summary_report_flag": 9758,
+   "health_professional": 9758,
+   "remedial_action": 9758,
+   "number_devices_in_event": 9758,
+   "adverse_event_flag": 9758,
+   "device.brand_name": 9758,
+   "device.generic_name": 9758,
+   "device.model_number": 9758,
+   "device.lot_number": 9758,
+   "device.udi_di": 0,
+   "device.device_report_product_code": 9758,
+   "device.manufacturer_d_name": 9758,
+   "device.openfda.regulation_number": 9546,
+   "mdr_text.text": 9743
+  },
+  "2000": {
+   "event_type": 52569,
+   "date_of_event": 41692,
+   "source_type": 52569,
+   "reporter_occupation_code": 52569,
+   "product_problems": 52228,
+   "summary_report_flag": 52569,
+   "health_professional": 52569,
+   "remedial_action": 52569,
+   "number_devices_in_event": 52569,
+   "adverse_event_flag": 52569,
+   "device.brand_name": 52568,
+   "device.generic_name": 52568,
+   "device.model_number": 52568,
+   "device.lot_number": 52568,
+   "device.udi_di": 52568,
+   "device.device_report_product_code": 52568,
+   "device.manufacturer_d_name": 52568,
+   "device.openfda.regulation_number": 51713,
+   "mdr_text.text": 49407
+  },
+  "2005": {
+   "event_type": 98951,
+   "date_of_event": 80457,
+   "source_type": 98951,
+   "reporter_occupation_code": 98951,
+   "product_problems": 97788,
+   "summary_report_flag": 98951,
+   "health_professional": 98951,
+   "remedial_action": 98951,
+   "number_devices_in_event": 98951,
+   "adverse_event_flag": 98951,
+   "device.brand_name": 98948,
+   "device.generic_name": 98948,
+   "device.model_number": 98948,
+   "device.lot_number": 98948,
+   "device.udi_di": 98948,
+   "device.device_report_product_code": 98948,
+   "device.manufacturer_d_name": 98948,
+   "device.openfda.regulation_number": 97531,
+   "mdr_text.text": 97494
+  },
+  "2010": {
+   "event_type": 303313,
+   "date_of_event": 262662,
+   "source_type": 303313,
+   "reporter_occupation_code": 303313,
+   "product_problems": 301549,
+   "summary_report_flag": 303313,
+   "health_professional": 303313,
+   "remedial_action": 303313,
+   "number_devices_in_event": 303313,
+   "adverse_event_flag": 303313,
+   "device.brand_name": 303228,
+   "device.generic_name": 303228,
+   "device.model_number": 303228,
+   "device.lot_number": 303228,
+   "device.udi_di": 303228,
+   "device.device_report_product_code": 303228,
+   "device.manufacturer_d_name": 303228,
+   "device.openfda.regulation_number": 302257,
+   "mdr_text.text": 293835
+  },
+  "2015": {
+   "event_type": 861800,
+   "date_of_event": 628227,
+   "source_type": 861800,
+   "reporter_occupation_code": 861800,
+   "product_problems": 861655,
+   "summary_report_flag": 861800,
+   "health_professional": 861800,
+   "remedial_action": 861800,
+   "number_devices_in_event": 861800,
+   "adverse_event_flag": 861800,
+   "device.brand_name": 860675,
+   "device.generic_name": 860675,
+   "device.model_number": 860675,
+   "device.lot_number": 860675,
+   "device.udi_di": 860675,
+   "device.device_report_product_code": 860675,
+   "device.manufacturer_d_name": 860675,
+   "device.openfda.regulation_number": 859317,
+   "mdr_text.text": 861160
+  },
+  "2018": {
+   "event_type": 1048082,
+   "date_of_event": 900261,
+   "source_type": 1048082,
+   "reporter_occupation_code": 1048082,
+   "product_problems": 1048075,
+   "summary_report_flag": 1048082,
+   "health_professional": 1048082,
+   "remedial_action": 1048082,
+   "number_devices_in_event": 1048082,
+   "adverse_event_flag": 1048082,
+   "device.brand_name": 1044381,
+   "device.generic_name": 1044381,
+   "device.model_number": 1044381,
+   "device.lot_number": 1044381,
+   "device.udi_di": 1044381,
+   "device.device_report_product_code": 1044381,
+   "device.manufacturer_d_name": 1044381,
+   "device.openfda.regulation_number": 1044203,
+   "mdr_text.text": 1047484
+  },
+  "2021": {
+   "event_type": 2028309,
+   "date_of_event": 1781144,
+   "source_type": 2028309,
+   "reporter_occupation_code": 2028309,
+   "product_problems": 2028247,
+   "summary_report_flag": 2028309,
+   "health_professional": 2028309,
+   "remedial_action": 2028309,
+   "number_devices_in_event": 2028309,
+   "adverse_event_flag": 2028309,
+   "device.brand_name": 2028308,
+   "device.generic_name": 2028308,
+   "device.model_number": 2028308,
+   "device.lot_number": 2028308,
+   "device.udi_di": 2028308,
+   "device.device_report_product_code": 2028308,
+   "device.manufacturer_d_name": 2028308,
+   "device.openfda.regulation_number": 2028225,
+   "mdr_text.text": 2028034
+  },
+  "2024": {
+   "event_type": 2627150,
+   "date_of_event": 2425710,
+   "source_type": 2627150,
+   "reporter_occupation_code": 2627150,
+   "product_problems": 2606699,
+   "summary_report_flag": 2627150,
+   "health_professional": 2627150,
+   "remedial_action": 2627150,
+   "number_devices_in_event": 2627150,
+   "adverse_event_flag": 2627150,
+   "device.brand_name": 2627123,
+   "device.generic_name": 2627123,
+   "device.model_number": 2627123,
+   "device.lot_number": 2627123,
+   "device.udi_di": 2627123,
+   "device.device_report_product_code": 2627123,
+   "device.manufacturer_d_name": 2627123,
+   "device.openfda.regulation_number": 2627109,
+   "mdr_text.text": 2626933
+  },
+  "2026": {
+   "event_type": 2078319,
+   "date_of_event": 1964667,
+   "source_type": 2078319,
+   "reporter_occupation_code": 2078319,
+   "product_problems": 2065890,
+   "summary_report_flag": 2078319,
+   "health_professional": 2078319,
+   "remedial_action": 2078319,
+   "number_devices_in_event": 2078319,
+   "adverse_event_flag": 2078319,
+   "device.brand_name": 2078311,
+   "device.generic_name": 2078311,
+   "device.model_number": 2078311,
+   "device.lot_number": 2078311,
+   "device.udi_di": 2078311,
+   "device.device_report_product_code": 2078311,
+   "device.manufacturer_d_name": 2078311,
+   "device.openfda.regulation_number": 2078154,
+   "mdr_text.text": 1939484
+  }
+ },
+ "event_fill_years_meta": {
+  "years": [
+   1995,
+   2000,
+   2005,
+   2010,
+   2015,
+   2018,
+   2021,
+   2024,
+   2026
+  ],
+  "denominators": {
+   "1995": 9758,
+   "2000": 52569,
+   "2005": 98951,
+   "2010": 303313,
+   "2015": 861800,
+   "2018": 1048082,
+   "2021": 2028309,
+   "2024": 2627150,
+   "2026": 2078319
+  }
+ },
+ "recall_fill": {
+  "_overall": {
+   "product_code": 58690,
+   "product_description": 59049,
+   "reason_for_recall": 59002,
+   "root_cause_description": 59036,
+   "recalling_firm": 59048,
+   "code_info": 59049,
+   "event_date_initiated": 59049,
+   "event_date_terminated": 44584,
+   "event_date_posted": 45472,
+   "product_quantity": 55316,
+   "distribution_pattern": 59005,
+   "action": 58723,
+   "openfda.k_number": 52000,
+   "openfda.device_class": 57764,
+   "firm_fda_number": 0
+  },
+  "2005": {
+   "product_code": 1604,
+   "product_description": 1611,
+   "reason_for_recall": 1611,
+   "root_cause_description": 1611,
+   "recalling_firm": 1611,
+   "code_info": 1611,
+   "event_date_initiated": 1611,
+   "event_date_terminated": 1605,
+   "event_date_posted": 1608,
+   "product_quantity": 1382,
+   "distribution_pattern": 1602,
+   "action": 1355,
+   "openfda.k_number": 1300,
+   "openfda.device_class": 1593,
+   "firm_fda_number": 0
+  },
+  "2010": {
+   "product_code": 2977,
+   "product_description": 2984,
+   "reason_for_recall": 2984,
+   "root_cause_description": 2984,
+   "recalling_firm": 2984,
+   "code_info": 2984,
+   "event_date_initiated": 2984,
+   "event_date_terminated": 2983,
+   "event_date_posted": 2959,
+   "product_quantity": 2757,
+   "distribution_pattern": 2984,
+   "action": 2984,
+   "openfda.k_number": 2775,
+   "openfda.device_class": 2951,
+   "firm_fda_number": 0
+  },
+  "2015": {
+   "product_code": 2907,
+   "product_description": 2907,
+   "reason_for_recall": 2907,
+   "root_cause_description": 2907,
+   "recalling_firm": 2907,
+   "code_info": 2907,
+   "event_date_initiated": 2907,
+   "event_date_terminated": 2842,
+   "event_date_posted": 2343,
+   "product_quantity": 2857,
+   "distribution_pattern": 2907,
+   "action": 2906,
+   "openfda.k_number": 2652,
+   "openfda.device_class": 2883,
+   "firm_fda_number": 0
+  },
+  "2018": {
+   "product_code": 3012,
+   "product_description": 3013,
+   "reason_for_recall": 2991,
+   "root_cause_description": 3012,
+   "recalling_firm": 3013,
+   "code_info": 3013,
+   "event_date_initiated": 3013,
+   "event_date_terminated": 2799,
+   "event_date_posted": 720,
+   "product_quantity": 2813,
+   "distribution_pattern": 3013,
+   "action": 3012,
+   "openfda.k_number": 2851,
+   "openfda.device_class": 3009,
+   "firm_fda_number": 0
+  },
+  "2021": {
+   "product_code": 2259,
+   "product_description": 2260,
+   "reason_for_recall": 2260,
+   "root_cause_description": 2260,
+   "recalling_firm": 2260,
+   "code_info": 2260,
+   "event_date_initiated": 2260,
+   "event_date_terminated": 1283,
+   "event_date_posted": 351,
+   "product_quantity": 2060,
+   "distribution_pattern": 2260,
+   "action": 2255,
+   "openfda.k_number": 1880,
+   "openfda.device_class": 2240,
+   "firm_fda_number": 0
+  },
+  "2024": {
+   "product_code": 3277,
+   "product_description": 3277,
+   "reason_for_recall": 3277,
+   "root_cause_description": 3277,
+   "recalling_firm": 3277,
+   "code_info": 3277,
+   "event_date_initiated": 3277,
+   "event_date_terminated": 1,
+   "event_date_posted": 3277,
+   "product_quantity": 3037,
+   "distribution_pattern": 3277,
+   "action": 3275,
+   "openfda.k_number": 2753,
+   "openfda.device_class": 3272,
+   "firm_fda_number": 0
+  }
+ },
+ "recall_fill_years_meta": {
+  "years": [
+   2005,
+   2010,
+   2015,
+   2018,
+   2021,
+   2024
+  ],
+  "denominators": {
+   "2005": 1611,
+   "2010": 2984,
+   "2015": 2907,
+   "2018": 3013,
+   "2021": 2260,
+   "2024": 3277
+  }
+ },
+ "enforcement_fill": {
+  "classification": 39794,
+  "recall_number": 39794,
+  "reason_for_recall": 39794,
+  "product_description": 39794,
+  "recall_initiation_date": 39794,
+  "center_classification_date": 39793,
+  "report_date": 39794,
+  "code_info": 39794,
+  "product_quantity": 39794,
+  "distribution_pattern": 39794,
+  "voluntary_mandated": 39794,
+  "initial_firm_notification": 39794,
+  "event_id": 39794
+ },
+ "samples": {
+  "event_1996": {
+   "manufacturer_contact_zip_ext": "",
+   "manufacturer_g1_address_2": "",
+   "event_location": "HOSPITAL",
+   "report_to_fda": "Y",
+   "manufacturer_contact_t_name": "",
+   "manufacturer_contact_state": "",
+   "manufacturer_link_flag": "N",
+   "manufacturer_contact_address_2": "",
+   "manufacturer_g1_city": "",
+   "manufacturer_contact_address_1": "",
+   "manufacturer_contact_pcity": "",
+   "event_type": "Injury",
+   "report_number": "30536",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "product_problem_flag": "Y",
+   "date_received": "19960101",
+   "manufacturer_address_2": "",
+   "pma_pmn_number": "",
+   "date_of_event": "19951223",
+   "reprocessed_and_reused_flag": "",
+   "manufacturer_address_1": "",
+   "report_date": "19951227",
+   "exemption_number": "",
+   "manufacturer_contact_zip_code": "",
+   "reporter_occupation_code": "NURSE",
+   "manufacturer_contact_plocal": "",
+   "noe_summarized": "1",
+   "manufacturer_contact_l_name": "",
+   "source_type": [
+    ""
+   ],
+   "distributor_zip_code_ext": "",
+   "manufacturer_g1_postal_code": "",
+   "date_facility_aware": "19951223",
+   "manufacturer_g1_state": "",
+   "reporter_country_code": "US",
+   "manufacturer_contact_area_code": "",
+   "date_added": "19960301",
+   "manufacturer_contact_f_name": "",
+   "previous_use_code": "",
+   "device": [
+    {
+     "device_event_key": "31599",
+     "implant_flag": "N",
+     "date_removed_flag": "B",
+     "device_sequence_number": "1",
+     "date_received": "19960101",
+     "brand_name": "MILLER ABBOTT TUBE",
+     "generic_name": "MILLER ABBOTT TUBE",
+     "manufacturer_d_name": "DAVOL, INC.",
+     "manufacturer_d_address_1": "100 SOCKANOSSETT CROSSRD",
+     "manufacturer_d_address_2": "",
+     "manufacturer_d_city": "CRANSTON",
+     "manufacturer_d_state": "RI",
+     "manufacturer_d_zip_code": "02920",
+     "manufacturer_d_zip_code_ext": "",
+     "manufacturer_d_country": "US",
+     "manufacturer_d_postal_code": "",
+     "model_number": "6028",
+     "catalog_number": "",
+     "lot_number": "",
+     "other_id_number": "",
+     "device_operator": "HEALTH PROFESSIONAL",
+     "device_availability": "Yes",
+     "device_report_product_code": "FEF",
+     "device_age_text": "*",
+     "device_evaluated_by_manufacturer": "",
+     "baseline_510_k__flag": "",
+     "baseline_510_k__number": "",
+     "baseline_510_k__exempt_flag": "",
+     "openfda": {
+      "device_name": "Tube, Single Lumen, With Mercury Wt Balloon For Intestinal Intubation And / Or Decompression",
+      "medical_specialty_description": "Gastroenterology, Urology",
+      "regulation_number": "876.5980",
+      "device_class": "2"
+     }
+    }
+   ],
+   "product_problems": [
+    "Leak/Splash",
+    "Device, or device fragments remain in patient"
+   ],
+   "reporter_state_code": "MA",
+   "manufacturer_zip_code": "",
+   "suppl_dates_mfr_received": "",
+   "mfr_report_type": "",
+   "manufacturer_contact_country": "",
+   "date_changed": "20250818",
+   "health_professional": "",
+   "summary_report_flag": "N",
+   "manufacturer_g1_zip_code_ext": "",
+   "manufacturer_contact_extension": "",
+   "manufacturer_city": "",
+   "manufacturer_contact_phone_number": "",
+   "patient": [
+    {
+     "patient_sequence_number": "1",
+     "date_received": "19960101",
+     "sequence_number_treatment": [
+      ""
+     ],
+     "sequence_number_outcome": [
+      "Required Intervention"
+     ],
+     "patient_age": "73 YR",
+     "patient_sex": "",
+     "patient_weight": "103",
+     "patient_ethnicity": "",
+     "patient_race": "",
+     "patient_problems": [
+      "Nonresorbable materials, unretrieved in body",
+      "Surgical procedure"
+     ]
+    }
+   ],
+   "distributor_city": "",
+   "date_report": "19951227",
+   "initial_report_to_fda": "",
+   "distributor_state": "",
+   "event_key": "",
+   "manufacturer_g1_country": "",
+   "date_report_to_manufacturer": "19951229",
+   "manufacturer_contact_city": "",
+   "mdr_report_key": "30536",
+   "removal_correction_number": "",
+   "number_devices_in_event": "",
+   "date_report_to_fda": "19951229",
+   "manufacturer_name": "",
+   "report_source_code": "User Facility report",
+   "remedial_action": [
+    ""
+   ],
+   "manufacturer_g1_zip_code": "",
+   "report_to_manufacturer": "",
+   "manufacturer_zip_code_ext": "",
+   "manufacturer_g1_name": "",
+   "adverse_event_flag": "Y",
+   "distributor_address_1": "",
+   "manufacturer_state": "",
+   "distributor_address_2": "",
+   "manufacturer_postal_code": "",
+   "single_use_flag": "",
+   "manufacturer_country": "",
+   "mdr_text": [
+    {
+     "mdr_text_key": "19523",
+     "text_type_code": "Description of Event or Problem",
+     "patient_sequence_number": "1",
+     "text": "TUBE INSERTED ON 12/23/95. A FLUOROSCOPY WAS DONE TO CHECK PLACEMENT. FLUOROSCOPY DEMONSTRATED LEAKAGE OF METALLIC MERCURY. ON 12/23/95 AN ESOPHAGASTRODUODENOSCOPY WAS PERFORMED TO EVACUATE THE MERCURY. A SMALL QUANTITY OF VERY FINE GRAIN MERCURY REMAINED IN THE STOMACH FOLLOWING THE PROCEDURE."
+    }
+   ],
+   "number_patients_in_event": "",
+   "distributor_name": "",
+   "manufacturer_g1_address_1": "",
+   "distributor_zip_code": "",
+   "manufacturer_contact_postal_code": "",
+   "manufacturer_contact_exchange": "",
+   "manufacturer_contact_pcountry": "",
+   "suppl_dates_fda_received": ""
+  },
+  "event_2010": {
+   "manufacturer_contact_zip_ext": "",
+   "manufacturer_g1_address_2": "",
+   "event_location": "",
+   "report_to_fda": "",
+   "manufacturer_contact_t_name": "",
+   "manufacturer_contact_state": "",
+   "manufacturer_link_flag": "N",
+   "manufacturer_contact_address_2": "",
+   "manufacturer_g1_city": "",
+   "manufacturer_contact_address_1": "",
+   "manufacturer_contact_pcity": "",
+   "event_type": "Injury",
+   "report_number": "MW5014235",
+   "type_of_report": [
+    "Initial submission"
+   ],
+   "product_problem_flag": "Y",
+   "date_received": "20100101",
+   "manufacturer_address_2": "",
+   "pma_pmn_number": "",
+   "reprocessed_and_reused_flag": "N",
+   "manufacturer_address_1": "",
+   "exemption_number": "",
+   "manufacturer_contact_zip_code": "",
+   "reporter_occupation_code": "PHYSICIAN",
+   "manufacturer_contact_plocal": "",
+   "noe_summarized": "1",
+   "manufacturer_contact_l_name": "",
+   "source_type": [
+    ""
+   ],
+   "distributor_zip_code_ext": "",
+   "manufacturer_g1_postal_code": "",
+   "manufacturer_g1_state": "",
+   "reporter_country_code": "US",
+   "manufacturer_contact_area_code": "",
+   "date_added": "20100111",
+   "manufacturer_contact_f_name": "",
+   "previous_use_code": "",
+   "device": [
+    {
+     "device_event_key": "",
+     "implant_flag": "",
+     "date_removed_flag": "",
+     "device_sequence_number": "1",
+     "date_received": "20100101",
+     "brand_name": "MILLENIUM",
+     "generic_name": "CPOE",
+     "manufacturer_d_name": "CERNER",
+     "manufacturer_d_address_1": "",
+     "manufacturer_d_address_2": "",
+     "manufacturer_d_city": "KANSAS CITY",
+     "manufacturer_d_state": "MO",
+     "manufacturer_d_zip_code": "",
+     "manufacturer_d_zip_code_ext": "",
+     "manufacturer_d_country": "US",
+     "manufacturer_d_postal_code": "",
+     "device_operator": "HEALTH PROFESSIONAL",
+     "model_number": "",
+     "catalog_number": "",
+     "lot_number": "",
+     "other_id_number": "",
+     "device_availability": "Yes",
+     "device_report_product_code": "LNX",
+     "device_age_text": "",
+     "device_evaluated_by_manufacturer": "",
+     "combination_product_flag": "",
+     "udi_di": "",
+     "udi_public": "",
+     "openfda": {}
+    }
+   ],
+   "product_problems": [
+    "Structural Problem"
+   ],
+   "reporter_state_code": "PA",
+   "manufacturer_zip_code": "",
+   "suppl_dates_mfr_received": "",
+   "mfr_report_type": "",
+   "manufacturer_contact_country": "",
+   "date_changed": "20250812",
+   "health_professional": "",
+   "summary_report_flag": "N",
+   "manufacturer_g1_zip_code_ext": "",
+   "manufacturer_contact_extension": "",
+   "manufacturer_city": "",
+   "manufacturer_contact_phone_number": "",
+   "patient": [
+    {
+     "patient_sequence_number": "1",
+     "date_received": "20100101",
+     "sequence_number_treatment": [
+      ""
+     ],
+     "sequence_number_outcome": [
+      "Life Threatening"
+     ],
+     "patient_age": "",
+     "patient_sex": "",
+     "patient_weight": "",
+     "patient_ethnicity": "",
+     "patient_race": "",
+     "patient_problems": [
+      "No Information"
+     ]
+    }
+   ],
+   "distributor_city": "",
+   "date_report": "20100101",
+   "initial_report_to_fda": "",
+   "distributor_state": "",
+   "event_key": "",
+   "manufacturer_g1_country": "",
+   "manufacturer_contact_city": "",
+   "mdr_report_key": "1571439",
+   "removal_correction_number": "",
+   "number_devices_in_event": "",
+   "manufacturer_name": "",
+   "report_source_code": "Voluntary report",
+   "remedial_action": [
+    ""
+   ],
+   "manufacturer_g1_zip_code": "",
+   "report_to_manufacturer": "",
+   "manufacturer_zip_code_ext": "",
+   "manufacturer_g1_name": "",
+   "adverse_event_flag": "N",
+   "distributor_address_1": "",
+   "manufacturer_state": "",
+   "distributor_address_2": "",
+   "manufacturer_postal_code": "",
+   "single_use_flag": "",
+   "manufacturer_country": "",
+   "mdr_text": [
+    {
+     "mdr_text_key": "17528361",
+     "text_type_code": "Description of Event or Problem",
+     "patient_sequence_number": "1",
+     "text": "THE COMPUTERIZED PHYSICIAN ORDER ENTRY CONTRIVANCE OF THIS MANUFACTURER ENABLES ABSURDITY WITHOUT WARNING OR NOTIFICATION BY POP-UP SCREEN THAT THE DOSE IS ABSURD, OR THE ROUTE OF ADMINISTRATION IS ABSURD, OR THE FREQUENCY IS ABSURD. IN THE EVENT OF AN ERRANT CLICK OR AN INADVERTENT ADDITION OF A ZERO OR TRANSPOSITION OF TWO DIGITS, THE ABSURD ORDER WILL BE ISSUED TO THE PHARMACY. THE CPOE CONTRIVANCE SHOULD NOT PERMIT ABSURD ORDERS. AN EXAMPLE OF AN ABSURD ORDER IS 50 MG DIGOXIN SUBCUTANEOUSLY."
+    }
+   ],
+   "number_patients_in_event": "",
+   "distributor_name": "",
+   "manufacturer_g1_address_1": "",
+   "distributor_zip_code": "",
+   "manufacturer_contact_postal_code": "",
+   "manufacturer_contact_exchange": "",
+   "manufacturer_contact_pcountry": "",
+   "suppl_dates_fda_received": ""
+  },
+  "event_2025": {
+   "manufacturer_contact_zip_ext": "",
+   "manufacturer_g1_address_2": "",
+   "event_location": "",
+   "report_to_fda": "",
+   "manufacturer_contact_t_name": "MR.",
+   "manufacturer_contact_state": "NJ",
+   "manufacturer_link_flag": "Y",
+   "manufacturer_contact_address_2": "",
+   "manufacturer_g1_city": "MAHWAH",
+   "manufacturer_contact_address_1": "1300 MACARTHUR BLVD",
+   "manufacturer_contact_pcity": "",
+   "event_type": "Malfunction",
+   "report_number": "2249723-2025-0000001",
+   "type_of_report": [
+    "Initial submission",
+    "Followup"
+   ],
+   "product_problem_flag": "Y",
+   "date_received": "20250101",
+   "manufacturer_address_2": "",
+   "pma_pmn_number": "K112372",
+   "date_of_event": "20241209",
+   "reprocessed_and_reused_flag": "",
+   "manufacturer_address_1": "",
+   "exemption_number": "",
+   "manufacturer_contact_zip_code": "07430",
+   "reporter_occupation_code": "BIOMEDICAL ENGINEER",
+   "manufacturer_contact_plocal": "",
+   "noe_summarized": "1",
+   "manufacturer_contact_l_name": "PENA",
+   "source_type": [
+    "Foreign",
+    "Health Professional",
+    "User facility",
+    "Company representation"
+   ],
+   "distributor_zip_code_ext": "",
+   "manufacturer_g1_postal_code": "07430",
+   "manufacturer_g1_state": "NJ",
+   "reporter_country_code": "SN",
+   "manufacturer_contact_area_code": "",
+   "date_added": "20250101",
+   "manufacturer_contact_f_name": "HENRY",
+   "device_date_of_manufacturer": "20171127",
+   "previous_use_code": "R",
+   "device": [
+    {
+     "device_event_key": "",
+     "implant_flag": "",
+     "date_removed_flag": "",
+     "device_sequence_number": "2109682",
+     "implant_date_year": "",
+     "date_removed_year": "",
+     "serviced_by_3rd_party_flag": "",
+     "date_received": "20250101",
+     "brand_name": "CARDIOSAVE HYBRID, TYPE G PLUG",
+     "generic_name": "SYSTEM, BALLOON, INTRA-AORTIC AND CONTROL",
+     "manufacturer_d_name": "DATASCOPE CORP.",
+     "manufacturer_d_address_1": "15 LAW DRIVE",
+     "manufacturer_d_address_2": "",
+     "manufacturer_d_city": "FAIRFIELD",
+     "manufacturer_d_state": "NJ",
+     "manufacturer_d_zip_code": "07004",
+     "manufacturer_d_zip_code_ext": "",
+     "manufacturer_d_country": "US",
+     "manufacturer_d_postal_code": "07004",
+     "device_operator": "HEALTH PROFESSIONAL",
+     "model_number": "0998-00-0800-52",
+     "catalog_number": "0998-00-0800-52",
+     "lot_number": "",
+     "other_id_number": "",
+     "device_availability": "Yes",
+     "device_report_product_code": "DSP",
+     "device_age_text": "DA",
+     "device_evaluated_by_manufacturer": "Y",
+     "combination_product_flag": "N",
+     "udi_di": "10607567108438",
+     "udi_public": "(01)10607567108438",
+     "openfda": {
+      "device_name": "System, Balloon, Intra-Aortic And Control",
+      "medical_specialty_description": "Cardiovascular",
+      "regulation_number": "870.3535",
+      "device_class": "2"
+     }
+    }
+   ],
+   "product_problems": [
+    "Overheating of Device",
+    "Overheating of Device"
+   ],
+   "reporter_state_code": "",
+   "manufacturer_zip_code": "",
+   "suppl_dates_mfr_received": "01/28/2025",
+   "mfr_report_type": "Thirty-Day",
+   "manufacturer_contact_country": "US",
+   "date_changed": "20250822",
+   "health_professional": "Y",
+   "summary_report_flag": "N",
+   "manufacturer_g1_zip_code_ext": "",
+   "manufacturer_contact_extension": "",
+   "manufacturer_city": "",
+   "manufacturer_contact_phone_number": "",
+   "patient": [
+    {
+     "patient_sequence_number": "1",
+     "date_received": "20250101",
+     "sequence_number_treatment": [
+      "UNKNOWN."
+     ],
+     "sequence_number_outcome": [
+      ""
+     ],
+     "patient_age": "NA",
+     "patient_sex": "Unknown",
+     "patient_weight": "",
+     "patient_ethnicity": "",
+     "patient_race": "",
+     "patient_problems": [
+      "No Clinical Signs, Symptoms or Conditions",
+      "No Clinical Signs, Symptoms or Conditions"
+     ]
+    }
+   ],
+   "distributor_city": "",
+   "date_report": "20250214",
+   "initial_report_to_fda": "",
+   "distributor_state": "",
+   "event_key": "",
+   "manufacturer_g1_country": "US",
+   "manufacturer_contact_city": "MAHWAH",
+   "mdr_report_key": "21050632",
+   "removal_correction_number": "",
+   "number_devices_in_event": "",
+   "date_manufacturer_received": "20241209",
+   "manufacturer_name": "",
+   "report_source_code": "Manufacturer report",
+   "remedial_action": [
+    ""
+   ],
+   "manufacturer_g1_zip_code": "07430",
+   "report_to_manufacturer": "",
+   "manufacturer_zip_code_ext": "",
+   "manufacturer_g1_name": "DATASCOPE CORP.",
+   "adverse_event_flag": "N",
+   "distributor_address_1": "",
+   "manufacturer_state": "",
+   "distributor_address_2": "",
+   "manufacturer_postal_code": "",
+   "single_use_flag": "N",
+   "manufacturer_country": "",
+   "mdr_text": [
+    {
+     "mdr_text_key": "361010735",
+     "text_type_code": "Additional Manufacturer Narrative",
+     "patient_sequence_number": "0",
+     "text": "A SUPPLEMENTAL REPORT WILL BE SUBMITTED UPON COMPLETION OF OUR INVESTIGATION. ADDITIONAL INFO: EVENT SITE POSTAL CODE: (B)(6)."
+    },
+    {
+     "mdr_text_key": "361010736",
+     "text_type_code": "Description of Event or Problem",
+     "patient_sequence_number": "0",
+     "text": "IT WAS REPORTED THAT DURING USE, THE CARDIOSAVE INTRA-AORTIC BALLOON PUMP (IABP) HAD SYSTEM OVER TEMPERATURE. THERE WAS NO HARM REPORTED."
+    },
+    {
+     "mdr_text_key": "363653497",
+     "text_type_code": "Additional Manufacturer Narrative",
+     "patient_sequence_number": "0",
+     "text": "UPDATED FIELDS: B4, G3, G6, H2, H3, H4, H6 TYPE OF INVESTIGATION, INVESTIGATION FINDINGS, INVESTIGATION CONCLUSIONS, H11 CORRECTED FIELDS: G1 CONTACT PERSON MFG SITE A GETINGE FIELD SERVICE ENGINEER FSE WAS DISPATCHED TO EVALUATE THE UNIT. THE FSE REPORTED THE LOG FILES STATED AUTO FILL FAILURE, PRESSURE SOLENOID FAILURE, IAB DISCONNECT, AND SYSTEM OVER TEMPERATURE. THE FSE STATED THE OVERHEAT ISSUE COULD NOT BE REPLICATED. THE FSE RECOMMENDED REPLACING THE TEMPERATURE SENSOR, BUT THE DECISION WAS LEFT TO THE USER. THE UNIT PASSED ALL TESTS ACCORDING TO FACTORY SPECIFICATIONS AND WAS HANDED BACK TO THE USER. IF ANY FURTHER INFORMATION IS PROVIDED, THE INVESTIGATION WILL BE REOPENED AND UPDATED ACCORDINGLY."
+    },
+    {
+     "mdr_text_key": "363653498",
+     "text_type_code": "Description of Event or Problem",
+     "patient_sequence_number": "0",
+     "text": "N/A"
+    }
+   ],
+   "number_patients_in_event": "",
+   "distributor_name": "",
+   "manufacturer_g1_address_1": "1300 MACARTHUR BLVD",
+   "distributor_zip_code": "",
+   "manufacturer_contact_postal_code": "07430",
+   "manufacturer_contact_exchange": "",
+   "manufacturer_contact_pcountry": "",
+   "suppl_dates_fda_received": "02/14/2025"
+  },
+  "recall_2012": {
+   "cfres_id": "107698",
+   "product_res_number": "Z-1206-2012",
+   "event_date_initiated": "2012-01-02",
+   "event_date_posted": "2012-03-14",
+   "recall_status": "Terminated",
+   "event_date_terminated": "2013-07-25",
+   "res_event_number": "61273",
+   "product_code": "FRN",
+   "k_numbers": [
+    "K040899"
+   ],
+   "product_description": "Smiths Medical, Medfusion 3500 Syringe Pumps, Software version 5.0.0, Rx Only. \n\n These pumps are indicated for use by healthcare professionals in the delivery of IV solutions, drug solutions, blood or blood products, and enteral feedings in continuous, intermittent, and body weight delivery modes.",
+   "code_info": "M26722\tM27294\tM27864\tM27960\tM45874\u00a0M26723\tM27295\tM27865\tM27961\tM45875\u00a0M26724\tM27296\tM27866\tM27962\tM45876\u00a0M26725\tM27297\tM27867\tM27963\tM45877\u00a0M26727\tM27298\tM27868\tM27964\tM45878\u00a0M26728\tM27299\tM27871\tM27966\tM45879\u00a0M26729\tM27300\tM27872\tM27967\tM45880\u00a0M26730\tM27301\tM27873\tM27968\tM45881\u00a0M26731\tM27302\tM27874\tM27969\tM45882\u00a0M26732\tM27303\tM27875\tM27970\tM45883\u00a0M26733\tM27304\tM27876\tM27971\tM45884\u00a0M26734\tM27305\tM27877\tM27973\tM45885\u00a0M26735\tM27306\tM27878\tM27972\tM45886\u00a0M26736\tM27307\tM27879\tM27974\tM45887\u00a0M26737\tM27308\tM27880\tM27975\tM45888\u00a0M26738\tM27309\tM27882\tM27976\tM45889\u00a0M26739\tM27310\tM27883\tM27977\tM47924\u00a0M26740\tM27311\tM27884\tM27978\tM47925\u00a0M26741\tM27312\tM27885\tM27979\tM47926\u00a0M26742\tM27313\tM27886\tM27980\tM47927\u00a0M26743\tM27314\tM27887\tM27981\tM47928\u00a0M26744\tM27315\tM27888\tM27982\tM28016\u00a0M26745\tM27316\tM27889\tM27983\tM28017\u00a0M26746\tM27317\tM27891\tM27984\tM28018\u00a0M26747\tM27318\tM27892\tM27985\tM28019\u00a0M26749\tM27319\tM27893\tM27986\tM28020\u00a0M26750\tM27320\tM27894\tM36853\tM28021\u00a0M26751\tM27321\tM27895\tM36854\tM28022\u00a0M26753\tM27382\tM27896\tM36855\tM28023\u00a0M26754\tM27383\tM27897\tM36856\tM28024\u00a0M26755\tM27384\tM27899\tM36857\tM28025\u00a0M26756\tM27385\tM27900\tM36858\tM28026\u00a0M26757\tM27386\tM27901\tM36859\tM28027\u00a0M26758\tM27387\tM27902\tM36860\tM28028\u00a0M26760\tM27388\tM27903\tM36861\tM28029\u00a0M26761\tM27389\tM27904\tM36862\tM28030\u00a0M26762\tM27390\tM27905\tM36863\tM28031\u00a0M26763\tM27391\tM27951\tM45865\tM28032\u00a0M26764\tM27392\tM27952\tM45866\tM28033\u00a0M26766\tM27393\tM27953\tM45867\tM28034\u00a0M26767\tM27438\tM27954\tM45868\tM28035\u00a0M26768\tM27439\tM27955\tM45869\tM28036\u00a0M26769\tM27440\tM27956\tM45870\tM28037\u00a0M27291\tM27441\tM27957\tM45871\tM28038\u00a0M27292\tM27862\tM27958\tM45872\tM28039\u00a0M27293\tM27863\tM27959\tM45873\tM28040\u00a0\u00a0\u00a0M28041\tM28091\tM27270\tM27423\tM27940\u00a0M28042\tM28092\tM27271\tM27424\tM27941\u00a0M28043\tM28093\tM27272\tM27425\tM27942\u00a0M28044\tM28094\tM27273\tM27427\tM27943\u00a0M28046\tM28095\tM27274\tM27428\tM27944\u00a0M28047\tM28096\tM27275\tM27429\tM27945\u00a0M28048\tM28097\tM27276\tM27430\tM27946\u00a0M28049\tM36839\tM27277\tM27431\tM27947\u00a0M28050\tM36840\tM27279\tM27432\tM27948\u00a0M28051\tM36841\tM27280\tM27433\tM27949\u00a0M28052\tM36842\tM27281\tM27434\tM27950\u00a0M28053\tM36843\tM27282\tM27435\tM27995\u00a0M28054\tM36844\tM27285\tM27436\tM27996\u00a0M28055\tM36845\tM27286\tM27437\tM27997\u00a0M28056\tM36846\tM27287\tM27906\tM27998\u00a0M28057\tM77871\tM27288\tM27907\tM27999\u00a0M28058\tM77912\tM27289\tM27908\tM28000\u00a0M28059\tM77915\tM27290\tM27909\tM28001\u00a0M28060\tM77930\tM27394\tM27910\tM28002\u00a0M28061\tM77943\tM27395\tM27912\tM28003\u00a0M28062\tM77982\tM27396\tM27913\tM28004\u00a0M28063\tM77988\tM27397\tM27914\tM28005\u00a0M28064\tM26770\tM27398\tM27915\tM28006\u00a0M28065\tM26771\tM27399\tM27916\tM28007\u00a0M28066\tM26772\tM27400\tM27917\tM28008\u00a0M28067\tM26773\tM27401\tM27918\tM28009\u00a0M28068\tM26774\tM27402\tM27919\tM28010\u00a0M28069\tM26775\tM27403\tM27920\tM28011\u00a0M28071\tM26777\tM27404\tM27921\tM28012\u00a0M28072\tM26778\tM27405\tM27922\tM28013\u00a0M28073\tM26779\tM27406\tM27923\tM28014\u00a0M28075\tM26780\tM27407\tM27924\tM28015\u00a0M28077\tM26781\tM27408\tM27925\tM27987\u00a0M28078\tM27084\tM27409\tM27926\tM27988\u00a0M28079\tM27258\tM27410\tM27927\tM27989\u00a0M28080\tM27259\tM27411\tM27928\tM27990\u00a0M28081\tM27260\tM27412\tM27929\tM27991\u00a0M28082\tM27261\tM27413\tM27930\tM27992\u00a0M28083\tM27262\tM27415\tM27931\tM27993\u00a0M28084\tM27263\tM27416\tM27932\tM27994\u00a0M28085\tM27264\tM27417\tM27933\tM36847\u00a0M28086\tM27265\tM27418\tM27934\tM36848\u00a0M28087\tM27266\tM27419\tM27935\tM36849\u00a0M28088\tM27267\tM27420\tM27936\tM36850\u00a0M28089\tM27268\tM27421\tM27938\tM36851\u00a0M28090\tM27269\tM27422\tM27939\tM36852\u00a0\u00a0\u00a0M47929\tM63913\tM75871\u00a0M47930\tM63914\tM75872\u00a0M47931\tM63915\tM75873\u00a0M56249\tM63916\tM75874\u00a0M56211\tM63917\tM75875\u00a0M56212\tM63918\tM75876\u00a0M56213\tM63919\tM75878\u00a0M56214\tM63920\tM75879\u00a0M56215\tM63921\tM75882\u00a0M56216\tM63922\tM75883\u00a0M56217\tM63923\tM75884\u00a0M56218\tM63924\tM75885\u00a0M56219\tM63925\tM75886\u00a0M56220\tM63926\tM75888\u00a0M56221\tM63927\tM75889\u00a0M56222\tM63928\tM75890\u00a0M56223\tM63929\tM75891\u00a0M56224\tM63930\tM75895\u00a0M56225\tM63931\tM75896\u00a0M56226\tM63932\tM75897\u00a0M56227\tM63933\tM76001\u00a0M56228\tM63934\tM76003\u00a0M56229\tM63935\tM76004\u00a0M56230\tM63936\tM76005\u00a0M56231\tM63937\tM76006\u00a0M56232\tM63938\tM76007\u00a0M56233\tM63939\tM76008\u00a0M56234\tM63940\tM76009\u00a0M56235\tM63941\tM76010\u00a0M63896\tM63942\tM76011\u00a0M63897\tM63943\tM76409\u00a0M63898\tM63944\tM76410\u00a0M63899\tM63945\tM76412\u00a0M63900\tM63946\tM76416\u00a0M63901\tM66848\tM76417\u00a0M63902\tM66849\tM77870\u00a0M63903\tM75858\tM77879\u00a0M63904\tM75859\tM77914\u00a0M63905\tM75860\tM77916\u00a0M63906\tM75861\tM77935\u00a0M63907\tM75862\tM77949\u00a0M63908\tM75863\tM77983\u00a0M63909\tM75865\tM77998\u00a0M63910\tM75867\t\u00a0M63911\tM75868\t\u00a0M63912\tM75869\t\u00a0\u00a0\u00a0M74556\u00a0M74559\u00a0M69797\u00a0M69376\u00a0M69369\u00a0M69370\u00a0M69371\u00a0M69372\u00a0M69373\u00a0M69368\u00a0M69375\u00a0M69365\u00a0M69377\u00a0M69378\u00a0M69379\u00a0M69374\u00a0M69380\u00a0M69366\u00a0M69383\u00a0M69364\u00a0M69363\u00a0M69362\u00a0M69361\u00a0M69360\u00a0M69359\u00a0M69358\u00a0M69357\u00a0M69356\u00a0M69367\u00a0M69393\u00a0M69406\u00a0M69405\u00a0M69404\u00a0M69403\u00a0M69402\u00a0M69401\u00a0M69400\u00a0M69399\u00a0M69398\u00a0M69397\u00a0M69396\u00a0M69381\u00a0M69394\u00a0M69355\u00a0M69392\u00a0M69391\u00a0M69390\u00a0M69389\u00a0M69388\u00a0M69387\u00a0M69386\u00a0M69385\u00a0M69384\u00a0M69352\u00a0M69382\u00a0M69395\u00a0M69313\u00a0M69354\u00a0M69325\u00a0M69324\u00a0M69323\u00a0M69322\u00a0M69321\u00a0M69320\u00a0M69319\u00a0M69318\u00a0M69317\u00a0M69316\u00a0M69327\u00a0M69314\u00a0M69328\u00a0M69312\u00a0M69311\u00a0M69310\u00a0M69309\u00a0M69308\u00a0M69307\u00a0M69306\u00a0M69305\u00a0M69304\u00a0M69303\u00a0M69302\u00a0M69315\u00a0M69340\u00a0M69353\u00a0M69410\u00a0M69351\u00a0M69350\u00a0M69349\u00a0M69348\u00a0M69347\u00a0M69346\u00a0M69345\u00a0M69344\u00a0M69343\u00a0M69326\u00a0M69341\u00a0M69407\u00a0M69339\u00a0M69338\u00a0M69337\u00a0M69336\u00a0M69335\u00a0M69334\u00a0M69333\u00a0M69332\u00a0M69331\u00a0M69330\u00a0M69329\u00a0M69342\u00a0M69674\u00a0M69686\u00a0M69685\u00a0M69684\u00a0M69683\u00a0M69682\u00a0M69681\u00a0M69680\u00a0M69679\u00a0M69678\u00a0M69677\u00a0M69408\u00a0M69675\u00a0M69689\u00a0M69673\u00a0M69672\u00a0M69671\u00a0M69670\u00a0M69669\u00a0M69668\u00a0M69667\u00a0M69666\u00a0M69665\u00a0M69664\u00a0M69663\u00a0M69676\u00a0M69700\u00a0M69713\u00a0M69712\u00a0M69711\u00a0M69710\u00a0M69709\u00a0M69708\u00a0M69707\u00a0M69706\u00a0M69705\u00a0M69704\u00a0M69703\u00a0M69687\u00a0M69701\u00a0M69688\u00a0M69699\u00a0M69698\u00a0M69697\u00a0M69696\u00a0M69695\u00a0M69694\u00a0M69693\u00a0M69692\u00a0M69691\u00a0M69690\u00a0M69660\u00a0M69702\u00a0M69620\u00a0M69662\u00a0M69632\u00a0M69631\u00a0M69630\u00a0M69629\u00a0M69628\u00a0M69627\u00a0M69626\u00a0M69625\u00a0M69624\u00a0M69623\u00a0M69634\u00a0M69621\u00a0M69635\u00a0M69619\u00a0M69618\u00a0M69617\u00a0M69616\u00a0M69615\u00a0M69614\u00a0M69613\u00a0M69612\u00a0M69411\u00a0M69298\u00a0M69409\u00a0M69622\u00a0M69647\u00a0M69301\u00a0M69659\u00a0M69658\u00a0M69657\u00a0M69656\u00a0M69655\u00a0M69654\u00a0M69653\u00a0M69652\u00a0M69651\u00a0M69650\u00a0M69633\u00a0M69648\u00a0M69661\u00a0M69646\u00a0M69645\u00a0M69644\u00a0M69643\u00a0M69642\u00a0M69641\u00a0M69640\u00a0M69639\u00a0M69638\u00a0M69637\u00a0M69636\u00a0M69649\u00a0M69097\u00a0M69085\u00a0M69109\u00a0M69108\u00a0M69107\u00a0M69106\u00a0M69105\u00a0M69104\u00a0M69103\u00a0M69102\u00a0M69101\u00a0M69100\u00a0M69111\u00a0M69098\u00a0M69126\u00a0M69096\u00a0M69095\u00a0M69094\u00a0M69093\u00a0M69092\u00a0M69091\u00a0M69090\u00a0M69089\u00a0M69088\u00a0M69087\u00a0M69152\u00a0M69099\u00a0M69138\u00a0M69300\u00a0M69150\u00a0M69149\u00a0M69148\u00a0M69147\u00a0M69146\u00a0M69145\u00a0M69144\u00a0M69143\u00a0M69142\u00a0M69141\u00a0M69110\u00a0M69139\u00a0M69084\u00a0M69137\u00a0M69136\u00a0M69135\u00a0M69134\u00a0M69133\u00a0M69132\u00a0M69131\u00a0M69130\u00a0M69129\u00a0M69128\u00a0M69127\u00a0M69140\u00a0M69043\u00a0M69086\u00a0M69055\u00a0M69054\u00a0M69053\u00a0M69052\u00a0M69051\u00a0M69050\u00a0M69049\u00a0M69048\u00a0M69047\u00a0M69046\u00a0M69057\u00a0M69044\u00a0M69058\u00a0M69042\u00a0M69041\u00a0M69040\u00a0M69039\u00a0M69038\u00a0M69037\u00a0M69036\u00a0M69035\u00a0M69034\u00a0M69033\u00a0M69032\u00a0M69045\u00a0M69070\u00a0M69083\u00a0M69082\u00a0M69081\u00a0M69080\u00a0M69079\u00a0M69078\u00a0M69077\u00a0M69076\u00a0M69075\u00a0M69074\u00a0M69073\u00a0M69056\u00a0M69071\u00a0M69153\u00a0M69069\u00a0M69068\u00a0M69067\u00a0M69066\u00a0M69065\u00a0M69064\u00a0M69063\u00a0M69062\u00a0M69061\u00a0M69060\u00a0M69059\u00a0M69072\u00a0M69259\u00a0M69207\u00a0M69271\u00a0M69270\u00a0M69269\u00a0M69268\u00a0M69267\u00a0M69266\u00a0M69265\u00a0M69264\u00a0M69263\u00a0M69262\u00a0M69273\u00a0M69260\u00a0M69274\u00a0M69258\u00a0M69257\u00a0M69256\u00a0M69255\u00a0M69254\u00a0M69253\u00a0M69252\u00a0M69211\u00a0M69210\u00a0M69209\u00a0M69151\u00a0M69261\u00a0M69286\u00a0M69299\u00a0M69717\u00a0M69297\u00a0M69296\u00a0M69295\u00a0M69294\u00a0M69293\u00a0M69292\u00a0M69291\u00a0M69290\u00a0M69289\u00a0M69272\u00a0M69287\u00a0M69206\u00a0M69285\u00a0M69284\u00a0M69283\u00a0M69282\u00a0M69281\u00a0M69280\u00a0M69279\u00a0M69278\u00a0M69277\u00a0M69276\u00a0M69275\u00a0M69288\u00a0M69165\u00a0M69208\u00a0M69177\u00a0M69176\u00a0M69175\u00a0M69174\u00a0M69173\u00a0M69172\u00a0M69171\u00a0M69170\u00a0M69169\u00a0M69168\u00a0M69179\u00a0M69166\u00a0M69180\u00a0M69164\u00a0M69163\u00a0M69162\u00a0M69161\u00a0M69160\u00a0M69159\u00a0M69158\u00a0M69157\u00a0M69156\u00a0M69155\u00a0M69154\u00a0M69167\u00a0M69192\u00a0M69205\u00a0M69204\u00a0M69203\u00a0M69202\u00a0M69201\u00a0M69200\u00a0M69199\u00a0M69198\u00a0M69197\u00a0M69196\u00a0M69195\u00a0M69178\u00a0M69193\u00a0M69714\u00a0M69191\u00a0M69190\u00a0M69189\u00a0M69188\u00a0M69187\u00a0M69186\u00a0M69185\u00a0M69184\u00a0M69183\u00a0M69182\u00a0M69181\u00a0M69194\u00a0M87249\u00a0M87333\u00a0M87332\u00a0M87331\u00a0M87330\u00a0M87257\u00a0M87256\u00a0M87255\u00a0M87254\u00a0M87253\u00a0M87252\u00a0M69715\u00a0M87250\u00a0M87336\u00a0M87248\u00a0M87247\u00a0M87246\u00a0M87245\u00a0M87244\u00a0M87243\u00a0M87242\u00a0M87241\u00a0M87240\u00a0M87239\u00a0M87238\u00a0M87251\u00a0M87347\u00a0M87360\u00a0M87359\u00a0M87358\u00a0M87357\u00a0M87356\u00a0M87355\u00a0M87354\u00a0M87353\u00a0M87352\u00a0M87351\u00a0M87350\u00a0M87334\u00a0M87348\u00a0M87335\u00a0M87346\u00a0M87345\u00a0M87344\u00a0M87343\u00a0M87342\u00a0M87341\u00a0M87340\u00a0M87339\u00a0M87338\u00a0M87337\u00a0M87235\u00a0M87349\u00a0M77698\u00a0M87237\u00a0M78795\u00a0M78794\u00a0M78793\u00a0M78792\u00a0M78791\u00a0M78790\u00a0M78789\u00a0M78787\u00a0M78786\u00a0M78785\u00a0M78797\u00a0M78780\u00a0M78798\u00a0M77680\u00a0M76545\u00a0M76543\u00a0M76542\u00a0M76541\u00a0M76540\u00a0M76539\u00a0M76538\u00a0M76537\u00a0M76535\u00a0M76534\u00a0M78784\u00a0M79069\u00a0M87363\u00a0M87234\u00a0M87233\u00a0M87232\u00a0M87231\u00a0M87230\u00a0M87229\u00a0M87197\u00a0M86959\u00a0M86909\u00a0M79077\u00a0M78796\u00a0M79073\u00a0M87236\u00a0M79066\u00a0M79053\u00a0M78881\u00a0M78810\u00a0M78809\u00a0M78807\u00a0M78806\u00a0M78805\u00a0M78804\u00a0M78802\u00a0M78799\u00a0M79076\u00a0M88215\u00a0M88203\u00a0M88227\u00a0M88226\u00a0M88225\u00a0M88224\u00a0M88223\u00a0M88222\u00a0M88221\u00a0M88220\u00a0M88219\u00a0M88218\u00a0M88229\u00a0M88216\u00a0M88230\u00a0M88214\u00a0M88213\u00a0M88212\u00a0M88211\u00a0M88210\u00a0M88209\u00a0M88208\u00a0M88207\u00a0M88206\u00a0M88205\u00a0M87361\u00a0M88217\u00a0M88243\u00a0M88260\u00a0M88259\u00a0M88258\u00a0M88257\u00a0M88255\u00a0M88254\u00a0M88253\u00a0M88252\u00a0M88249\u00a0M88248\u00a0M88246\u00a0M88228\u00a0M88244\u00a0M88202\u00a0M88242\u00a0M88241\u00a0M88240\u00a0M88238\u00a0M88237\u00a0M88236\u00a0M88235\u00a0M88234\u00a0M88233\u00a0M88232\u00a0M88231\u00a0M88245\u00a0M87374\u00a0M88204\u00a0M87386\u00a0M87385\u00a0M87384\u00a0M87383\u00a0M87382\u00a0M87381\u00a0M87380\u00a0M87379\u00a0M87378\u00a0M87377\u00a0M87388\u00a0M87375\u00a0M87389\u00a0M87373\u00a0M87372\u00a0M87371\u00a0M87370\u00a0M87369\u00a0M87368\u00a0M87367\u00a0M87366\u00a0M87365\u00a0M87364\u00a0M76528\u00a0M87376\u00a0M88097\u00a0M88201\u00a0M88200\u00a0M88199\u00a0M88198\u00a0M88197\u00a0M88196\u00a0M88195\u00a0M88103\u00a0M88102\u00a0M88101\u00a0M88100\u00a0M87387\u00a0M88098\u00a0M87362\u00a0M88096\u00a0M88095\u00a0M88094\u00a0M88093\u00a0M88092\u00a0M88091\u00a0M88089\u00a0M87393\u00a0M87392\u00a0M87391\u00a0M87390\u00a0M88099\u00a0M69783\u00a0M69771\u00a0M74540\u00a0M74539\u00a0M72168\u00a0M72167\u00a0M72166\u00a0M72165\u00a0M72164\u00a0M69788\u00a0M69787\u00a0M69786\u00a0M74545\u00a0M69784\u00a0M74547\u00a0M69782\u00a0M69781\u00a0M69780\u00a0M69779\u00a0M69778\u00a0M69777\u00a0M69776\u00a0M69775\u00a0M69774\u00a0M69773\u00a0M74574\u00a0M69785\u00a0M74560\u00a0M76532\u00a0M74572\u00a0M74571\u00a0M74570\u00a0M74569\u00a0M74568\u00a0M74567\u00a0M74566\u00a0M74565\u00a0M74564\u00a0M74563\u00a0M74544\u00a0M74561\u00a0M69770\u00a0M74559\u00a0M74558\u00a0M74557\u00a0M74556\u00a0M74555\u00a0M74554\u00a0M74553\u00a0M74552\u00a0M74550\u00a0M74549\u00a0M74548\u00a0M74562\u00a0M69728\u00a0M69772\u00a0M69740\u00a0M69739\u00a0M69738\u00a0M69737\u00a0M69736\u00a0M69735\u00a0M69734\u00a0M69733\u00a0M69732\u00a0M69731\u00a0M69742\u00a0M69729\u00a0M69743\u00a0M69727\u00a0M69726\u00a0M69725\u00a0M69724\u00a0M69723\u00a0M69722\u00a0M69721\u00a0M69720\u00a0M69719\u00a0M69718\u00a0M69716\u00a0M69730\u00a0M69756\u00a0M69769\u00a0M69768\u00a0M69767\u00a0M69766\u00a0M69765\u00a0M69764\u00a0M69763\u00a0M69762\u00a0M69761\u00a0M69760\u00a0M69759\u00a0M69741\u00a0M69757\u00a0M74575\u00a0M69754\u00a0M69753\u00a0M69752\u00a0M69751\u00a0M69750\u00a0M69749\u00a0M69748\u00a0M69747\u00a0M69746\u00a0M69745\u00a0M69744\u00a0M69758\u00a0M76480\u00a0M76464\u00a0M76493\u00a0M76492\u00a0M76491\u00a0M76490\u00a0M76489\u00a0M76488\u00a0M76487\u00a0M76486\u00a0M76485\u00a0M76484\u00a0M76497\u00a0M76481\u00a0M76498\u00a0M76479\u00a0M76478\u00a0M76477\u00a0M76476\u00a0M76475\u00a0M76472\u00a0M76471\u00a0M76469\u00a0M76468\u00a0M76467\u00a0M74573\u00a0M76483\u00a0M76510\u00a0M69018\u00a0M76526\u00a0M76524\u00a0M76521\u00a0M76520\u00a0M76519\u00a0M76518\u00a0M76517\u00a0M76516\u00a0M76515\u00a0M76513\u00a0M76495\u00a0M76511\u00a0M76463\u00a0M76509\u00a0M76508\u00a0M76507\u00a0M76506\u00a0M76505\u00a0M76504\u00a0M76503\u00a0M76502\u00a0M76501\u00a0M76500\u00a0M76499\u00a0M76512\u00a0M74589\u00a0M76466\u00a0M76304\u00a0M76303\u00a0M76298\u00a0M76297\u00a0M76240\u00a0M76216\u00a0M74595\u00a0M74594\u00a0M74593\u00a0M74592\u00a0M76429\u00a0M74590\u00a0M76432\u00a0M74587\u00a0M74586\u00a0M74584\u00a0M74583\u00a0M74582\u00a0M74581\u00a0M74580\u00a0M74579\u00a0M74578\u00a0M74577\u00a0M74576\u00a0M74591\u00a0M76445\u00a0M76461\u00a0M76460\u00a0M76459\u00a0M76458\u00a0M76457\u00a0M76456\u00a0M76455\u00a0M76454\u00a0M76452\u00a0M76451\u00a0M76449\u00a0M76308\u00a0M76446\u00a0M76529\u00a0M76444\u00a0M76443\u00a0M76442\u00a0M76440\u00a0M76439\u00a0M76438\u00a0M76437\u00a0M76436\u00a0M76435\u00a0M76434\u00a0M76433\u00a0M76448",
+   "firm_fei_number": "2183502",
+   "recalling_firm": "Smiths Medical ASD, Inc.",
+   "address_1": "1265 Grey Fox Rd",
+   "city": "Saint Paul",
+   "state": "MN",
+   "postal_code": "55112-6929",
+   "additional_info_contact": "651-633-2556",
+   "reason_for_recall": "Pumps rendered inoperable at power up (displaying a blank screen and alarm).",
+   "root_cause_description": "Vendor change control",
+   "action": "Smiths Medical ASD, Inc. contacted two consignees by telephone in November 2010 and January 2011. Smiths Medical worked with one of the two customers to correct 540 of the 595 devices (91%) while on-site in January 2011.  The remaining devices were corrected by hospital personnel.\n\nThe other customer was also made aware of the issue, root cause and corrective action.  This customer reported to Smiths Medical that they understood the issue, but did not want Smiths Medical to perform the correction on their pumps at the time (January 2011).  They preferred to send their pumps to Smiths Medical for repair, as and when needed.  As of December 2011, The hospital has returned 67 devices to Smiths Medical.\nFor questions regarding this recall call 651-628-7477.",
+   "product_quantity": "595 (WI )+ 864 (DC) = 1459",
+   "distribution_pattern": "Nationwide Distribution including WI and DC",
+   "openfda": {
+    "k_number": [
+     "K833958",
+     "K761151",
+     "K852073",
+     "K915566",
+     "K021350",
+     "K910350",
+     "K842027",
+     "K013767",
+     "K881759",
+     "K933144",
+     "K040114",
+     "K041738",
+     "K895867",
+     "K023264",
+     "K031249",
+     "K910335",
+     "K062699",
+     "K841512",
+     "K802820",
+     "K871084",
+     "K973851",
+     "K911289",
+     "K870801",
+     "K861324",
+     "K965230",
+     "K061325",
+     "K904923",
+     "K843949",
+     "K902374",
+     "K903785",
+     "K911769",
+     "K993387",
+     "K854964",
+     "K830102",
+     "K830355",
+     "K820946",
+     "K875174",
+     "K812917",
+     "K843878",
+     "K924869",
+     "K023491",
+     "K992044",
+     "K890062",
+     "K941984",
+     "K940446",
+     "K925196",
+     "K954826",
+     "K252015",
+     "K884505",
+     "K830038",
+     "K821661",
+     "K050107",
+     "K032147",
+     "K955258",
+     "K923829",
+     "K790373",
+     "K001629",
+     "K844792",
+     "K042609",
+     "K042432",
+     "K051045",
+     "K955231",
+     "K790315",
+     "K070235",
+     "K883993",
+     "K864809",
+     "K944669",
+     "K832167",
+     "K921050",
+     "K871728",
+     "K854073",
+     "K897086",
+     "K903788",
+     "K021988",
+     "K870656",
+     "K870444",
+     "K872515",
+     "K140783",
+     "K983321",
+     "K211218",
+     "K843773",
+     "K040149",
+     "K111386",
+     "K883653",
+     "K882107",
+     "K822989",
+     "K822454",
+     "K931318",
+     "K833655",
+     "K904518",
+     "K902409",
+     "K051568",
+     "K991013",
+     "K875364",
+     "K810295",
+     "K890786",
+     "K843616",
+     "K791729",
+     "K832008",
+     "K831258",
+     "K912591",
+     "K042980",
+     "K910637",
+     "K782034",
+     "K821069",
+     "K080954",
+     "K904048",
+     "K834461",
+     "K813403",
+     "K950766",
+     "K922074",
+     "K052221",
+     "K991363",
+     "K873776",
+     "K870524",
+     "K802301",
+     "K022575",
+     "K832350",
+     "K860492",
+     "K925091",
+     "K002380",
+     "K895797",
+     "K903879",
+     "K894041",
+     "K942162",
+     "K924872",
+     "K100705",
+     "K953270",
+     "K973133",
+     "K832410",
+     "K853881",
+     "K903781",
+     "K920680",
+     "K812339",
+     "K211122",
+     "K010566",
+     "K851447",
+     "K933506",
+     "K043590",
+     "K844730",
+     "K883645",
+     "K930459",
+     "K990518",
+     "K903787",
+     "K200176",
+     "K892906",
+     "K912875",
+     "K915523",
+     "K865058",
+     "K812499",
+     "K121613",
+     "K843548",
+     "K820073",
+     "K882598",
+     "K895426",
+     "K903789",
+     "K052217",
+     "K912458",
+     "K141389",
+     "K830936",
+     "K070398",
+     "K230022",
+     "K020881",
+     "K973609",
+     "K983005",
+     "K841922",
+     "K760718",
+     "K802901",
+     "K183311",
+     "K894506",
+     "K994039",
+     "K811917",
+     "K091386",
+     "K253703",
+     "K897013",
+     "K812823",
+     "K053554",
+     "K854157",
+     "K162613",
+     "K941595",
+     "K994275",
+     "K944733",
+     "K830452",
+     "K832289",
+     "K844091",
+     "K924868",
+     "K900467",
+     "K842479",
+     "K251640",
+     "K830017",
+     "K882159",
+     "K922670",
+     "K881079",
+     "K843168",
+     "K060479",
+     "K994375",
+     "K050433",
+     "K041241",
+     "K043466",
+     "K983975",
+     "K871881",
+     "K873522",
+     "K905611",
+     "K890783",
+     "K925449",
+     "K811884",
+     "K910844",
+     "K800627",
+     "K901755",
+     "K880857",
+     "K842263",
+     "K973593",
+     "K820860",
+     "K833306",
+     "K070268",
+     "K921072",
+     "K860969",
+     "K883003",
+     "K901978",
+     "K894321",
+     "K960826",
+     "K810850",
+     "K901065",
+     "K823193",
+     "K915649",
+     "K921901",
+     "K864233",
+     "K843772",
+     "K952967",
+     "K891583",
+     "K980378",
+     "K042405",
+     "K980738",
+     "K874546",
+     "K924867",
+     "K002126",
+     "K931132",
+     "K811739",
+     "K926191",
+     "K820219",
+     "K942378",
+     "K865051",
+     "K063696",
+     "K860229",
+     "K861209",
+     "K002679",
+     "K010937",
+     "K231918",
+     "K853629",
+     "K830490",
+     "K863532",
+     "K151255",
+     "K942161",
+     "K972284",
+     "K071545",
+     "K830657",
+     "K902092",
+     "K913720",
+     "K933652",
+     "K770849",
+     "K870991",
+     "K031600",
+     "K944190",
+     "K923981",
+     "K161469",
+     "K842421",
+     "K041714",
+     "K902835",
+     "K813455",
+     "K860222",
+     "K024190",
+     "K030459",
+     "K913895",
+     "K991275",
+     "K853814",
+     "K883796",
+     "K863470",
+     "K791528",
+     "K872741",
+     "K820726",
+     "K033425",
+     "K831444",
+     "K894292",
+     "K904619",
+     "K832470",
+     "K841374",
+     "K883609",
+     "K811774",
+     "K823063",
+     "K141789",
+     "K232793",
+     "K915407",
+     "K124053",
+     "K931375",
+     "K031749",
+     "K013840",
+     "K052218",
+     "K173084",
+     "K830151",
+     "K831761",
+     "K844915",
+     "K123822",
+     "K983838",
+     "K850997",
+     "K872764",
+     "K801441",
+     "K912193",
+     "K842289",
+     "K850183",
+     "K822571",
+     "K141654",
+     "K910425",
+     "K242390",
+     "K791293",
+     "K843615",
+     "K972678",
+     "K905783",
+     "K933005",
+     "K801725",
+     "K896075",
+     "K903783",
+     "K091042",
+     "K792050",
+     "K913661",
+     "K830605",
+     "K912738",
+     "K931549",
+     "K930494",
+     "K110535",
+     "K110901",
+     "K864276",
+     "K903343",
+     "K812898",
+     "K782020",
+     "K991936",
+     "K873884",
+     "K850792",
+     "K894320",
+     "K913907",
+     "K913056",
+     "K864808",
+     "K914122",
+     "K960512",
+     "K800569",
+     "K042121",
+     "K991437",
+     "K896422",
+     "K073051",
+     "K882102",
+     "K920773",
+     "K141102",
+     "K211206",
+     "K981776",
+     "K880625",
+     "K040061",
+     "K810252",
+     "K001829",
+     "K053226",
+     "K841827",
+     "K924871",
+     "K841018",
+     "K926385",
+     "K973917",
+     "K873494",
+     "K873161",
+     "K822842",
+     "K083689",
+     "K903782",
+     "K042081",
+     "K043204",
+     "K910007",
+     "K090736",
+     "K940147",
+     "K865060",
+     "K903784",
+     "K832923",
+     "K052052",
+     "K003616",
+     "K030739",
+     "K041191",
+     "K915231",
+     "K841784",
+     "K040899",
+     "K913931",
+     "K080743",
+     "K920681",
+     "K052171",
+     "K060119",
+     "K883902",
+     "K043600",
+     "K850674",
+     "K844718",
+     "K802400",
+     "K772094",
+     "K904979",
+     "K832120",
+     "K922909",
+     "K133801",
+     "K230083",
+     "K875365",
+     "K912590",
+     "K894028",
+     "K852060",
+     "K910428",
+     "K864138",
+     "K811918",
+     "K832166",
+     "K904890",
+     "K032789",
+     "K242115",
+     "K912914",
+     "K893488",
+     "K792142",
+     "K873847",
+     "K872774",
+     "K831259",
+     "K990259",
+     "K923290",
+     "K921073",
+     "K042085",
+     "K861208",
+     "K813644",
+     "K161667",
+     "K895644",
+     "K900699",
+     "K871807",
+     "K812824",
+     "K041550",
+     "K801904",
+     "K790559",
+     "K891237",
+     "K830544",
+     "K914988",
+     "K220417",
+     "K870279",
+     "K925112",
+     "K791720",
+     "K885083",
+     "K882047",
+     "K893769",
+     "K062700",
+     "K911103",
+     "K870330",
+     "K915646",
+     "K944351",
+     "K912092",
+     "K897096",
+     "K860162",
+     "K894037",
+     "K242752",
+     "K872821",
+     "K051641",
+     "K852168",
+     "K910024",
+     "K923875",
+     "K760370",
+     "K052973",
+     "K850488",
+     "K881590",
+     "K980089",
+     "K860502",
+     "K925311",
+     "K841630",
+     "K830809",
+     "K933006",
+     "K902891",
+     "K912031",
+     "K770730",
+     "K962709",
+     "K050324",
+     "K090087",
+     "K872952",
+     "K101194",
+     "K842568",
+     "K982838",
+     "K780503",
+     "K844627",
+     "K861207",
+     "K023062",
+     "K991203",
+     "K873746",
+     "K211125",
+     "K953896",
+     "K904922",
+     "K900888",
+     "K952799",
+     "K930495",
+     "K041152",
+     "K855215",
+     "K994374",
+     "K872850",
+     "K821047",
+     "K812035",
+     "K042696",
+     "K850653",
+     "K222048",
+     "K900217",
+     "K093332",
+     "K033325",
+     "K905713",
+     "K963574",
+     "K843331",
+     "K900375",
+     "K912192",
+     "K923224",
+     "K904403",
+     "K780086",
+     "K850669",
+     "K890282",
+     "K832606",
+     "K910758",
+     "K050800",
+     "K111275",
+     "K933825",
+     "K832641",
+     "K032771",
+     "K890862",
+     "K902432",
+     "K870768",
+     "K953660",
+     "K014091",
+     "K931458",
+     "K961975",
+     "K990101",
+     "K072603",
+     "K011442",
+     "K990425",
+     "K143369",
+     "K023827",
+     "K080297",
+     "K841729",
+     "K820038",
+     "K924603",
+     "K905696",
+     "K833723",
+     "K914034",
+     "K030576",
+     "K040985",
+     "K050301",
+     "K153193",
+     "K861436",
+     "K002211",
+     "K910523",
+     "K851821",
+     "K911782",
+     "K980751",
+     "K945942",
+     "K851564",
+     "K860353",
+     "K875332",
+     "K070718",
+     "K912928",
+     "K924866",
+     "K011096",
+     "K213744",
+     "K915522",
+     "K982020",
+     "K850729",
+     "K861539",
+     "K210073",
+     "K912589",
+     "K830389",
+     "K844078",
+     "K000842",
+     "K920013",
+     "K811933",
+     "K821148",
+     "K860086",
+     "K874564",
+     "K921378",
+     "K933545",
+     "K823204",
+     "K982836",
+     "K880204",
+     "K800570",
+     "K811272",
+     "K000328",
+     "K830656",
+     "K842905",
+     "K242660",
+     "K974332",
+     "K071588",
+     "K172831",
+     "K020251",
+     "K952794",
+     "K982170",
+     "K873444",
+     "K961703",
+     "K062592",
+     "K862295",
+     "K870242",
+     "K924865",
+     "K831897",
+     "K142596",
+     "K860694",
+     "K820764",
+     "K890736",
+     "K882249",
+     "K990447",
+     "K941151",
+     "K880569",
+     "K122215",
+     "K873938",
+     "K863997",
+     "K843274",
+     "K844401",
+     "K934671",
+     "K072105",
+     "K902613",
+     "K091855",
+     "K992672",
+     "K910919",
+     "K892210",
+     "K830486",
+     "K024056",
+     "K801546",
+     "K900742",
+     "K895436",
+     "K882556",
+     "K801704",
+     "K091441",
+     "K853584",
+     "K830454",
+     "K932895",
+     "K061108",
+     "K914854",
+     "K030323",
+     "K013776",
+     "K924527",
+     "K012044",
+     "K840263",
+     "K830423",
+     "K890457",
+     "K844851",
+     "K980092",
+     "K911401",
+     "K003611",
+     "K873961",
+     "K083019",
+     "K994274",
+     "K915499",
+     "K003966",
+     "K051252",
+     "K833983",
+     "K883587",
+     "K943952",
+     "K913718",
+     "K023189",
+     "K982640",
+     "K130690",
+     "K782019",
+     "K214045",
+     "K242735",
+     "K820063",
+     "K851351",
+     "K923601",
+     "K192860",
+     "K091308",
+     "K771664",
+     "K813473",
+     "K860218",
+     "K820482",
+     "K900204",
+     "K830177",
+     "K812021",
+     "K904925",
+     "K822761",
+     "K880733",
+     "K896593",
+     "K896023",
+     "K900057",
+     "K052219",
+     "K841481",
+     "K873875",
+     "K840616",
+     "K860857",
+     "K930781",
+     "K803190",
+     "K900468",
+     "K974778",
+     "K864997",
+     "K832349",
+     "K851360",
+     "K841017",
+     "K210074",
+     "K863683",
+     "K023973",
+     "K823406",
+     "K873495",
+     "K771300",
+     "K913719",
+     "K903786",
+     "K922702",
+     "K771478",
+     "K013234",
+     "K022869",
+     "K875348",
+     "K153599",
+     "K761307",
+     "K100798",
+     "K812042",
+     "K862927",
+     "K041414",
+     "K024084",
+     "K790332",
+     "K063288",
+     "K991501",
+     "K832285",
+     "K250357",
+     "K813562",
+     "K861001",
+     "K891289",
+     "K905610",
+     "K914589",
+     "K032642",
+     "K850098",
+     "K905029",
+     "K830570",
+     "K781171",
+     "K790945",
+     "K243855",
+     "K032005",
+     "K883577",
+     "K780705",
+     "K813590",
+     "K961862",
+     "K960957",
+     "K854318",
+     "K861007",
+     "K100704",
+     "K003543",
+     "K905778",
+     "K133532",
+     "K223607",
+     "K844719",
+     "K052594",
+     "K875347",
+     "K953382",
+     "K031432",
+     "K914349",
+     "K020947",
+     "K864517",
+     "K081412",
+     "K903571",
+     "K895709",
+     "K884014",
+     "K830906",
+     "K070529",
+     "K012383",
+     "K864227",
+     "K955180",
+     "K944352",
+     "K875316",
+     "K882106",
+     "K070125",
+     "K852645",
+     "K874649",
+     "K944721",
+     "K851017",
+     "K981816",
+     "K013855",
+     "K890120",
+     "K060806",
+     "K082182",
+     "K242114",
+     "K800629",
+     "K880623",
+     "K031185",
+     "K042228",
+     "K001828",
+     "K023083",
+     "K251636",
+     "K023863",
+     "K943692",
+     "K861598",
+     "K831935",
+     "K841373",
+     "K982159",
+     "K853134",
+     "K913891",
+     "K011975",
+     "K190182",
+     "K050474",
+     "K003582",
+     "K843311",
+     "K230041",
+     "K052817",
+     "K812442",
+     "K811238",
+     "K861040",
+     "K932544",
+     "K932847",
+     "K914855",
+     "K950419",
+     "K871806",
+     "K911964",
+     "K123049",
+     "K870992",
+     "K863864",
+     "K832755",
+     "K904924",
+     "K803183",
+     "K961263",
+     "K120830",
+     "K000821",
+     "K901550",
+     "K853664",
+     "K896546",
+     "K896717",
+     "K030885",
+     "K003029",
+     "K882594",
+     "K924870",
+     "K844768",
+     "K823035",
+     "K944750",
+     "K010924",
+     "K896544",
+     "K872514",
+     "K831203",
+     "K831534",
+     "K910934",
+     "K241736",
+     "K853393",
+     "K920588",
+     "K852358",
+     "K790814",
+     "K993524",
+     "K852965",
+     "K061128",
+     "K172653",
+     "K895710",
+     "K865059",
+     "K944125",
+     "K112067",
+     "K923068",
+     "K902309",
+     "K864106",
+     "K880479",
+     "K953731",
+     "K770087",
+     "K894360",
+     "K854074",
+     "K874181",
+     "K953098",
+     "K905251",
+     "K872516",
+     "K803078",
+     "K811783"
+    ],
+    "registration_number": [
+     "1320894",
+     "3010381606",
+     "3015158050",
+     "3010273872",
+     "1222313",
+     "1526611",
+     "3018094310",
+     "3005778453",
+     "3013319212",
+     "3008570882",
+     "3042027705",
+     "9617604",
+     "3009211636",
+     "3006575795",
+     "3029973819",
+     "3006534321",
+     "3002879653",
+     "2528981",
+     "2032098",
+     "3011270181",
+     "1713468",
+     "9680425",
+     "3014732157",
+     "9611004",
+     "3004530184",
+     "3010564249",
+     "1319660",
+     "1219702",
+     "3018229072",
+     "1314417",
+     "3045809869",
+     "1055927",
+     "1921846",
+     "3024706751",
+     "3008692839",
+     "3008058400",
+     "2244478",
+     "3015972753",
+     "1220908",
+     "3006158088",
+     "3003098013",
+     "2032862",
+     "9614279",
+     "1319639",
+     "3013652261",
+     "3009746061",
+     "9680787",
+     "9710049",
+     "3004548776",
+     "3024122953",
+     "3013764800",
+     "3008513006",
+     "2024064",
+     "1423507",
+     "3004167615",
+     "2650143",
+     "1220477",
+     "3016798778",
+     "3012337868",
+     "2029275",
+     "3011883032",
+     "1721686",
+     "2027804",
+     "3005700264",
+     "9617787",
+     "9615050",
+     "3010291427",
+     "1219343",
+     "3007738736",
+     "3007939342",
+     "1722139",
+     "1423537",
+     "3013722099",
+     "1061124",
+     "3010432890",
+     "3016509758",
+     "2320968",
+     "3005627859",
+     "2411512",
+     "3036773433",
+     "9615908",
+     "3004491689",
+     "3010293992",
+     "9610847",
+     "3008132411",
+     "2016493",
+     "3009754410",
+     "3003879246",
+     "3003144120",
+     "3010082909",
+     "2029015",
+     "3020777588",
+     "1121996",
+     "1047843",
+     "1054713",
+     "1314492",
+     "1220973",
+     "3013298431",
+     "2520313",
+     "3002808022",
+     "9617594",
+     "1723170",
+     "3005053560",
+     "3000204189",
+     "3004112621",
+     "3005768810",
+     "2011171",
+     "1018470",
+     "3009456923",
+     "2032227",
+     "2523167",
+     "3004906872",
+     "9710593",
+     "9680741",
+     "3015192982",
+     "1928237",
+     "3003927385",
+     "1416980",
+     "1643817",
+     "2523676",
+     "2024022",
+     "3047799708",
+     "1066270",
+     "1058584",
+     "3008810357",
+     "1045254",
+     "2521402",
+     "9610825",
+     "3015276780",
+     "3004082685",
+     "3012494290",
+     "3008717264",
+     "3012302888",
+     "3017636737",
+     "1219602",
+     "9612051",
+     "9681819",
+     "3000240707",
+     "2030624",
+     "3004056159",
+     "3005382983",
+     "3013557562",
+     "1123137",
+     "9612030",
+     "3011688490",
+     "2032112",
+     "2022994",
+     "1125615",
+     "3017907746"
+    ],
+    "fei_number": [
+     "1000136269",
+     "3010381606",
+     "3015158050",
+     "3008002452",
+     "3010273872",
+     "1526611",
+     "3018094310",
+     "3005778453",
+     "3013319212",
+     "3042027705",
+     "3009211636",
+     "3006575795",
+     "3002807099",
+     "3029973819",
+     "3006534321",
+     "3002879653",
+     "2528981",
+     "3011270181",
+     "3004099094",
+     "1713468",
+     "3002826093",
+     "3014732157",
+     "3004530184",
+     "1000117172",
+     "2937446",
+     "3010564249",
+     "3000147578",
+     "1219702",
+     "3018229072",
+     "3002806457",
+     "1314417",
+     "3045809869",
+     "1921846",
+     "3003346138",
+     "3024706751",
+     "3008692839",
+     "3008058400",
+     "3003282181",
+     "3015972753",
+     "3003058448",
+     "1220908",
+     "3006158088",
+     "3003098013",
+     "3003327833",
+     "1000121050",
+     "3013652261",
+     "3009746061",
+     "3004548776",
+     "3024122953",
+     "3013764800",
+     "3008513006",
+     "2024064",
+     "1000123180",
+     "3004167615",
+     "3002930098",
+     "1220477",
+     "3016798778",
+     "3012337868",
+     "3007596547",
+     "3011883032",
+     "3000957797",
+     "1721686",
+     "3005700264",
+     "1000113359",
+     "3003318268",
+     "3010291427",
+     "1219343",
+     "3007738736",
+     "3007939342",
+     "3013722099",
+     "3010432890",
+     "3002806934",
+     "3016509758",
+     "1000219637",
+     "1000160458",
+     "3005601686",
+     "3003166194",
+     "1000138054",
+     "3005627859",
+     "2411512",
+     "3036773433",
+     "3004491689",
+     "1000517638",
+     "3010293992",
+     "3002879021",
+     "3008132411",
+     "2016493",
+     "3009754410",
+     "3003879246",
+     "3010082909",
+     "3020777588",
+     "1000512168",
+     "1121996",
+     "1047843",
+     "3001236905",
+     "3002558692",
+     "1000125732",
+     "1314492",
+     "1220973",
+     "3013298431",
+     "3003076831",
+     "3002808022",
+     "2520313",
+     "3005053560",
+     "3000204189",
+     "3004112621",
+     "3005768810",
+     "2011171",
+     "1018470",
+     "1000306431",
+     "2648209",
+     "3009456923",
+     "3002806469",
+     "3002999813",
+     "3001155023",
+     "3003807466",
+     "2523167",
+     "3004906872",
+     "1000136478",
+     "3003513491",
+     "3015192982",
+     "1928237",
+     "3003927385",
+     "1416980",
+     "1643817",
+     "2523676",
+     "1000114111",
+     "2024022",
+     "3047799708",
+     "3008810357",
+     "1045254",
+     "2521402",
+     "3003767881",
+     "3015276780",
+     "3004082685",
+     "3012494290",
+     "3001451571",
+     "3008717264",
+     "3012302888",
+     "3017636737",
+     "1219602",
+     "3000240707",
+     "3004056159",
+     "3005382983",
+     "3013557562",
+     "3011688490",
+     "2022994",
+     "3000206435",
+     "3017907746"
+    ],
+    "device_name": "Pump, Infusion",
+    "medical_specialty_description": "General Hospital",
+    "regulation_number": "880.5725",
+    "device_class": "2"
+   }
+  },
+  "recall_2024": {
+   "cfres_id": "205595",
+   "product_res_number": "Z-1078-2024",
+   "event_date_initiated": "2024-01-02",
+   "event_date_posted": "2024-02-13",
+   "recall_status": "Open, Classified",
+   "res_event_number": "93790",
+   "product_code": "FZW",
+   "product_description": "3:1 Dermacarrier, Model Number 00219501300, skin graft carrier",
+   "code_info": "UDI-DI 00889024378780\nLots 65292843 (Expires 16-Oct-2026) and 65390419 (Expires 18-Jan-2027)",
+   "firm_fei_number": "1526350",
+   "recalling_firm": "Zimmer Surgical Inc",
+   "address_1": "200 W Ohio Ave",
+   "city": "Dover",
+   "state": "OH",
+   "postal_code": "44622-9642",
+   "additional_info_contact": "411 Technical Services\n574-371-3473",
+   "reason_for_recall": "Due to manufacturing issue, the product is labeled as 3:1 ratio, but the ridge pattern is a 1.5:1 ratio. The problem may lead to minor tissue damage or additional unplanned graft if deemed necessary.",
+   "root_cause_description": "Under Investigation by firm",
+   "action": "On January 2, 2024, the firm notified affected customers of the issue through URGENT MEDICAL DEVICE RECALL letters.\n\nCustomers were instructed to immediately notify affected personnel of the recall. Customers should also immediately locate and quarantine affected product in inventory. The customer may return the product to Zimmer Biomet, or a Zimmer Biomet sales representative may remove and return the product on the customer's behalf.\n\nIf product has been further distributed, please notify your customers of the recall and ensure documentation.\n\nIf you have further questions or concerns after reviewing this notice, please call Zimmer Biomet's customer service at 574-371-3071 between 8:00 am and 5:00pm EST, Monday through Friday. Calls received outside of call center operating hours will receive a voicemail prompt or be transferred to an on-call representative in the event of an emergency. Alternatively, your questions may be emailed to CorporateQuality.PostMarket@zimmerbiomet.com.",
+   "product_quantity": "76 boxes (1,520 units) US; 521 boxes (10,420 units) OUS",
+   "distribution_pattern": "Worldwide - US Nationwide distribution including in the states of CA, DE, FL, GA, IA, IL, \nIN, KS, LA, MI, MO, MT, NC, NV, NY, OH, OK, PA, RI, TN, TX, UT, VA, WA, WI, WV and the countries of AUTRALIA, CANADA, DNIPRO OBLAS, HONG KONG, INDIA, JAPAN, MEXICO,  CDMX, NETHERLANDS, SEOUL KOREA, SINGAPORE, TAIWAN, THAILAND.",
+   "openfda": {
+    "k_number": [
+     "K902349",
+     "K984448",
+     "K936186",
+     "K080158",
+     "K904265",
+     "K883303",
+     "K874276",
+     "K972109"
+    ],
+    "registration_number": [
+     "1222274",
+     "9680411",
+     "3007185216",
+     "9613079",
+     "3022320321",
+     "3002808145",
+     "1822565",
+     "3034525",
+     "3010331645",
+     "3007773213",
+     "1722824",
+     "3009134882",
+     "1526350",
+     "3011683674",
+     "1319639",
+     "9680741",
+     "3002579136",
+     "9611112",
+     "3005809810",
+     "2132242",
+     "3012507533",
+     "3013946322",
+     "3026387979",
+     "3008812251",
+     "3014004349",
+     "3008285983",
+     "3010041511",
+     "3014334038",
+     "1526534",
+     "3003807268",
+     "2916714",
+     "8043235",
+     "9680890",
+     "3004608878",
+     "1220246",
+     "1058584",
+     "3008902714",
+     "8030607",
+     "3019269298",
+     "3030733800",
+     "3035366890",
+     "3004135030",
+     "1032347",
+     "9680718",
+     "8040278",
+     "3023244395",
+     "3006535925",
+     "3012883202",
+     "8010769",
+     "3007738736",
+     "9610612",
+     "3007597038",
+     "3010882686",
+     "3016851379",
+     "3015542154",
+     "3004215117",
+     "3022177334",
+     "3012852163",
+     "9611194",
+     "3009548473",
+     "3005067367",
+     "3003418325",
+     "3011981870",
+     "1836161",
+     "3011137372"
+    ],
+    "fei_number": [
+     "3002808293",
+     "3007185216",
+     "1000219637",
+     "3022320321",
+     "3002808145",
+     "3010331645",
+     "3005601686",
+     "3007773213",
+     "3005747797",
+     "3002806315",
+     "1000138054",
+     "1000121057",
+     "3009134882",
+     "1526350",
+     "3011683674",
+     "3002579136",
+     "2981",
+     "3005809810",
+     "3012507533",
+     "3013946322",
+     "3026387979",
+     "1000347621",
+     "3014004349",
+     "3008285983",
+     "3546",
+     "3010041511",
+     "3014334038",
+     "1526534",
+     "3003807268",
+     "2916714",
+     "3002807214",
+     "3004216008",
+     "3004608878",
+     "1220246",
+     "3008902714",
+     "3019269298",
+     "3030733800",
+     "3035366890",
+     "3004135030",
+     "1032347",
+     "3000280067",
+     "3023244395",
+     "3006535925",
+     "3012883202",
+     "3007738736",
+     "3008782585",
+     "3006509795",
+     "3010882686",
+     "3016851379",
+     "1000306276",
+     "3015542154",
+     "3004215117",
+     "3022177334",
+     "3003356728",
+     "3008205331",
+     "3012852163",
+     "3008501922",
+     "3009548473",
+     "7282",
+     "3003418325",
+     "3002750084",
+     "3011981870",
+     "1000220733",
+     "1000143837"
+    ],
+    "device_name": "Expander, Surgical, Skin Graft",
+    "medical_specialty_description": "General, Plastic Surgery",
+    "regulation_number": "878.4800",
+    "device_class": "1"
+   }
+  },
+  "enforcement_2024": {
+   "status": "Ongoing",
+   "city": "Best",
+   "state": "N/A",
+   "country": "Netherlands",
+   "classification": "Class II",
+   "openfda": {},
+   "product_type": "Devices",
+   "event_id": "93783",
+   "recalling_firm": "PHILIPS MEDICAL SYSTEMS NEDERLAND B.V.",
+   "address_1": "Veenpluis 4-6",
+   "address_2": "N/A",
+   "postal_code": "N/A",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "initial_firm_notification": "Letter",
+   "distribution_pattern": "Worldwide - US Nationwide distribution.",
+   "recall_number": "Z-1145-2024",
+   "product_description": "Philips Azurion Interventional Fluoroscopic X-ray Systems, specifically the Disk Bay of the PC component of the affected system.    Affected PCs: FlexViewing PC    Azurion Model Name - Model Number:    Azurion 7 B12  722067;  Azurion 7 B20  722068;  Azurion 7 M12  722078  722223;  Azurion 7 M20  722079;",
+   "product_quantity": "1,993 US; 2,662 ROW",
+   "reason_for_recall": "Framegrabber card may not perform as intended. Monitor may show no viewports, or show one or more viewports may show no image, a distorted image, or a frozen image. Switching between viewports on the monitor may not be possible. Issue may result in delay of procedure.",
+   "recall_initiation_date": "20240102",
+   "center_classification_date": "20240216",
+   "report_date": "20240228",
+   "code_info": "Azurion 7 B12 722067 - UDI-DI 00884838059290, 00884838064775, or 00884838085350 Serial Numbers 104 131 133 141 148 26 36 41 42 46 57 69 70 71 75 81 92 98 ; Azurion 7 B20 722068 - UDI-DI 00884838059207, 00884838064775,  or 00884838085367 Serial Numbers 101 103 104 107 110 111 113 114 117 130 136 137 143 146 147 149 150 153 170 172 178 184 196 205 213 232 243 247 261 262 277 288 295 322 330 356 361 470 64 73 75 76 78 82 84 85 89 95 ; Azurion 7 M12 722078 - UDI-DI 00884838085251 Serial Numbers 121 125 136 141 163 165 166 187 215 224 232 239 240 249 251 256 257 258 269 271 278 279 289 290 291 292 293 294 296 298 302 305 308 309 31 317 327 359 360 364 376 379 383 384 396 399 402 412 415 425 436 437 438 441 445 456 478 479 480 481 483 491 493 497 500 523 524 535 537 538 539 550 571 , 722223 - UDI-DI 00884838099241 Serial Number 206 ; Azurion 7 M20 722079 - UDI-DI 00884838059191, 00884838059221, 00884838059290, 00884838085268, 00884838086777 Serial Numbers 1018 1042 1063 1211 1267 1274 1380 1382 18 19 212 213 216 222 227 228 229 239 241 247 250 251 255 262 263 266 267 268 273 274 275 281 29 290 296 297 298 299 30 314 318 32 320 325 326 327 33 334 335 34 343 344 345 35 350 351 353 354 355 356 357 358 359 360 361 366 374 375 387 393 394 40 401 402 403 407 408 41 412 413 414 415 417 420 422 423 424 427 428 429 43 436 437 438 439 445 447 448 45 453 455 459 46 460 465 466 468 469 47 470 471 472 474 479 48 483 488 497 50 51 52 520 525 526 528 53 534 535 536 54 540 543 55 56 564 57 572 573 574 577 58 580 581 584 585 588 590 593 594 595 598 599 60 602 605 607 608 611 613 617 618 62 621 628 629 631 633 634 637 64 645 646 65 653 654 655 658 663 668 669 673 674 68 684 689 691 697 70 702 703314 703333 703402 706 709 710 711 713 715 716 717 730 736 737 738 741 742 751 753 754 755 758 766 776 777 78 790 792 795 804 809 810 813 817 820 836 838 841 842 843 848 854 862 863 865 866 877 878 888 891 895 910 915 921 923 931 939 942 ;"
+  }
+ },
+ "api_calls_used": 466
+}

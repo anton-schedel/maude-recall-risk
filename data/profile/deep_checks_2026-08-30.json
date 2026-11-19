@@ -1,0 +1,731 @@
+{
+ "snapshot_date": "2026-08-30",
+ "identity_by_year": {
+  "2016": {
+   "n": 2000,
+   "udi_di": 0.08,
+   "model_number": 0.577,
+   "catalog_number": 0.603,
+   "lot_number": 0.404,
+   "pma_pmn_number": 0.77,
+   "summary_flag_Y": 0.0
+  },
+  "2017": {
+   "n": 2000,
+   "udi_di": 0.261,
+   "model_number": 0.606,
+   "catalog_number": 0.593,
+   "lot_number": 0.486,
+   "pma_pmn_number": 0.869,
+   "summary_flag_Y": 0.0
+  },
+  "2018": {
+   "n": 2000,
+   "udi_di": 0.427,
+   "model_number": 0.594,
+   "catalog_number": 0.793,
+   "lot_number": 0.556,
+   "pma_pmn_number": 0.791,
+   "summary_flag_Y": 0.0
+  },
+  "2019": {
+   "n": 2000,
+   "udi_di": 0.672,
+   "model_number": 0.684,
+   "catalog_number": 0.809,
+   "lot_number": 0.628,
+   "pma_pmn_number": 0.789,
+   "summary_flag_Y": 0.004
+  },
+  "2020": {
+   "n": 2000,
+   "udi_di": 0.689,
+   "model_number": 0.758,
+   "catalog_number": 0.869,
+   "lot_number": 0.552,
+   "pma_pmn_number": 0.723,
+   "summary_flag_Y": 0.04
+  },
+  "2021": {
+   "n": 2000,
+   "udi_di": 0.827,
+   "model_number": 0.951,
+   "catalog_number": 0.978,
+   "lot_number": 0.858,
+   "pma_pmn_number": 0.896,
+   "summary_flag_Y": 0.44
+  },
+  "2022": {
+   "n": 2000,
+   "udi_di": 0.851,
+   "model_number": 0.947,
+   "catalog_number": 0.987,
+   "lot_number": 0.1,
+   "pma_pmn_number": 0.967,
+   "summary_flag_Y": 0.0
+  },
+  "2023": {
+   "n": 2000,
+   "udi_di": 0.618,
+   "model_number": 0.954,
+   "catalog_number": 0.967,
+   "lot_number": 0.77,
+   "pma_pmn_number": 0.544,
+   "summary_flag_Y": 0.0
+  },
+  "2024": {
+   "n": 2000,
+   "udi_di": 0.753,
+   "model_number": 0.57,
+   "catalog_number": 0.886,
+   "lot_number": 0.726,
+   "pma_pmn_number": 0.9,
+   "summary_flag_Y": 0.0
+  },
+  "2025": {
+   "n": 2000,
+   "udi_di": 0.791,
+   "model_number": 0.5,
+   "catalog_number": 0.929,
+   "lot_number": 0.605,
+   "pma_pmn_number": 0.842,
+   "summary_flag_Y": 0.0
+  },
+  "2026": {
+   "n": 2000,
+   "udi_di": 0.67,
+   "model_number": 0.703,
+   "catalog_number": 0.817,
+   "lot_number": 0.665,
+   "pma_pmn_number": 0.828,
+   "summary_flag_Y": 0.0
+  }
+ },
+ "k_join": {
+  "Z-1667-2025": {
+   "firm": "Smiths Medical ASD, Inc.",
+   "code": "MEA",
+   "initiated": "2025-04-10",
+   "k_numbers": [
+    "K072144",
+    "K130394",
+    "K170982"
+   ],
+   "openfda_k": [
+    "K921994",
+    "K022203",
+    "K020421",
+    "K143612",
+    "K910257"
+   ],
+   "per_k": {
+    "K072144": {
+     "maude_total": 156,
+     "maude_24mo_pre": 38,
+     "top_firms": [
+      [
+       "ST PAUL",
+       14
+      ],
+      [
+       "SMITHS MEDICAL ASD, INC.",
+       5
+      ]
+     ]
+    },
+    "K130394": {
+     "maude_total": 1679,
+     "maude_24mo_pre": 1033,
+     "top_firms": [
+      [
+       "ST PAUL",
+       13
+      ],
+      [
+       "SMITHS MEDICAL ASD, INC.",
+       6
+      ]
+     ]
+    },
+    "K170982": {
+     "maude_total": 3690,
+     "maude_24mo_pre": 1627,
+     "top_firms": [
+      [
+       "ST PAUL",
+       16
+      ],
+      [
+       "SMITHS MEDICAL ASD, INC.",
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "Z-1609-2024": {
+   "firm": "Tandem Diabetes Care, Inc.",
+   "code": "QFG",
+   "initiated": "2024-03-05",
+   "k_numbers": [
+    "K203234"
+   ],
+   "openfda_k": [
+    "K253743",
+    "K251032",
+    "K241078",
+    "K233044",
+    "K253976"
+   ],
+   "per_k": {
+    "K203234": {
+     "maude_total": 408896,
+     "maude_24mo_pre": 16588,
+     "top_firms": [
+      [
+       "TANDEM DIABETES CARE",
+       20
+      ]
+     ]
+    }
+   }
+  },
+  "Z-0427-2026": {
+   "firm": "Tandem Diabetes Care, Inc.",
+   "code": "QFG",
+   "initiated": "2025-10-06",
+   "k_numbers": [
+    "K223213",
+    "K233044",
+    "K240309",
+    "K241078"
+   ],
+   "openfda_k": [
+    "K253743",
+    "K251032",
+    "K241078",
+    "K233044",
+    "K253976"
+   ],
+   "per_k": {
+    "K223213": {
+     "maude_total": 2449,
+     "maude_24mo_pre": 2313,
+     "top_firms": [
+      [
+       "TANDEM DIABETES CARE",
+       20
+      ]
+     ]
+    },
+    "K233044": {
+     "maude_total": 36791,
+     "maude_24mo_pre": 29352,
+     "top_firms": [
+      [
+       "TANDEM DIABETES CARE",
+       20
+      ]
+     ]
+    },
+    "K240309": {
+     "maude_total": 30741,
+     "maude_24mo_pre": 10559,
+     "top_firms": [
+      [
+       "TANDEM DIABETES CARE",
+       20
+      ]
+     ]
+    }
+   }
+  },
+  "Z-2334-2025": {
+   "firm": "Baxter Healthcare Corporation",
+   "code": "FRN",
+   "initiated": "2025-08-04",
+   "k_numbers": [],
+   "openfda_k": [
+    "K833958",
+    "K761151",
+    "K852073",
+    "K915566",
+    "K021350"
+   ],
+   "per_k": {
+    "K833958": {
+     "maude_total": 0,
+     "maude_24mo_pre": 0,
+     "top_firms": []
+    },
+    "K761151": {
+     "maude_total": 0,
+     "maude_24mo_pre": 0,
+     "top_firms": []
+    },
+    "K852073": {
+     "maude_total": 0,
+     "maude_24mo_pre": 0,
+     "top_firms": []
+    }
+   }
+  },
+  "Z-0120-2021": {
+   "firm": "Baxter Healthcare Corporation",
+   "code": "FRN",
+   "initiated": "2020-06-30",
+   "k_numbers": [
+    "K042121"
+   ],
+   "openfda_k": [
+    "K833958",
+    "K761151",
+    "K852073",
+    "K915566",
+    "K021350"
+   ],
+   "per_k": {
+    "K042121": {
+     "maude_total": 130550,
+     "maude_24mo_pre": 6684,
+     "top_firms": [
+      [
+       "BAXTER HEALTHCARE CORPORATION",
+       19
+      ],
+      [
+       "BAXTER HEALTHCARECORPORATION",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "Z-0610-2020": {
+   "firm": "Smiths Medical ASD Inc.",
+   "code": "FRN",
+   "initiated": "2019-10-28",
+   "k_numbers": [
+    "K111386"
+   ],
+   "openfda_k": [
+    "K833958",
+    "K761151",
+    "K852073",
+    "K915566",
+    "K021350"
+   ],
+   "per_k": {
+    "K111386": {
+     "maude_total": 11444,
+     "maude_24mo_pre": 169,
+     "top_firms": [
+      [
+       "SMITHS MEDICAL ASD, INC.",
+       16
+      ],
+      [
+       "ST PAUL",
+       3
+      ]
+     ]
+    }
+   }
+  },
+  "Z-1285-2024": {
+   "firm": "InfuTronix LLC",
+   "code": "FRN",
+   "initiated": "2024-02-21",
+   "k_numbers": [
+    "K140783",
+    "K153193"
+   ],
+   "openfda_k": [
+    "K833958",
+    "K761151",
+    "K852073",
+    "K915566",
+    "K021350"
+   ],
+   "per_k": {
+    "K140783": {
+     "maude_total": 22,
+     "maude_24mo_pre": 0,
+     "top_firms": [
+      [
+       "INFUTRONIX, LLC",
+       13
+      ],
+      [
+       "INFUTRONIX LLC",
+       7
+      ]
+     ]
+    },
+    "K153193": {
+     "maude_total": 1779,
+     "maude_24mo_pre": 1029,
+     "top_firms": [
+      [
+       "INFUTRONIX, LLC",
+       20
+      ]
+     ]
+    }
+   }
+  },
+  "Z-0094-2024": {
+   "firm": "EITAN MEDICAL LTD",
+   "code": "FRN",
+   "initiated": "2023-09-11",
+   "k_numbers": [
+    "K192860"
+   ],
+   "openfda_k": [
+    "K833958",
+    "K761151",
+    "K852073",
+    "K915566",
+    "K021350"
+   ],
+   "per_k": {
+    "K192860": {
+     "maude_total": 200,
+     "maude_24mo_pre": 50,
+     "top_firms": [
+      [
+       "EITAN MEDICAL LTD",
+       9
+      ],
+      [
+       "EITAN MEDICAL LTD.",
+       7
+      ]
+     ]
+    }
+   }
+  },
+  "Z-0002-2025": {
+   "firm": "Medtronic MiniMed, Inc.",
+   "code": "OYC",
+   "initiated": "2024-07-31",
+   "k_numbers": [],
+   "openfda_k": [],
+   "per_k": {}
+  },
+  "Z-0154-2023": {
+   "firm": "Insulet Corporation",
+   "code": "LZG",
+   "initiated": "2022-10-17",
+   "k_numbers": [
+    "K211575"
+   ],
+   "openfda_k": [
+    "K131294",
+    "K062323",
+    "K050971",
+    "K021725",
+    "K050760"
+   ],
+   "per_k": {
+    "K211575": {
+     "maude_total": 37130,
+     "maude_24mo_pre": 2,
+     "top_firms": [
+      [
+       "INSULET CORPORATION",
+       20
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "pma_fill_by_code": {
+  "FRN": {
+   "n": 1000,
+   "share": 0.807,
+   "top_values": [
+    [
+     "K133532",
+     134
+    ],
+    [
+     "K042121",
+     127
+    ],
+    [
+     "K111386",
+     122
+    ],
+    [
+     "K133801",
+     82
+    ],
+    [
+     "K111275",
+     68
+    ]
+   ]
+  },
+  "QFG": {
+   "n": 1000,
+   "share": 1.0,
+   "top_values": [
+    [
+     "DEN180058",
+     998
+    ],
+    [
+     "P180008",
+     2
+    ]
+   ]
+  },
+  "MEA": {
+   "n": 1000,
+   "share": 0.983,
+   "top_values": [
+    [
+     "K043299",
+     895
+    ],
+    [
+     "K130394",
+     32
+    ],
+    [
+     "K170982",
+     23
+    ],
+    [
+     "K092313",
+     11
+    ],
+    [
+     "K032233",
+     8
+    ]
+   ]
+  }
+ },
+ "patient_outcomes": [
+  {
+   "term": "",
+   "count": 15444167
+  },
+  {
+   "term": "Required Intervention",
+   "count": 6598609
+  },
+  {
+   "term": "Other",
+   "count": 1890634
+  },
+  {
+   "term": "Hospitalization",
+   "count": 1149408
+  },
+  {
+   "term": " R",
+   "count": 1063566
+  },
+  {
+   "term": "Death",
+   "count": 221052
+  },
+  {
+   "term": " H",
+   "count": 208597
+  },
+  {
+   "term": " L",
+   "count": 206735
+  },
+  {
+   "term": "Life Threatening",
+   "count": 160981
+  },
+  {
+   "term": " O",
+   "count": 113096
+  },
+  {
+   "term": "Disability",
+   "count": 66301
+  },
+  {
+   "term": " S",
+   "count": 56432
+  },
+  {
+   "term": " D",
+   "count": 10260
+  },
+  {
+   "term": "Congenital Anomaly",
+   "count": 7451
+  },
+  {
+   "term": "Invalid Data",
+   "count": 930
+  },
+  {
+   "term": " C",
+   "count": 782
+  },
+  {
+   "term": "Not Applicable",
+   "count": 130
+  },
+  {
+   "term": "N",
+   "count": 2
+  },
+  {
+   "term": " I",
+   "count": 1
+  }
+ ],
+ "frn_product_problems": [
+  {
+   "term": "Crack",
+   "count": 737742
+  },
+  {
+   "term": "Corroded",
+   "count": 211495
+  },
+  {
+   "term": "Device Displays Incorrect Message",
+   "count": 169347
+  },
+  {
+   "term": "Break",
+   "count": 155354
+  },
+  {
+   "term": "Display Difficult to Read",
+   "count": 92329
+  },
+  {
+   "term": "Device Sensing Problem",
+   "count": 68811
+  },
+  {
+   "term": "Failure to Read Input Signal",
+   "count": 54287
+  },
+  {
+   "term": "Device Alarm System",
+   "count": 51203
+  },
+  {
+   "term": "Contamination",
+   "count": 37911
+  },
+  {
+   "term": "No Apparent Adverse Event",
+   "count": 30765
+  },
+  {
+   "term": "Physical Resistance/Sticking",
+   "count": 21846
+  },
+  {
+   "term": "Excess Flow or Over-Infusion",
+   "count": 21604
+  },
+  {
+   "term": "Battery Problem",
+   "count": 21300
+  },
+  {
+   "term": "Display or Visual Feedback Problem",
+   "count": 20331
+  },
+  {
+   "term": "Appropriate Device Problem Term/Code Not Available",
+   "count": 17818
+  },
+  {
+   "term": "Circuit Failure",
+   "count": 17303
+  },
+  {
+   "term": "Failure to Sense",
+   "count": 16581
+  },
+  {
+   "term": "Failure to Calibrate",
+   "count": 15976
+  },
+  {
+   "term": "Device Operates Differently Than Expected",
+   "count": 15645
+  },
+  {
+   "term": "Electrical /Electronic Property Problem",
+   "count": 15177
+  },
+  {
+   "term": "Insufficient Flow or Under Infusion",
+   "count": 15036
+  },
+  {
+   "term": "Insufficient Device Problem Information",
+   "count": 14385
+  },
+  {
+   "term": "Failure to Deliver",
+   "count": 13832
+  },
+  {
+   "term": "No Display/Image",
+   "count": 12956
+  },
+  {
+   "term": "False Alarm",
+   "count": 12748
+  }
+ ],
+ "type_of_report": [
+  {
+   "term": "Initial submission",
+   "count": 25519556
+  },
+  {
+   "term": "Followup",
+   "count": 8365527
+  },
+  {
+   "term": "",
+   "count": 140190
+  }
+ ],
+ "summary_reports_per_year": {
+  "2019": 3296,
+  "2020": 44251,
+  "2021": 37820,
+  "2022": 4793,
+  "2023": 3633,
+  "2024": 4509,
+  "2025": 5421,
+  "2026": 3286
+ },
+ "noe_summarized_2024": {
+  "n": 500,
+  "median": 3,
+  "p90": 43,
+  "max": 401,
+  "sum": 8362
+ },
+ "reporting_lag_days_2024": {
+  "n": 1854,
+  "median": 23,
+  "p75": 36,
+  "p90": 187,
+  "share_gt_180d": 0.102
+ },
+ "api_calls": 94
+}

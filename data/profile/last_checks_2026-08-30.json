@@ -1,0 +1,167 @@
+{
+ "snapshot_date": "2026-08-30",
+ "dedup_2024": {
+  "n": 3000,
+  "unique_mdr_report_key": 3000,
+  "unique_report_number": 3000,
+  "followup_tagged": 1033,
+  "narratives": 3000,
+  "exact_duplicate_narrative_rows": 1094,
+  "top_duplicate_narrative": [
+   "IMPLANT FAILED DUE TO A FAILURE TO OSSEOINTEGRATE.",
+   343
+  ],
+  "redaction_marker_share": 0.269
+ },
+ "mdr_text_types": [
+  {
+   "term": "Description of Event or Problem",
+   "count": 25464727
+  },
+  {
+   "term": "Additional Manufacturer Narrative",
+   "count": 21180110
+  }
+ ],
+ "top_codes_2021_2022": {
+  "2021": [
+   {
+    "term": "DZE",
+    "count": 479619
+   },
+   {
+    "term": "QBJ",
+    "count": 254833
+   },
+   {
+    "term": "FRN",
+    "count": 199342
+   },
+   {
+    "term": "QFG",
+    "count": 74701
+   },
+   {
+    "term": "PZE",
+    "count": 69065
+   },
+   {
+    "term": "OZP",
+    "count": 66221
+   },
+   {
+    "term": "OYC",
+    "count": 50917
+   },
+   {
+    "term": "OZO",
+    "count": 42577
+   },
+   {
+    "term": "LZG",
+    "count": 31522
+   },
+   {
+    "term": "LGW",
+    "count": 24333
+   },
+   {
+    "term": "FTR",
+    "count": 23365
+   },
+   {
+    "term": "QLG",
+    "count": 22500
+   },
+   {
+    "term": "LWS",
+    "count": 19653
+   },
+   {
+    "term": "DTB",
+    "count": 18441
+   },
+   {
+    "term": "NVN",
+    "count": 17757
+   }
+  ],
+  "2022": [
+   {
+    "term": "FRN",
+    "count": 888020
+   },
+   {
+    "term": "DZE",
+    "count": 483224
+   },
+   {
+    "term": "QBJ",
+    "count": 232288
+   },
+   {
+    "term": "OZP",
+    "count": 154932
+   },
+   {
+    "term": "QFG",
+    "count": 129119
+   },
+   {
+    "term": "BZD",
+    "count": 90768
+   },
+   {
+    "term": "OYC",
+    "count": 77938
+   },
+   {
+    "term": "OZO",
+    "count": 54924
+   },
+   {
+    "term": "FTR",
+    "count": 30817
+   },
+   {
+    "term": "LZG",
+    "count": 28225
+   },
+   {
+    "term": "QLG",
+    "count": 26528
+   },
+   {
+    "term": "LWS",
+    "count": 23453
+   },
+   {
+    "term": "LGW",
+    "count": 23271
+   },
+   {
+    "term": "DTB",
+    "count": 19444
+   },
+   {
+    "term": "NVN",
+    "count": 18200
+   }
+  ]
+ },
+ "infusion_recall_rows_per_year": {
+  "2014": 32,
+  "2015": 28,
+  "2016": 22,
+  "2017": 27,
+  "2018": 33,
+  "2019": 63,
+  "2020": 50,
+  "2021": 19,
+  "2022": 15,
+  "2023": 40,
+  "2024": 47,
+  "2025": 59,
+  "2026": 30
+ }
+}
