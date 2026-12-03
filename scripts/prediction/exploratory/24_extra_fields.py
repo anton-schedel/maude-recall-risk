@@ -1,6 +1,6 @@
 """EXPLORATORY (P1, Jakob 2026-10-21 point 1): MAUDE fields not used by the count models, one slim row per report.
 Reads the 268 frozen event files (filtered/event_all, same reports as 01_report_stream) in parallel and writes
-data/prediction/exploratory/extra_fields/<file>.parquet. Visibility is decided later (25_...): every field here is taken
+data/prediction/exploratory/extra_fields/<file>.parquet. Visibility is decided later (52_feat_cache, family extra): every field here is taken
 from the LATEST version of the report, so it counts at the receipt day if the report has no follow-up, else at its last
 follow-up (rule D for problem codes, applied to all extra fields).
 Not extracted on purpose: remedial_action and removal_correction_number (86.5% of "Recall" reports follow a recall of the

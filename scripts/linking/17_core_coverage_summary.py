@@ -4,11 +4,10 @@ section 2): strict = both models SAME_PROBLEM; lenient = either; not echo = neit
 earlier recall of the device (known_recall NONE/UNCLEAR); confirmed warning = strict and not echo.
 Pair shares, recall-level coverage (>= 1 confirmed warning) by class and tier, lead times, report-level split.
 Writes data/linking/candidates/core_t1t3_coverage_summary.json and prints a markdown summary.
-Usage: .venv/bin/python scripts/linking/14_core_coverage_summary.py"""
+Usage: .venv/bin/python scripts/linking/17_core_coverage_summary.py"""
 import json
 import pathlib
 
-import numpy as np
 import pandas as pd
 
 C = pathlib.Path(__file__).resolve().parents[2] / "data" / "linking" / "candidates"

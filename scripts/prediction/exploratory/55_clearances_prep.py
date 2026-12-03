@@ -85,6 +85,7 @@ fk = pd.read_parquet(PRED / "firm_keys.parquet")[["mfr_n", "firm_key"]]
 I = I.merge(rep, on="mdr_report_key").merge(fk, on="mfr_n")
 I["rday"] = pd.to_datetime(I.date_received, format="%Y%m%d", errors="coerce").map(lambda t: t.toordinal() if pd.notna(t) else np.nan)
 I = I.dropna(subset=["rday"])
+I["rday"] = I.rday.astype("int64")      # merge_asof below needs the same integer type as the clearance day
 print(f"reports citing a 510(k) / PMA number: {len(I):,}", flush=True)
 
 # 1. learned link: per clearance, the company with the most citations of the applicant's numbers in the same code

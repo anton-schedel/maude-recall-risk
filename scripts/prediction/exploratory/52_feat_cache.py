@@ -1,18 +1,20 @@
-"""EXPLORATORY (watch-list iteration, Anton 2026-10-25): one cached device-month table per feature family, keyed by
-firm_key, product_code, T (2013-07 .. 2020-12), every feature visible before T. Families:
-  extra     unused MAUDE fields (as 25_extra_fields_eval: shares over [T-12, T), rule D visibility)
-  contag    best match of the device's reports against other-firm recalls of the code (as 30_contagion_eval)
-  insp      FDA inspections, 483 citations, warning letters of the company (as 34_inspections_eval, 180-day embargo)
-  mfr       distilled manufacturer reader (as 46: 3/6-month counts and means, rise against [T-30, T-6))
-  emerg     emergent failure modes over 3/12/36 months (as 46)
-  text      cross-fitted TF-IDF precursor scores (18_text_crossfit, copied)
+"""Feature families of the recall list, cached per device-month.
+
+One table per family, keyed by firm_key, product_code, T (2013-07 .. 2020-12) or by the company / the product code
+alone; every feature is visible before month T (time convention: `wl_features.py`). Families:
+  extra     MAUDE fields the count features do not use (24_extra_fields): shares over [T-12, T), rule D visibility
+  insp      FDA inspections, 483 citations, warning letters of the company (FDA Data Dashboard, 180-day embargo)
+  mfr       distilled manufacturer-narrative reader (43): counts and means over 12 months, rise of the last 6 months
+  text      cross-fitted precursor text scores (18_text_crossfit, copied)
   code      product-code level: openFDA classification (device class, implant, life-sustaining, third-party review,
             summary malfunction reporting eligibility, specialty), recalls of the code public in [T-60, T) and firms
             recalled, companies with reports in the code over 12 months, code report volume 12 months
   company   company level: product codes with reports over 12 months, company reports 12 / 60 months, recalls of the
-            company in OTHER codes public in 36 / 60 months, months since the company's first report
+            company in OTHER codes public in the last 60 months, months since the company's first report
   long      device level, long windows: reports 36 / 60 months, deaths / injuries 36 months, yearly slope over 3 years,
             months since the device's first report
+The families `clear` (57) and `rhist` (58) have their own scripts. Removed 2026-11-09: `contag` and `emerg` (future
+information in their inputs, baselines section 35).
 Writes data/prediction/exploratory/feat_cache/<family>.parquet.
 Usage: .venv/bin/python scripts/prediction/exploratory/52_feat_cache.py [family ...]   (default: all)"""
 import glob
@@ -79,27 +81,6 @@ def fam_extra():
     save("extra", pd.concat(out))
 
 
-def fam_contag():
-    R = pd.read_parquet(S + "matcher_reports.parquet", columns=["mdr_report_key", *BOX, "mi"]).merge(pd.read_parquet(S + "matcher_scores.parquet"), on="mdr_report_key")
-    for t in (7, 9):
-        R[f"m{t}"] = (R.max_sim >= t / 10).astype(np.float32)
-    R["msum"] = R.max_sim.clip(lower=0)
-    R["n"] = 1
-    k, w = roll(R, BOX, ["n", "m7", "m9", "msum"])
-    mx = R.groupby([*BOX, "mi"]).max_sim.max().rename("mx").reset_index()
-    out = []
-    for T in range(T0, T1 + 1):
-        s = w(T, -12, 0)
-        f = k.copy()
-        f["c_match7"], f["c_match9"] = s[:, 1], s[:, 2]
-        f["c_match_mean"] = np.where(s[:, 0] > 0, s[:, 3] / np.maximum(s[:, 0], 1), -1)
-        m = mx[(mx.mi >= T - 12) & (mx.mi < T)].groupby(BOX).mx.max()
-        f = f.merge(m.rename("c_match_max").reset_index(), on=BOX, how="left")
-        f["T"] = T
-        out.append(f[s[:, 0] > 0])
-    save("contag", pd.concat(out))
-
-
 def fam_insp():
     X = ROOT + "/data/external/fda_dashboard_2026-10-25/"
     EMB = 180
@@ -136,23 +117,20 @@ def fam_insp():
     save("insp", F)   # company level: merged on firm_key, T
 
 
-def fam_mfr_emerg():
+def fam_mfr():
+    """distilled manufacturer reader (43): per label the 12-month count and mean, and the rise of the last 6 months
+    against the two years before"""
     LAB = ["confirmed", "confirmed_cause", "manufacturing", "beyond", "action"]
     A = pd.read_parquet(S + "mfr_scores.parquet")
     A["n"] = 1.0
     for l in LAB:
         A[l] = A["p_" + l].astype(np.float32)
-    kA, wA = roll(A, BOX, ["n", *LAB])
+    k, w = roll(A, BOX, ["n", *LAB])
     del A
-    B = pd.read_parquet(S + "emergence_scores_all.parquet")
-    B["n"] = 1.0
-    B["em"] = ((B.max_past < 0.7) & (B.rec7 >= 2)).astype(np.float32)
-    kB, wB = roll(B, BOX, ["n", "em"])
-    del B
-    oa, ob = [], []
+    out = []
     for T in range(T0, T1 + 1):
-        w6, wb, w12 = wA(T, -6, 0), wA(T, -30, -6), wA(T, -12, 0)
-        f = kA.copy()
+        w6, wb, w12 = w(T, -6, 0), w(T, -30, -6), w(T, -12, 0)
+        f = k.copy()
         with np.errstate(invalid="ignore", divide="ignore"):
             for i, l in enumerate(LAB):
                 f[f"a_{l}_n12"] = w12[:, 1 + i]
@@ -161,14 +139,8 @@ def fam_mfr_emerg():
                 mb = np.where(wb[:, 0] > 0, wb[:, 1 + i] / wb[:, 0], np.nan)
                 f[f"a_{l}_rise"] = np.nan_to_num((m6 + 0.01) / (mb + 0.01), nan=-1)
         f["T"] = T
-        oa.append(f[w12[:, 0] > 0])
-        g = kB.copy()
-        for a, tag in ((-12, "12"), (-36, "36")):
-            g["b_em" + tag] = wB(T, a, 0)[:, 1]
-        g["T"] = T
-        ob.append(g[g.b_em36 > 0])
-    save("mfr", pd.concat(oa))
-    save("emerg", pd.concat(ob))
+        out.append(f[w12[:, 0] > 0])
+    save("mfr", pd.concat(out))
 
 
 def fam_text():
@@ -254,7 +226,7 @@ def fam_long():
     save("long", F.drop(columns="first"))
 
 
-FAMS = {"extra": fam_extra, "contag": fam_contag, "insp": fam_insp, "mfr": fam_mfr_emerg, "text": fam_text,
+FAMS = {"extra": fam_extra, "insp": fam_insp, "mfr": fam_mfr, "text": fam_text,
         "code": fam_code, "company": fam_company, "long": fam_long}
 if __name__ == "__main__":
     import os

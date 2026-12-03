@@ -337,8 +337,50 @@ warning 229,948 of 2,606,261 (8.8%); recalls warned by both 4,177, Qwen only 472
 These are raw LLM-label numbers: the gold sets G1 / G2 (13_gold_g1_sample.py; Sonnet reference in
 `docs/g1-sonnet-reference.md`) measure the judges' errors and correct them (stratified PPI).
 
+### Claude Opus 5.5 as a third reader on core_t1t3 (2026-11-22, `16_opus_adjudicate.py`)
+
+Jakob: run a stronger model where the two judges are not sure. Same instruction (prompt hash 77bec19babb6) and pair text
+(rendering reproduces the 100 G1 booklet pairs exactly), one pair per request, effort high, Message Batches API.
+Only the problem question counts ("same" = SAME_PROBLEM); pairs where a judge names an earlier recall are left out.
+Results in `data/linking/opus/`; cost $1.66 (G1, standard price) + $49.37 + $12.56 (batches). Opus is a third LLM
+reading, not ground truth: the human gold labels decide which reader is right.
+
+- **G1 (100 pairs, `data/gold/g1/g1_opus55.jsonl`):** both judges same 29 -> Opus same 18 (Sonnet 5.5: 18); one judge
+  same 19 -> 0 (Sonnet 1); neither 52 -> 1 (Sonnet 0). Opus and Sonnet agree on same / not in 96%.
+- **Random pairs (set C):** both judges same: Opus same 56.6% +- 3.1 of 1,000 (T1 67%, T2 54%, T3 50%; the rest almost all
+  RELATED_PROBLEM); exactly one judge same: 7.9% +- 1.7 of 1,000 (Qwen alone 6.0%, Gemma alone 13.1%); neither: 0 of 500.
+- **Tie-break (set A):** all 2,102 one-judge-same pairs of the 707 recalls without a confirmed warning: Opus same 80
+  pairs; 60 recalls gain a first warning (Class I 7 of 50, Class II 53 of 639). Strict 48.6% -> 49.3% of 8,600 recalls.
+- **Confirmation (sets B, B2):** 1,000 random recalls with a confirmed warning, up to 3 confirmed pairs each, then up to
+  20 further pairs for those without an Opus-confirmed one: 835 keep at least one warning (83.5%), 151 keep none with
+  all their pairs read, 14 undecided (more than 23 pairs). Class I 108 of 139 after the first three pairs.
+- **Reading:** disagreement between the judges almost never hides a warning (tie-break +0.7 pp), but the stronger reader
+  is stricter than the judges where they agree. With Opus as the arbiter, recalls with a warning are about 41-42% of
+  8,600 instead of 48.6% (0.835-0.849 x 4,177 + 60; sampling error about +- 1 pp). Nearly all rejected pairs are
+  RELATED_PROBLEM, i.e. the open Q2 definition (same symptom vs same cause), not a different device or topic.
+- **Rule (Anton, 2026-11-22):** the two judges stay the basis; Opus decides only where exactly one judge says same.
+  Confirmed warning = both judges same, or one judge same and Opus same (no earlier recall named). Under this rule the
+  recall share is complete for T1-T3: 4,237 of 8,600 = 49.3%. The confirmation sets (B, B2, and B3 = 925 one-judge-same
+  pairs of the set-B recalls without an Opus-confirmed pair: Opus same 5, $6.71) are a robustness check, not the headline.
+- Still unread under this rule: 97,829 one-judge-same prompts on 2,367 recalls that already have a warning (about $715
+  at $0.0073 per pair). They cannot change the recall share; 3,944 of them (1,047 recalls, 556 pairs on Class I) are dated
+  before the recall's earliest confirmed warning and can move the lead times.
+- **Queue of all remaining one-judge-same pairs** (`queue`, `next_batch`, `cli`; priority 1 = dated before the recall's
+  earliest confirmed warning, 2 = Class I recalls, 3 = rest). Batch q1 (8,900 pairs, $62.31): all 3,944 priority-1 pairs,
+  Opus same 147 (3.7%); 4,956 Class I pairs, Opus same 474 (9.6%). The rest runs through the `claude` CLI on Anton's
+  subscription from the end of the queue (`opus_t1t3_cli.jsonl`, started 2026-11-22; about 39 pairs a minute).
+  State 2026-12-03: 30,216 answers (1,892 Opus same, 6.3%), about 58,700 pairs left; paused, restarted only when the
+  subscription allowance allows. One block: `.venv/bin/python scripts/linking/16_opus_adjudicate.py cli 5000 4` (5,000
+  pairs, 4 workers, resumable; the last output line reports asked / failures). Stop: end the `16_opus_adjudicate.py cli`
+  process and check that no `claude -p` process is left.
+- **Recall-level numbers with the tie-break, all lead-time pairs read** (13,262 of 101,830 one-judge-same prompts read,
+  811 Opus same): recalls with a warning 4,177 -> 4,237 (49.3%); earliest warning per recall, median 14.1 -> 14.3 months
+  (117 recalls move earlier, median 1.5 months); >= 6 months 67.8 -> 67.9%, >= 12 months 54.5 -> 54.6%. These no longer
+  change with the remaining pairs; only pair and report counts do (258,183 -> 259,026 pairs so far).
+- Not run: core_t4 (not finished), G2 (50 pairs). API spent so far $132.61.
+
 **core_t4** started 2026-10-22 19:58 UTC (tmux `judge_t4`), paused 2026-10-25 for GPU work and restarted the same day
 15:52 UTC; about 7,900 pairs/h, ETA early December.
 
-- `14_core_coverage_summary.py` (2026-10-21): coverage summary of the core_t1t3 run with twin expansion (pair shares,
+- `17_core_coverage_summary.py` (2026-10-21): coverage summary of the core_t1t3 run with twin expansion (pair shares,
   recalls with >= 1 confirmed warning by class, lead times, report-level split) -> `data/linking/candidates/core_t1t3_coverage_summary.json`.

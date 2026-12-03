@@ -1,6 +1,6 @@
 """EXPLORATORY (step A3, laptop): every manufacturer narrative of a report with a device box, visible (rule D: the last
-follow-up that carries manufacturer text) 2011-01 .. 2020-12 (test years untouched), firm tokens masked as in
-35/42, truncated to 1,200 characters (the reader sees 256 tokens). Input for the distilled reader on the server (45_...).
+follow-up that carries manufacturer text) up to 2020-12 (report stream from 2013-01; test years untouched), firm tokens masked as in
+42_mfr_label_sample, truncated to 1,200 characters (the reader sees 256 tokens). Input for the distilled reader on the server (43_mfr_distill).
 Writes data/prediction/exploratory/mfr_all.parquet (mdr_report_key, firm_key, product_code, mi, text), streamed per file.
 Usage: .venv/bin/python scripts/prediction/exploratory/44_mfr_all.py"""
 import glob
@@ -49,4 +49,4 @@ for f in sorted(glob.glob(str(PRED / "reports" / "*.parquet"))):
     writer.write_table(tab)
     n += len(x)
 writer.close()
-print(f"manufacturer narratives 2011-2020 with a device box: {n:,}", flush=True)
+print(f"manufacturer narratives up to 2020 with a device box: {n:,}", flush=True)

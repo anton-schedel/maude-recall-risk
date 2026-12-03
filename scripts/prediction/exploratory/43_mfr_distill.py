@@ -1,6 +1,6 @@
 """EXPLORATORY (step A2/A3, server GPU): distil the LLM reading of manufacturer narratives into a small model, then
-score every manufacturer narrative 2011-2020.
-Labels (Qwen on mfr_label_sample.parquet, 36_capa_llm.py -> mfr_llm_labels.jsonl): evaluated, confirmed defect,
+score every manufacturer narrative up to 2020 (report stream from 2013-01).
+Labels (Qwen on mfr_label_sample.parquet, 36_mfr_llm_labels.py -> mfr_llm_labels.jsonl): evaluated, confirmed defect,
 confirmed defect with a named cause (design / manufacturing / software / labeling), manufacturing cause, beyond this
 unit, corrective action. Model: all-MiniLM-L6-v2 encoder + 6 sigmoid outputs, 256 tokens, 3 epochs; 10% of the DEVICES
 held out (no device in both) for the check (AUC per label against the LLM answers).
@@ -82,7 +82,7 @@ if os.environ.get("SMOKE"):
 model.save_pretrained(S / "mfr_reader")
 tok.save_pretrained(S / "mfr_reader")
 print(json.dumps(res, indent=1), flush=True)
-# score every manufacturer narrative 2011-2020
+# score every manufacturer narrative up to 2020 (report stream from 2013-01)
 pf = pq.ParquetFile(S / "mfr_all.parquet")
 outs = []
 for i, rg in enumerate(pf.iter_batches(batch_size=200_000)):

@@ -1,6 +1,6 @@
 """EXPLORATORY (step A2): label sample for distilling the manufacturer-narrative reader. 40,000 manufacturer narratives
-(text kind "mfr", visible under rule D) of reports received 2011-2016 (training era), at most 30 per device box, firm
-name tokens masked as in 35_capa_sample. LLM labels by 36_capa_llm.py (IN/OUT env), then a small model learns them.
+(text kind "mfr", visible under rule D) of reports received up to 2016 (training era; the report stream starts 2013-01), at most 30 per device box, firm
+name tokens masked. LLM labels by 36_mfr_llm_labels.py, then a small model learns them.
 Writes data/prediction/exploratory/mfr_label_sample.parquet
 Usage: .venv/bin/python scripts/prediction/exploratory/42_mfr_label_sample.py"""
 import glob

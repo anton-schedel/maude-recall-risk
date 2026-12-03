@@ -1,4 +1,4 @@
-"""EXPLORATORY: device-month feature family "clear" from clearances.parquet (55) for the watch-list harness (53).
+"""Device-month feature family "clear" from clearances.parquet (55), loaded by wl_features.
 Per box and month T (clearances visible at the end of T): months since the last clearance (any / 510(k) / PMA design,
 process or location supplement; 999 = none), counts in the last 12 / 24 / 60 months (any), ever (any), and per product
 code the number of distinct companies with a clearance in the last 24 months (new competitors).

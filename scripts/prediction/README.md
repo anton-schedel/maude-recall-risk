@@ -1,7 +1,7 @@
 # Prediction study: scripts (design: docs/prediction-design-2026-10-14.md)
 
 Results: `docs/prediction-baselines-2026-10.md` (index at the top); current state: `docs/handoff-2026-11-10.md`.
-Experiments beyond the pipeline: `exploratory/README.md`. Current universe = all device boxes (`panel_D_all`, 05 `D all`);
+The recall list built on this pipeline (features, model, evaluation): `exploratory/README.md`; everything that was tried: `exploratory/EXPERIMENTS.md`. Current universe = all device boxes (`panel_D_all`, 05 `D all`);
 the rule variants A / B and the old >= 3-report universe (`panel_D`) were dropped and their outputs deleted (2026-10-30).
 
 | script | output (data/prediction/) | what |

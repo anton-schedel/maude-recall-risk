@@ -37,9 +37,9 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from rules import ROOT, load_env  # noqa: E402
 
-MODEL = "claude-sonnet-5-5"
+MODEL = os.environ.get("MODEL", "claude-sonnet-5-5")     # MODEL=claude-opus-5-5 for the Opus reference (2026-11-22)
 G1 = ROOT / "data" / "gold" / "g1"
-OUT = G1 / "g1_sonnet55.jsonl"
+OUT = G1 / {"claude-sonnet-5-5": "g1_sonnet55.jsonl", "claude-opus-5-5": "g1_opus55.jsonl"}[MODEL]
 FIELDS = ["pair_id", "device_match", "problem_match", "known_recall", "recall_response", "confidence"]
 QS = ["device_match", "problem_match", "known_recall", "recall_response"]
 
@@ -84,9 +84,11 @@ def ask_cli(prompt, cwd):
     cmd = ["claude", "-p", "--model", MODEL, "--effort", "high", "--output-format", "json", "--tools", "",
            "--system-prompt", SYSTEM_CLI, "--setting-sources", "", "--strict-mcp-config", "--no-session-persistence"]
     for attempt in range(3):
-        p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600, cwd=cwd)
         try:
+            p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600, cwd=cwd)
             o = json.loads(p.stdout)
+        except subprocess.TimeoutExpired:           # one slow call must not end the whole run
+            o = {"is_error": True, "result": "timeout after 600 s"}
         except json.JSONDecodeError:
             o = {"is_error": True, "result": (p.stdout + p.stderr)[:500]}
         if not o.get("is_error"):
@@ -98,7 +100,8 @@ def ask_cli(prompt, cwd):
 def ask_api(prompt, client):
     import anthropic
     try:
-        r = client.messages.create(model=MODEL, max_tokens=16000, messages=[{"role": "user", "content": prompt}])
+        r = client.messages.create(model=MODEL, max_tokens=16000, messages=[{"role": "user", "content": prompt}],
+                                   extra_body={"output_config": {"effort": "high"}})     # explicit: the Opus 5.5 default is medium
     except (anthropic.AuthenticationError, anthropic.PermissionDeniedError, anthropic.NotFoundError, anthropic.BadRequestError) as e:
         sys.exit(f"{type(e).__name__}: {e.message}")       # not retryable: fix the setup first
     except (anthropic.RateLimitError, anthropic.APIStatusError, anthropic.APIConnectionError) as e:

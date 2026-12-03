@@ -1,9 +1,10 @@
-"""EXPLORATORY (history side, 2026-10-30): device-month feature family "rhist" = details of the device's own recall
+"""Device-month feature family "rhist": details of the device's own recall
 history, each recall counted from the day it is public. Per box and month T: distinct recalls public in the last
 36 / 60 / 120 months, months since the last public recall (999 = none), class of the last recall (1-3, 0 = none),
 any Class I in the last 60 months, number of product codes the last recall covered (breadth). Root cause is left out
 on purpose: the FDA database shows the final cause, often filled in or updated after the recall became public
-("Under Investigation by firm" -> final cause), so it may not have been known at the list date. Writes data/prediction/exploratory/feat_cache/rhist.parquet for harness 53.
+("Under Investigation by firm" -> final cause), so it may not have been known at the list date.
+Writes data/prediction/exploratory/feat_cache/rhist.parquet (loaded by wl_features).
 Usage: .venv/bin/python scripts/prediction/exploratory/58_rhist_feats.py"""
 import sys
 
@@ -19,7 +20,9 @@ D = pd.read_parquet(PRED / "panel_D_all.parquet", columns=[*BOX, "T"]).drop_dupl
 rec = pd.read_parquet(PRED / "recalls.parquet", columns=["res_event_number", "day_public", "cls", "codes"])
 rb = pd.read_parquet(PRED / "recall_boxes.parquet")[["res_event_number", *BOX]].drop_duplicates().merge(rec, on="res_event_number")
 rb["vm"] = rb.day_public.map(day_to_mi)               # public during month m -> in row m (row T = list of the first day of T+1)
-rb["cls_n"] = rb.cls.astype(str).str.extract(r"(I{1,3})$")[0].map({"I": 1, "II": 2, "III": 3}).fillna(0)
+CLASS = {"Class I": 1, "Class II": 2, "Class III": 3}
+# a recall listed with two classes ("Class I|Class II") counts with the most severe one; 0 = no class given
+rb["cls_n"] = rb.cls.astype(str).map(lambda c: min([CLASS[p] for p in c.split("|") if p in CLASS], default=0))
 rb["breadth"] = rb.codes.map(lambda c: len(c) if hasattr(c, "__len__") and not isinstance(c, str) else len(str(c).split(";")))
 rb = rb.sort_values("vm")
 rb["cum"] = rb.groupby(BOX).cumcount() + 1

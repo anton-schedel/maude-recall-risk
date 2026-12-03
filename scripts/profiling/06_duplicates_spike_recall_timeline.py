@@ -11,7 +11,6 @@ Output: data/profile/last_checks_<date>.json
 """
 import json
 import os
-import re
 import time
 import datetime
 import pathlib

@@ -152,7 +152,6 @@ def box_rows(rep, fk, mode):
     """Device and problem counts per box and month; visibility per rule D / bounds A, B (spec S3).
     A problem code counts once per report even if the report lists it several times."""
     import numpy as np
-    import pandas as pd
     r = rep.merge(fk, on="mfr_n", how="inner")
     r = r[r.product_code != ""]
     to_mi = np.vectorize(day_to_mi, otypes=[int])

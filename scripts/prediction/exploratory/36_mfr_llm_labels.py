@@ -1,9 +1,10 @@
-"""EXPLORATORY (premise check A, server): an LLM reads each manufacturer narrative of capa_sample.parquet (35_...) and
-answers five closed questions about the manufacturer's own investigation. The prompt never mentions recalls.
-Morpheus (OpenAI-compatible, key in .env, never printed), Qwen3.8 Flash Next, thinking off, temperature 0, 6 items per
-call; resumable (appends to capa_llm_results.jsonl).
-  nice -n 19 .venv/bin/python scripts/prediction/exploratory/36_capa_llm.py [workers=6]
-  label run for distillation: IN=mfr_label_sample.parquet OUT=mfr_llm_labels.jsonl (same prompt)"""
+"""LLM labels for the manufacturer-narrative reader: an LLM reads each manufacturer narrative of the label sample
+(42_mfr_label_sample) and answers five closed questions about the manufacturer's own investigation. The prompt never
+mentions recalls. 43_mfr_distill then teaches a small model these answers.
+Morpheus (OpenAI-compatible, key MORPHEUS_API_KEY in .env, never printed), Qwen3.8 Flash Next, thinking off,
+temperature 0, 6 items per call; resumable (appends to the output file).
+  nice -n 19 .venv/bin/python scripts/prediction/exploratory/36_mfr_llm_labels.py [workers=6]
+  other input / output inside data/prediction/exploratory: IN=<file.parquet> OUT=<file.jsonl>"""
 import json
 import os
 import re
@@ -17,13 +18,16 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[3]
 S = ROOT / "data" / "prediction" / "exploratory"
-IN = S / os.environ.get("IN", "capa_sample.parquet")
-OUT = S / os.environ.get("OUT", "capa_llm_results.jsonl")
+IN = S / os.environ.get("IN", "mfr_label_sample.parquet")
+OUT = S / os.environ.get("OUT", "mfr_llm_labels.jsonl")
 URL = "https://morpheus.cit.tum.de/api/chat/completions"
 MODEL = os.environ.get("MODEL", "cyankiwi/Qwen3.8-Flash-Next-AWQ-INT4")
+KEY = None
 for line in open(ROOT / ".env"):
     if line.startswith("MORPHEUS_API_KEY="):
         KEY = line.split("=", 1)[1].strip().strip('"').strip("'")
+if not KEY:
+    sys.exit("MORPHEUS_API_KEY is missing in .env")
 INSTR = """You read manufacturer narratives from FDA MAUDE medical device adverse event reports. The manufacturer narrative
 describes what the manufacturer did and found after receiving the complaint. Firm names are masked as [FIRM].
 For each narrative answer five questions using ONLY what the narrative states:

@@ -23,7 +23,7 @@ The thesis asks two questions about public FDA data:
 | `scripts/profiling` | profiles the frozen data: volumes, field fill rates, identifiers, duplicates |
 | `scripts/linking` | builds report-recall candidate pairs in tiers, runs the LLM judges, summarises coverage and samples the gold sets for human annotation |
 | `scripts/prediction` | builds the report and recall streams, company keys and the monthly device panel, then the replay and the baselines |
-| `scripts/prediction/exploratory` | feature families, models and the individual experiments of the prediction study |
+| `scripts/prediction/exploratory` | the recall list: feature families, the two-side model, the evaluation bench and report; `EXPERIMENTS.md` lists everything that was tried |
 | `tests/prediction` | tests for the replay, the time rules and the key building |
 | `data/profile` | small summary statistics of the frozen data |
 

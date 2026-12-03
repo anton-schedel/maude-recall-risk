@@ -1,4 +1,4 @@
-"""Shared loader for the list experiments (53, 59-70): device-months of panel_D_all with the count / history features
+"""Shared loader of the recall list (bench.py and every analysis on it): device-months of panel_D_all with the count / history features
 and the cached feature families (52, 57, 58).
 
 Time convention (fixed after the code review of 2026-11-09, baselines section 35):
@@ -8,6 +8,13 @@ Time convention (fixed after the code review of 2026-11-09, baselines section 35
   - The device's own recall history (hist36, hist60, months_since_recall, family rhist) counts every recall PUBLIC by the
     end of month T (recomputed here; the panel stops one month earlier). Clearances (57) likewise include month T.
   - Training labels (`known_label`) start on the first day of T+1, like the evaluation.
+  - Universe (fixed 2026-12-03, baselines section 50): a box has a row for month T only if it has a report in a month
+    before T. The panel also holds rows of boxes with an earlier recall whose FIRST report comes later (the box table is
+    built from the reports of all years); such a row is known only with hindsight and is dropped here.
+  - Company-level and code-level recall counts (families company, code) stop one month earlier than the box's own
+    history: recalls public in [T-60, T). Conservative, kept as built.
+  - Deaths and injuries are counted by the event type of the latest report version in the month of receipt (rule D is
+    applied to problem codes only); a later change of the event type is a known, unmeasured limit.
 Removed after the review: families contag and emerg (their inputs kept only product codes with a recall by 2020-12: future
 information) and the empty feature x_evaluated.
 Tested and rejected (baselines section 36): setting features with a look-back before the start of the report stream
@@ -71,7 +78,7 @@ def load(fam=False):
         for c in fc:
             D[c] = D[c].fillna(999 if "m_since" in c else (-1 if any(s in c for s in ("mean", "share", "rise", "x_", "txt_m")) else 0))
         FAM[name] = fc
-    # company recalls in OTHER product codes over 60 months (was only in harness 53)
+    # company recalls in OTHER product codes over 60 months
     cr = pd.read_parquet(FC + "company_recalls_raw.parquet").drop_duplicates(["firm_key", "product_code", "res_event_number", "T"])
     tot = cr.groupby(["firm_key", "T"]).res_event_number.nunique().rename("tot")
     same = cr.groupby(["firm_key", "product_code", "T"]).res_event_number.nunique().rename("same")
@@ -79,6 +86,10 @@ def load(fam=False):
     D["co_recalls_other60"] = D.tot.fillna(0) - D.same.fillna(0)
     D = D.drop(columns=["tot", "same"])
     FAM["company"] = FAM["company"] + ["co_recalls_other60"]
+    first = pd.read_parquet(PRED / "box_dev_D.parquet", columns=[*BOX, "mi", "n"])
+    first = first[first.n > 0].groupby(BOX).mi.min().rename("first_report").reset_index()
+    D = D.merge(first, on=BOX, how="left")
+    D = D[D.first_report < D["T"]].drop(columns="first_report").reset_index(drop=True)   # see "Universe" above
     if fam:
         return D, list(BASE), FAM
     return D, BASE + [c for v in FAM.values() for c in v]
