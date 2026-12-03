@@ -6,7 +6,7 @@ bars and full tables: `docs/prediction-baselines-2026-10.md` (section numbers in
 be restored from git history (numbers up to 71) or from the local backup
 `data/archive/cleanup_2026-12-03/exploratory_scripts_before_cleanup.tar.gz` (72 and later were never committed).
 
-Reading the numbers: all on validation years only (training from 2013, lists 2017 / 2018 / 2019, test years 2021-2025
+Reading the numbers: all on validation years only (training from 2013, lists 2017 / 2018 / 2019, final years 2020-2025
 untouched). "Coverage" = share of the reachable recall events whose device is on the monthly list of 2,000 in the month
 the recall is initiated. From # 1 on (data week), differences are in percentage points on the pooled cohorts 2017 +
 2018 with a 90% interval from a paired bootstrap; a variant needed a significant gain there and a positive result in
@@ -16,7 +16,8 @@ All experiments below ran before the universe fix of 2026-12-03 (log section 50:
 report). They are differences between two models on the same rows and were not rerun; the current numbers of the
 adopted list are in `README.md`.
 
-**Adopted:** two side models (recall in the last 36 months / none) with slots split by each side's expected recalls;
+**Adopted:** two side models (recall in the last 36 months / none); the dynamic list as the main design (length from
+the recall volume, `89_size_rule.py`) with the constant list of 2,000 alongside (slots split by each side's expected recalls);
 monthly re-ranking; clearances as the one external source with a lift; the simpler trees S; the list shown in
 probability order. **Everything else below did not hold.**
 
@@ -58,7 +59,9 @@ probability order. **Everything else below did not hold.**
 | 65 | why reachable recalls are missed | quarterly refresh +0-3 pp; 31% of misses had a confirmed warning before the list date | 26 |
 | 66 | monthly re-ranked lists vs yearly lists; fixed probability threshold | monthly ranking never worse (adopted, now inside `bench.py`); threshold drifts | 27 |
 | 67 | threshold re-learned each January; list size from recent recall volume | recall volume flat; rules follow noise | 28 |
-| 68 | list size from delay-corrected recall counts | tracks the volume within 11%; cannot gain in flat years | 29 |
+| 68 | list size from delay-corrected recall counts | tracks the volume within 11%; same catches as a constant list of the same size in the flat years 2017-2019. **Chosen by Anton as the main design, the dynamic list (2026-11-02, confirmed 2026-12-03)**, constant 2,000 alongside as the comparison; rebuilt on S and the corrected universe as `89_size_rule.py` (within 1 point of a constant list of the same size) | 29, 52 |
+| (scratch) | 16 dynamic list formats against the constant list of the same average length: count windows, thresholds (fixed, relative, January anchor), model expectation, risk mass, monthly split, seasonal, hybrid | none passes (best honest result +0.3, not significant; the fixed threshold wins 2018 only and loses in the reverse direction); hindsight upper bound +2.0 / +3.0. A dynamic length sets the workload, it does not catch more per slot | 54 |
+| (89) | calmer length: count set once a year, or mean of the last 3 / 6 list months | yearly fails (one noisy January count, list of 1,434 in 2018); mean 3 does not halve the swing; **mean 6 adopted**: swing 32 / 40 instead of 112 / 94 devices, same volume error, same catches; lengths 2,000 / 1,775 / 1,758 | 53 |
 | 69 | warned-but-missed recalls: do the readers see the warnings? | yes (91st percentile); the limit is specificity: about 3,500 devices look as alarming, 3-5% recalled | 30 |
 | 70 | Claude Opus 5.5 reads a device's year of reports (three arms) | AUC 0.67 / 0.63 vs side model 0.72 / 0.70; no better than device type + count | 31 |
 | 71 | 510(k) family tree (predicate links): recall risk after a relative's recall | which RR 1.4-1.5, when RR 0.84-1.00, coverage 27-30%; as features no lift | 32, 33 |
@@ -125,6 +128,7 @@ Looks at the sealed cohort 2019: five (after-recall features, S, two stacks, the
 | list in probability order (same 2,000 devices) | first 100: 79 / 87 / 70% recalled within 12 months instead of 59 / 61 / 52% | 47, 50 |
 | one list by probability instead of two sides | on the fixed universe no gain (-0.7 / +0.8 / -0.4 of reachable recalls), no-history recalls 39 / 30 / 32% -> 29 / 23 / 24%; not chosen | 45, 50 |
 | list size (2018) | 52 / 69 / 77 / 80% of reachable recalls at 1,000 / 2,000 / 3,000 / 4,000 | 45, 50 |
+| is 2,000 the right length? curve from 250 to 4,000 | no step between 1,000 and 3,000; slots from 1,000 to 2,000 still pay 4 to 8 times the rate outside the list, slots beyond pay less; the level of about 2,000 holds (the length itself follows the size rule of script 68) | 51 |
 | devices outside MAUDE, registered listing as the universe (`86_outside_listing.py`, kept) | far above random; on the fixed universe a second list of 500 adds 2.4 / 3.0 of 100 recalls at 3.6 / 5.6% hit rate, about what 500 more slots on the main list add; an open design option | 48, 50 |
 | replica of the Slivinskis design (`87_slivinskis_replica.py`, kept) | "device has any MAUDE report": sensitivity 82-85%, specificity 98% | 49 |
 | serious recalls | 64 / 64% of all Class I recalls on the list of 2,000 at initiation | 49, 50 |

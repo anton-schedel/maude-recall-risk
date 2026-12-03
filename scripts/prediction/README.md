@@ -1,6 +1,6 @@
 # Prediction study: scripts (design: docs/prediction-design-2026-10-14.md)
 
-Results: `docs/prediction-baselines-2026-10.md` (index at the top); current state: `docs/handoff-2026-11-10.md`.
+Results: `docs/prediction-baselines-2026-10.md` (index at the top); current state: `docs/handoff-2026-12-03.md`.
 The recall list built on this pipeline (features, model, evaluation): `exploratory/README.md`; everything that was tried: `exploratory/EXPERIMENTS.md`. Current universe = all device boxes (`panel_D_all`, 05 `D all`);
 the rule variants A / B and the old >= 3-report universe (`panel_D`) were dropped and their outputs deleted (2026-10-30).
 
@@ -15,7 +15,7 @@ the rule variants A / B and the old >= 3-report universe (`panel_D`) were droppe
 | pred_eval.py, 06_baselines.py | eval/baselines_*.csv | k alarms per month (plain / 12-month cooldown / one per device box), precision, coverage, lead-weighted score |
 | 07_precursor_trainset.py | train/precursor_cutoff<YYYY>.parquet | training set of the precursor model |
 
-Tests: `.venv/bin/python -m pytest tests/prediction -v`. Test years (>= 2021-01) only with `TEST_REPLAY=1`.
+Tests: `.venv/bin/python -m pytest tests/prediction -v`. Test years (>= 2021-01) only with `TEST_REPLAY=1`. (The final round of the list covers the list years 2020-2025, see `exploratory/README.md`.)
 
 Run totals (2026-10-17, after the final-review fix pass):
 - 01: 268 files, 22,713,840 records, 0 without receipt date, 263 flagged "Followup" without parseable follow-up dates

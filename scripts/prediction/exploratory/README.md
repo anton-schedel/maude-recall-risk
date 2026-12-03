@@ -5,18 +5,25 @@ This folder builds and evaluates the monthly recall risk list on top of the test
 everything that was tried and did not hold is listed in `EXPERIMENTS.md` (one line each, so nothing is tried twice).
 
 Validation years only: training from 2013-07, lists for 2017 and 2018 (development) and 2019 (sealed, opened by the
-rule in `docs/prediction-baselines-2026-10.md` section 43). The test years 2021-2025 are untouched. No unit tests here;
+rule in `docs/prediction-baselines-2026-10.md` section 43). The final years (list years 2020-2025) are untouched;
+2021-2025 are strictly unseen, the recalls of 2020 were outcomes in early validation work. No unit tests here;
 the scripts rewritten in the cleanup of 2026-12-03 (`bench.py`, `52_feat_cache.py`) were checked to reproduce the
 stored scores and caches exactly before the fixes of the review were applied (log section 50).
 
 Run from the repo root: `.venv/bin/python -W ignore scripts/prediction/exploratory/<script>.py`. LightGBM needs OpenMP;
 `bench.py` preloads the one that ships with torch. Inputs and outputs live in `data/prediction/exploratory/` (not in git).
 
-## The design in five lines
+## The design in six lines
 
 - Unit: device box = company key x product code, one row per month.
 - Two side models (a recall public in the last 36 months / none), trained each January on labels known that day.
-- Monthly re-ranking; 2,000 slots, split between the sides by the recalls each side model expects.
+- Both sides are re-ranked every month. Two lists are built from the same ranking and both are reported:
+- the dynamic list (main design): per side, k x the delay-corrected number of devices recalled in the last 12
+  months, as the mean of the last 6 list months (`89_size_rule.py`; k history 2.958, k no history 3.255 for the final
+  years; log sections 29 and 52 to 55);
+- the constant list (comparison): 2,000 slots, split between the sides by the recalls each side model expects
+  (`bench.py`, `88_list_report.py`). No dynamic format catches more than a constant list of the same length (log
+  section 54); the dynamic length is there so the list can follow a shift of the recall volume.
 - Model S: LightGBM with 7 leaves, min_child_samples 300, 300 trees, mean of 3 seeds.
 - The list is shown in one order, by probability.
 
@@ -38,6 +45,7 @@ Run from the repo root: `.venv/bin/python -W ignore scripts/prediction/explorato
 | list | bench.py | fits the side models, stores monthly scores, compares a variant with a reference (paired bootstrap) | `bench/scores_<name>.parquet` |
 | report | 88_list_report.py | every reported number of the adopted list; `ceiling` adds the same-year upper bound | `bench/list_report.log` |
 | analyses | reglist.py | FDA registration and listing: owner of a site, device types an owner lists | `bench/reglist_*.parquet`, `bench/key_owner.parquet` |
+| | 89_size_rule.py | the length of the list from the recall volume; dynamic list against the constant 2,000 | `bench/size_rule.log`, `bench/size_rule_k*.csv` |
 | | 86_outside_listing.py | can recalls outside MAUDE be predicted? second list over registered devices | `bench/outside_listing_<year>.parquet` |
 | | 87_slivinskis_replica.py | the case-control design of Slivinskis et al. with plain MAUDE counts | printed |
 
@@ -56,16 +64,20 @@ print(B.compare("my_variant", ref=S))          # development cohorts only; confi
 
 Write the bar into `docs/prediction-baselines-2026-10.md` before the run, and add one line to `EXPERIMENTS.md` after it.
 
-## Current numbers (model S; `88_list_report.py`)
+## Current numbers (model S; constant list of 2,000, `88_list_report.py`)
 
 | | 2017 | 2018 | 2019 |
 |---|---|---|---|
-| recalls of the year on the list of 2,000 | 51.9% | 50.5% | 45.9% |
+| recalls of the year on the list | 51.9% | 50.5% | 45.9% |
 | of the reachable recalls | 72.4% | 69.3% | 63.2% |
 | first 100 of the list recalled within 12 months | 79% | 87% | 70% |
 | first 500 | 44% | 43% | 39% |
 | whole list | 20% | 20% | 17% |
 | Class I recalls on the list | 64% (2017 + 2018) | | 64% |
+
+Dynamic list (`89_size_rule.py`): with k tuned on 2017, 2,000 / 1,775 / 1,758 devices on average and 51.6 / 48.4 /
+44.0% of all recalls; with the k of the final years (tuned on 2017-2019), 2,169 / 1,925 / 1,906 devices and 53.0 /
+49.7 / 45.1%. A constant list of the same average length catches the same (within 1 point).
 
 ## Known limits of the code (from the review of 2026-12-03)
 

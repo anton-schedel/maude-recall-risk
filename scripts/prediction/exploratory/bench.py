@@ -6,6 +6,8 @@ Design of the list
     "history" (a recall of the box public in the last 36 months) and "no history".
   - Every month both sides are re-ranked. The 2,000 slots are split between the sides by the number of recalled devices
     each side model expects on the January list (sum of its probabilities).
+  - This module builds and scores the CONSTANT list of 2,000. The main design is the dynamic list, whose length
+    follows the recall volume (`89_size_rule.py`, baselines sections 52 to 55); the constant list runs alongside.
   - The list is shown in ONE order, by the probability of a recall within 12 months (adopted 2026-12-03).
   - Model: LightGBM, mean of 3 seeds. `PARAMS_S` is the adopted setting, `PARAMS_OLD` the earlier one (kept as the
     comparison "reference").

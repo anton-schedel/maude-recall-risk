@@ -381,6 +381,8 @@ reading, not ground truth: the human gold labels decide which reader is right.
 
 **core_t4** started 2026-10-22 19:58 UTC (tmux `judge_t4`), paused 2026-10-25 for GPU work and restarted the same day
 15:52 UTC; about 7,900 pairs/h, ETA early December.
+  Status 2026-12-03: 81.7% of 7,207,821 pairs judged by both models (about 6,860 pairs/h per model after the Morpheus
+  outage of November 24-26), ETA about December 11.
 
 - `17_core_coverage_summary.py` (2026-10-21): coverage summary of the core_t1t3 run with twin expansion (pair shares,
   recalls with >= 1 confirmed warning by class, lead times, report-level split) -> `data/linking/candidates/core_t1t3_coverage_summary.json`.

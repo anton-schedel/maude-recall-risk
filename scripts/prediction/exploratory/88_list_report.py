@@ -1,4 +1,5 @@
-"""All reported numbers of the adopted recall list (model S, baselines sections 43, 45-47 and 49), in one place.
+"""All reported numbers of the constant recall list of 2,000 (model S, baselines sections 43, 45-47, 49 and 51), in one
+place. The dynamic list, the main design, is reported by `89_size_rule.py` (baselines sections 52 to 55).
 
 Reads the stored scores of S (bench.py writes them) and prints, per cohort 2017 / 2018 / 2019:
   1. headline: recalls of the year, reachable share, share on the list, coverage by side, hit rates by list position
@@ -7,6 +8,7 @@ Reads the stored scores of S (bench.py writes them) and prints, per cohort 2017 
   4. how long before the recall a caught device was already listed (cohorts with a full year of lists before them)
   Cohort 2019 is printed too: it was opened for the adopted design S (baselines sections 43 and 47).
   5. serious recalls: Class I events on the list
+  6. list size curve: coverage, hit rate and the yield of the last 250 slots for 250 to 4,000 devices (section 51)
 With the argument "ceiling" it also fits the same-year model (labels of the list year itself, cross-fitted by device):
 the upper bound of what the features hold when the time gap is removed.
 Usage: .venv/bin/python -W ignore scripts/prediction/exploratory/88_list_report.py [ceiling]"""
@@ -120,6 +122,26 @@ def main():
         r = E[E.index.isin(ids)]
         print(f"{'+'.join(map(str, years))}: Class I events {len(ids)}, reachable {len(r)}; on the list of 2,000: {int(r.c2000.sum())} = "
               f"{pct(r.c2000.sum() / len(ids))} of all, {pct(r.c2000.mean())} of reachable; list of 1,000: {pct(r.c1000.sum() / len(ids))} of all")
+
+    print("\n== 6. List size curve (slots split by the expectation rule; block = the 250 slots added last)")
+    for year in YEARS:
+        X = monthly_lists(scores, year)
+        january = X[X["T"] == year * 12 - 1]
+        ids, ev = year_events(B, rec, year)
+        e = ev.merge(X, left_on=[*BOX, "init_mi"], right_on=[*BOX, "list_mi"])
+        J = january.merge(ev[BOX].drop_duplicates().assign(y=True), on=BOX, how="left")
+        J["y"] = J.y.fillna(False).astype(bool)
+        print(f"{year}: January devices {len(J):,}, recalled within 12 months {pct(J.y.mean())}\n"
+              "      size: of all / of reachable (no history) | list recalled within 12 months | block, devices outside the list")
+        before = np.zeros(len(J), bool)
+        for size in range(250, 4001, 250):
+            n_hist, n_nohist = slot_split(january, size)
+            a, _, n = coverage_by_side(e, e.rs <= np.where(e.has_hist, n_hist, n_nohist))
+            on = (J.rs <= np.where(J.has_hist, n_hist, n_nohist)).values
+            if size <= 3000 or size == 4000:
+                print(f"      {size:5d}: {pct(a * e.res_event_number.nunique() / len(ids))} / {pct(a)} ({pct(n)}) | {pct(J.y[on].mean())} | "
+                      f"{pct(J.y[on & ~before].mean())}, {pct(J.y[~on].mean())}")
+            before = on
 
     if "ceiling" in sys.argv[1:]:
         print("\n== Ceiling: model trained on the list year itself (true labels, each device scored by the half that never saw it)")
