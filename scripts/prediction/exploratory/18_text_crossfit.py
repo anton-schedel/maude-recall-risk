@@ -15,10 +15,10 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 
-sys.path.insert(0, "/Users/antonschedel/Documents/projects/thesis/scripts/prediction")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1]))
 from pred_rules import PRED, VAL_END_MI, day_to_mi, mi_to_day  # noqa: E402
 
-S = "/Users/antonschedel/Documents/projects/thesis/data/prediction/exploratory/"
+S = str(__import__("pathlib").Path(__file__).resolve().parents[3] / "data" / "prediction" / "exploratory") + "/"
 BOX = ["firm_key", "product_code"]
 t0 = time.time()
 log = lambda *a: print(f"[{(time.time() - t0) / 60:5.1f} min]", *a, flush=True)

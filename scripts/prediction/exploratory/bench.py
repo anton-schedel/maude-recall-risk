@@ -33,7 +33,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-ROOT = "/Users/antonschedel/Documents/projects/thesis"
+ROOT = str(__import__("pathlib").Path(__file__).resolve().parents[3])
 # LightGBM needs OpenMP; torch ships one, so no system install is needed
 ctypes.CDLL(glob.glob(ROOT + "/.venv/lib/python3*/site-packages/torch/lib/libomp.dylib")[0], mode=ctypes.RTLD_GLOBAL)
 import lightgbm as lgb  # noqa: E402

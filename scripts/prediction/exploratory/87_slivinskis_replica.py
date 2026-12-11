@@ -9,7 +9,7 @@ import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import roc_auc_score
 
-ROOT = "/Users/antonschedel/Documents/projects/thesis"
+ROOT = str(__import__("pathlib").Path(__file__).resolve().parents[3])
 sys.path.insert(0, ROOT + "/scripts/prediction")
 sys.path.insert(0, ROOT + "/scripts/prediction/exploratory")
 import reglist  # noqa: E402

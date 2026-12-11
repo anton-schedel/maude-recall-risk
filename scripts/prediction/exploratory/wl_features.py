@@ -24,7 +24,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-ROOT = "/Users/antonschedel/Documents/projects/thesis"
+ROOT = str(__import__("pathlib").Path(__file__).resolve().parents[3])
 sys.path.insert(0, ROOT + "/scripts/prediction")
 from pred_rules import PRED, day_to_mi, mi_to_day  # noqa: E402
 from replay import label_known_at  # noqa: E402

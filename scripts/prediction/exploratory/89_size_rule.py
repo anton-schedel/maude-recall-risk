@@ -17,7 +17,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, "/Users/antonschedel/Documents/projects/thesis/scripts/prediction/exploratory")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from bench import BOX, OUT, YEARS, Bench, S, slot_split  # noqa: E402
 from pred_rules import PRED, day_to_mi, mi_to_day  # noqa: E402
 
