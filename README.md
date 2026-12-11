@@ -37,8 +37,20 @@ All input data is public and comes from the FDA: MAUDE adverse event reports, de
 not part of this repository because of their size; `scripts/freeze` rebuilds the frozen dataset from the public
 downloads.
 
+## Setup
+
+The project uses [uv](https://docs.astral.sh/uv/) and Python 3.12. `pyproject.toml` lists the dependencies and
+`uv.lock` fixes the exact version of every package.
+
+```bash
+uv sync                  # creates .venv with the locked versions
+uv run pytest tests -q   # runs the tests
+```
+
+The scripts find the project folder from their own location, so the repository can sit anywhere. They need the
+frozen dataset, which `scripts/freeze` builds from the public FDA downloads.
+
 ## Not yet in this repository
 
-- Setup instructions and a list of dependencies. The scripts still contain paths of the author's machine.
 - Results, the experiment log and the human-labelled gold sets. They follow with the finished thesis.
 - A license.

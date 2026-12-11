@@ -1,6 +1,7 @@
 # secrets and local tooling
 .env
 .venv/
+.venv-py39/
 .pytest_cache/
 __pycache__/
 .DS_Store

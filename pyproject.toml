@@ -1,0 +1,32 @@
+[project]
+name = "maude-recall-risk"
+version = "0.1.0"
+description = "FDA medical device recalls and the adverse event reports that precede them (master thesis, TUM)"
+requires-python = ">=3.12,<3.13"
+# uv.lock fixes the exact version of every package. Do not run `uv lock --upgrade` before submission.
+dependencies = [
+    "anthropic",
+    "lightgbm",
+    "matplotlib",
+    "numpy",
+    "openpyxl",  # pandas.read_excel in 52_feat_cache.py
+    "pandas",
+    "pyarrow",
+    "pydantic",
+    "rapidfuzz",
+    "requests",
+    "scikit-learn",
+    "sentence-transformers",
+    # torch also ships the OpenMP library that LightGBM loads (bench.py). Newer torch builds name that library
+    # differently and LightGBM no longer finds it on macOS, so torch stays at the version the results were made with.
+    "torch==2.8.0",
+    "transformers",
+]
+
+[dependency-groups]
+# pypdf: reading source PDFs by hand, not used by the pipeline
+dev = ["pytest", "pypdf[crypto]"]
+
+[tool.uv]
+# A collection of scripts, not an installable package.
+package = false
