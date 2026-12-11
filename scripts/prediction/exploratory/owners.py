@@ -50,7 +50,7 @@ D13 = ROOT + "/data/external/fda_reglist_2013-02/"
 OUT = reglist.OUT + "box_owner.parquet"
 BOX = ["firm_key", "product_code"]
 NAME_MIN = 0.75
-strip = lambda x: str(x or "").split(".")[0].lstrip("0")
+strip = lambda x: "" if pd.isna(x) else str(x).split(".")[0].lstrip("0")  # pandas 3 reads a missing number as NaN, not None
 
 
 def _read13(name):
