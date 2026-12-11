@@ -1,6 +1,6 @@
 # Linking: deterministic report ↔ recall matching (identifier-first)
 
-Decided with Jakob (2026-09-02): before any semantic matching, measure how much of
+Decided with the supervisor (2026-09-02): before any semantic matching, measure how much of
 the labeled recall universe is reachable through **deterministic device
 identifiers**. Then add free-text similarity (report narrative vs
 `reason_for_recall`) inside the identifier-defined candidate pools.
@@ -134,7 +134,7 @@ the archived scripts keep their old numbers):
   Qwen RELATED vs Gemma UNRELATED / rest) x tier, random within cells, twin-expanded frame, weights
   N/n per cell. Writes the annotator booklet, answer workbook, codebook and the private key to
   `data/gold/g1/` (seed 20261014; drawn 2026-10-14 from 3.05 M of 4.75 M pairs). `--set g2`: 50 readable pairs.
-  Since 2026-11-06 (Jakob) annotators answer in the booklet itself: one drop-down per question with only the judges'
+  Since 2026-11-06 (supervisor) annotators answer in the booklet itself: one drop-down per question with only the judges'
   labels (Q3: the listed earlier recalls + NONE / UNCLEAR), a note field, and "Save", which downloads the booklet with
   the answers built in; that file is sent back. `--rebuild-booklet` redoes the draw, asserts it equals the key and
   rewrites only booklet, codebook and zip (G2 rebuilt this way; G1 keeps its first package with the Excel sheet).
@@ -272,7 +272,7 @@ firm guard from that column and silently lost name variants. Cap removed, chain 
   MiniLM classes of 05 are no longer drawn (documented in the note §5). Write-up:
   `docs/report-coverage-2026-09-14.md`.
 
-## The run: `--set core_t1t3` on the chair server (started 2026-09-23, Jakob: "start with tier 1-3")
+## The run: `--set core_t1t3` on the chair server (started 2026-09-23, supervisor: "start with tier 1-3")
 
 Methodology for the full run (unit, index recall, ensemble/adjudication, labels, calibration,
 phases, prerequisites): `docs/methodology-fullrun-2026-09-21.md`. Read it before starting the run.
@@ -292,7 +292,7 @@ agreement with the verbose format at the level of the two models' mutual agreeme
 printed at start and stored in the state file; any change to it starts a new prompt version.
 T4 (incl. the v7 cross-code sub-tier `xcatmodel`) is its own set `core_t4` (below).
 
-**Set `core_t4`** (built 2026-10-22; Anton: full run, cut to a sample if T4 shows no signal) = every pair whose most
+**Set `core_t4`** (built 2026-10-22; author: full run, cut to a sample if T4 shows no signal) = every pair whose most
 specific tier is T4 (subtiers name 4.87 M / fei 2.08 M / gs1 1.12 M / xcatmodel 0.17 M before exclusions), so no pair of
 `core_t1t3` again (2.57 M T4 pairs are also reached by T1-T3 and stay there). Same prompt v1.0 and rules (named-echo
 reports excluded: 372,998 pairs; twin dedup), pair ids `b...`: **7,871,688 pairs over 9,458 events, 3,722,701 reports**
@@ -307,7 +307,7 @@ Build (laptop, ~15 min, peak RSS measured with `/usr/bin/time -l`):
 KEYS=data/linking/candidates/keys_core_t1t3.parquet OUT=data/linking/candidates/narratives_core_t1t3.csv.gz .venv/bin/python scripts/linking/04_fetch_pool_narratives.py
 KEYS=data/linking/candidates/keys_core_t1t3.parquet OUT=data/linking/candidates/index_rows_core_t1t3.csv.gz .venv/bin/python scripts/linking/06_fetch_pool_index_rows.py
 ```
-Server (`ssh antonschedel@social-medium-1.soc.in.tum.de`, TUM eduVPN required; everything under `~/thesis`,
+Server (the chair server, reached by ssh over the university VPN; everything under `~/thesis`,
 no sudo, reservation "CPU only"): copy the bundle below (set name `core_t1t3`), then
 `scripts/linking/run_core_server.sh` = nice 19 + systemd user-scope memory cap + auto-resume loop
 (08 exits 75 on a Morpheus pause, the wrapper waits 10 min and restarts from the result files).
@@ -324,7 +324,7 @@ of single-threaded CPU between chunks during which no call was in flight (measur
 one thread at 100%). Fixed by one boolean mask per model computed once (`TODO_MASK`); prompt hash unchanged;
 run restarted 2026-09-27 12:13 UTC from 497,854 / 498,054 verdicts. First-look analysis of the 187k-pair
 snapshot of 2026-09-24 in `docs/methodology-fullrun-2026-09-21.md` D11. Copy the result files
-back regularly: `rsync -av antonschedel@social-medium-1.soc.in.tum.de:thesis/data/linking/candidates/judge_results_core_t1t3__* data/linking/candidates/`.
+back regularly: `rsync -av <user>@<chair-server>:thesis/data/linking/candidates/judge_results_core_t1t3__* data/linking/candidates/`.
 
 ### Final results core_t1t3 (2026-10-22)
 
@@ -339,7 +339,7 @@ These are raw LLM-label numbers: the gold sets G1 / G2 (13_gold_g1_sample.py; So
 
 ### Claude Opus 5.5 as a third reader on core_t1t3 (2026-11-22, `16_opus_adjudicate.py`)
 
-Jakob: run a stronger model where the two judges are not sure. Same instruction (prompt hash 77bec19babb6) and pair text
+Supervisor: run a stronger model where the two judges are not sure. Same instruction (prompt hash 77bec19babb6) and pair text
 (rendering reproduces the 100 G1 booklet pairs exactly), one pair per request, effort high, Message Batches API.
 Only the problem question counts ("same" = SAME_PROBLEM); pairs where a judge names an earlier recall are left out.
 Results in `data/linking/opus/`; cost $1.66 (G1, standard price) + $49.37 + $12.56 (batches). Opus is a third LLM
@@ -358,7 +358,7 @@ reading, not ground truth: the human gold labels decide which reader is right.
   is stricter than the judges where they agree. With Opus as the arbiter, recalls with a warning are about 41-42% of
   8,600 instead of 48.6% (0.835-0.849 x 4,177 + 60; sampling error about +- 1 pp). Nearly all rejected pairs are
   RELATED_PROBLEM, i.e. the open Q2 definition (same symptom vs same cause), not a different device or topic.
-- **Rule (Anton, 2026-11-22):** the two judges stay the basis; Opus decides only where exactly one judge says same.
+- **Rule (author, 2026-11-22):** the two judges stay the basis; Opus decides only where exactly one judge says same.
   Confirmed warning = both judges same, or one judge same and Opus same (no earlier recall named). Under this rule the
   recall share is complete for T1-T3: 4,237 of 8,600 = 49.3%. The confirmation sets (B, B2, and B3 = 925 one-judge-same
   pairs of the set-B recalls without an Opus-confirmed pair: Opus same 5, $6.71) are a robustness check, not the headline.
@@ -367,7 +367,7 @@ reading, not ground truth: the human gold labels decide which reader is right.
   before the recall's earliest confirmed warning and can move the lead times.
 - **Queue of all remaining one-judge-same pairs** (`queue`, `next_batch`, `cli`; priority 1 = dated before the recall's
   earliest confirmed warning, 2 = Class I recalls, 3 = rest). Batch q1 (8,900 pairs, $62.31): all 3,944 priority-1 pairs,
-  Opus same 147 (3.7%); 4,956 Class I pairs, Opus same 474 (9.6%). The rest runs through the `claude` CLI on Anton's
+  Opus same 147 (3.7%); 4,956 Class I pairs, Opus same 474 (9.6%). The rest runs through the `claude` CLI on the author's
   subscription from the end of the queue (`opus_t1t3_cli.jsonl`, started 2026-11-22; about 39 pairs a minute).
   State 2026-12-03: 30,216 answers (1,892 Opus same, 6.3%), about 58,700 pairs left; paused, restarted only when the
   subscription allowance allows. One block: `.venv/bin/python scripts/linking/16_opus_adjudicate.py cli 5000 4` (5,000

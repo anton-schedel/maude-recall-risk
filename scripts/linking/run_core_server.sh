@@ -1,5 +1,5 @@
 #!/bin/bash
-# Server launcher for the judge run (chair server social-medium-1, 2026-09-23). Rules agreed with the server owner:
+# Server launcher for the judge run (chair server, 2026-09-23). Rules agreed with the server owner:
 # everything under $HOME, no sudo, "CPU only" reservation, low priority. This wrapper adds what an unattended
 # multi-week run needs:
 #   - nice 19                       CPU politeness (the client is I/O-bound anyway)

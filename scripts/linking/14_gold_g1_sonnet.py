@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Gold standard G1: the 100 pairs answered by a larger model (Claude Sonnet 5.5) before the human annotation, as a
-third reference next to Qwen and Gemma (Jakob, 2026-10-28: "how does a bigger model perform first").
+third reference next to Qwen and Gemma (supervisor, 2026-10-28: "how does a bigger model perform first").
 
 Same input as the judges and the humans:
 - instruction: the frozen judge instruction of 08_llm_judge.py (core sets, four questions, compact answer format),

@@ -22,7 +22,7 @@ Annotators see exactly the text the models saw (rendering copied from 08 pair_bl
 neutral id G001-G100, in one shuffled order, and the codebook (the four questions with the frozen label
 definitions, asserted verbatim against 08). They never see verdicts, tier or stratum.
 
-G2 (--set g2, Anton 2026-10-29: "G1 is hard to read; start with an easier sample"): the same design at half size
+G2 (--set g2, author 2026-10-29: "G1 is hard to read; start with an easier sample"): the same design at half size
 (old_attr 5, both_same 14, split_same 9, qrel_gunrel 7, rest 15), drawn from the final frame (all pairs judged by both
 models) restricted to READABLE pairs: recall reason 40-700 characters and not cut off (ends with . ! ? or a closing
 bracket / quote), narrative 80-1,200 characters, at most 3 earlier recalls listed. No recall event or report of G1 is
@@ -36,7 +36,7 @@ Outputs (data/gold/<set>/, prefix <set>_):
   g1_pairs.html         booklet for annotators (codebook + 100 pairs) with one answer drop-down per question; "Save"
                         downloads the booklet with the answers built in, which is the file annotators send back
                         (read by 15_gold_collect_answers.py). The Excel answer sheet of the first G1 / G2 packages
-                        was dropped 2026-11-06 (Jakob: answer directly in the HTML).
+                        was dropped 2026-11-06 (supervisor: answer directly in the HTML).
   g1_key.csv            PRIVATE: gid -> pair_id, rep_id, cell, weight, both models' verdicts, metadata
   g1_cells.csv          N and n per sampling cell, frame snapshot (verdict counts at draw time)
 """

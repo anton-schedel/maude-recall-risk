@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Claude Opus 5.5 as a third reader on selected core_t1t3 pairs (Jakob, 2026-11-22: "a higher intelligence where the
+"""Claude Opus 5.5 as a third reader on selected core_t1t3 pairs (supervisor, 2026-11-22: "a higher intelligence where the
 two judges are not sure"). Same instruction (prompt hash 77bec19babb6) and the same pair text as the judges (render
 v1.0, copied from 13 / 08), one pair per request, effort high, Message Batches API (half price).
 Only the problem question decides a hit, so the sets are defined on problem_match: "same" = SAME_PROBLEM; pairs where a
@@ -206,7 +206,7 @@ def rescue(cap=20):
     print(f"set B: {len(lost)} recalls without an Opus-confirmed pair, {P.res_event_number.nunique()} have unread one-judge-same pairs; requests {len(reps)} (cap {cap})")
 
 
-# ---------------------------------------------------------------- all remaining one-judge-same pairs (Anton, 2026-11-22)
+# ---------------------------------------------------------------- all remaining one-judge-same pairs (author, 2026-11-22)
 def already_sent():
     """rep_ids in any submitted batch or answered through the CLI."""
     done = set()

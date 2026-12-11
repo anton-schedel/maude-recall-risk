@@ -32,7 +32,7 @@ Sets (--set):
                      questions: known_recall (which known recall's problem the report describes, or NONE)
                      and recall_response (was the report filed because of a recall). Sample file holds
                      keys only; texts are joined at run time (narratives_/index_rows_first_recall_all).
-  core_t1t3          THE RUN (Jakob 2026-09-23: "start with tier 1-3"): ALL T1-T3 pairs of ALL recall events
+  core_t1t3          THE RUN (supervisor 2026-09-23: "start with tier 1-3"): ALL T1-T3 pairs of ALL recall events
                      (most specific tier per pair, capped candidate table), same four questions as
                      first_recall_all. v1.0 rules: reports that NAME an earlier recall (correction number /
                      text, 11 section F) are excluded (decided by the manufacturer, used as the reader's echo
@@ -43,7 +43,7 @@ Sets (--set):
                      are judged ONCE, twins recorded in judge_dups_<set>.parquet (09 expands them).
                      Build: --dry-run writes judge_sample_ + keys_core_t1t3.parquet -> 04 KEYS=... OUT=narratives_core_t1t3.csv.gz,
                      06 KEYS=... OUT=index_rows_core_t1t3.csv.gz. Prompt hash printed at start and stored in the state file.
-  core_t4            T4 as its own set (2026-10-22, Anton: full run, cut to a sample if it shows no signal): every pair
+  core_t4            T4 as its own set (2026-10-22, author: full run, cut to a sample if it shows no signal): every pair
                      whose MOST SPECIFIC tier is T4 (subtiers name/fei/gs1 and the v7 cross-code xcatmodel), i.e. no pair
                      already in core_t1t3; same prompt v1.0, same named-echo exclusion, same twin dedup. Pair ids 'b...'.
                      The run order (shuffle + round-robin over events) makes any stopping point a per-event random sample.

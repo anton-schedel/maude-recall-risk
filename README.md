@@ -3,7 +3,7 @@
 Code for a master thesis at the Technical University of Munich on FDA medical device recalls and the adverse event
 reports that precede them.
 
-**Status:** work in progress. Results are not final and are not reported here yet.
+**Status:** work in progress. Results are not final: the numbers in the READMEs and in the experiment log are intermediate.
 
 ## What the project does
 
@@ -52,5 +52,5 @@ frozen dataset, which `scripts/freeze` builds from the public FDA downloads.
 
 ## Not yet in this repository
 
-- Results, the experiment log and the human-labelled gold sets. They follow with the finished thesis.
+- Final results and the human-labelled gold sets. They follow with the finished thesis.
 - A license.

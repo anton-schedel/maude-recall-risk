@@ -20,7 +20,7 @@ the full coverage run (03 DIRECTION=report). Two panels, one x-axis (years):
 
 Output: docs/figures/report_coverage_by_year.png (+ .svg); the numbers as a table in the console.
 
-Second figure (2026-09-23, Anton: "only earlier, earlier and forward, only forward, nothing"): the recall context of
+Second figure (2026-09-23, author: "only earlier, earlier and forward, only forward, nothing"): the recall context of
 every report: named echo taken out first (decided by the correction number), then four classes from the two windows, no tiers:
   echo, named              the report carries the correction number of an earlier recall (or names it): removed
   only earlier recall      a recall of the device in the 60 months before receipt, none in the 36 months after
@@ -166,7 +166,7 @@ print("->", out / "report_coverage_by_year.png")
 
 # ---- second figure: recall context of every report (named echo first, then two windows, four classes)
 # Named echo (the report carries the earlier recall's correction number or names it) is already decided without any
-# model, so it is taken out first (Anton 2026-09-23: "if we already know which to map, we should do this"); the other
+# model, so it is taken out first (author 2026-09-23: "if we already know which to map, we should do this"); the other
 # four classes follow from the two windows alone.
 def context(exposed, fwd, hard):
     return np.select([hard, exposed & ~fwd, exposed & fwd, ~exposed & fwd], ["echo_named", "only_earlier", "both", "only_ahead"], default="nothing")
@@ -195,7 +195,7 @@ full = R[R.censored == False]  # noqa: E712  (re-slice: full was taken before ct
 wsum = {c: wsum_full.get(c, 0.0) for c in CTX}
 # the pooled column is built per REPORT (every report with 36 months of follow-up at the freeze), so it runs to Aug 2023.
 # Hatching marks years where MORE THAN HALF of the reports are censored (2024+); 2023 is 32% censored and drawn plain,
-# with a note (Anton 2026-09-23: the shift only starts in 2024).
+# with a note (author 2026-09-23: the shift only starts in 2024).
 xs = list(X.index) + ["pooled\n2013-8/2023"]
 vals = {c: X[c].tolist() + [wsum[c]] for c in CTX}
 pos = np.arange(len(xs), dtype=float)
@@ -233,7 +233,7 @@ ax.set_xticklabels([str(x) for x in xs], fontsize=9)
 ax.set_ylim(0, 100)
 ax.set_ylabel("share of the year's reports (%)")
 
-# median number of candidate recalls per report, per class and year (Anton 2026-09-23): how many recalls a report
+# median number of candidate recalls per report, per class and year (author 2026-09-23): how many recalls a report
 # in each group can be matched to. only_ahead -> recalls ahead; both -> ahead / earlier; only_earlier -> earlier recalls.
 # Distinct recalls per report from the UNCAPPED report pair sample (03 PAIRS_SAMPLE), not from the candidate table,
 # whose 5,000-reports-per-recall cap undercounts pairs of chronic device lines (n_forward/n_prior of 05 count rows).
@@ -289,7 +289,7 @@ print("2013-2022 weighted:", wsum)
 print("->", out / "report_recall_context_by_year.png")
 
 # ---- third figure: the same recall context, RESOLVED by the reader (08 --set core_t1t3) -------------------------------
-# Anton 2026-09-30: "a version of the picture showing how the shares change" once the text verdicts are in. The two
+# Author 2026-09-30: "a version of the picture showing how the shares change" once the text verdicts are in. The two
 # candidate classes of figure 2 (only a recall ahead; earlier recall and recall ahead) are split by what both models say:
 #   confirmed warning      same problem as the recall ahead, not attributed to an earlier recall (strict: both models)
 #   repeat problem         same problem, but the report also describes an earlier recall of the device (both models same)

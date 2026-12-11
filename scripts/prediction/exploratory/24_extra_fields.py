@@ -1,4 +1,4 @@
-"""EXPLORATORY (P1, Jakob 2026-10-21 point 1): MAUDE fields not used by the count models, one slim row per report.
+"""EXPLORATORY (P1, supervisor 2026-10-21 point 1): MAUDE fields not used by the count models, one slim row per report.
 Reads the 268 frozen event files (filtered/event_all, same reports as 01_report_stream) in parallel and writes
 data/prediction/exploratory/extra_fields/<file>.parquet. Visibility is decided later (52_feat_cache, family extra): every field here is taken
 from the LATEST version of the report, so it counts at the receipt day if the report has no follow-up, else at its last
