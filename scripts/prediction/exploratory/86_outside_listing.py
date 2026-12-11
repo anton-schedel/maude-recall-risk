@@ -3,8 +3,9 @@
 A second, separate list. Unit: owner x product code from FDA's registration and listing data (`reglist.py`) that has
 no MAUDE row on the list date (January 1). Outcome: a recall event initiated in the 12 months after the list date that
 the main list cannot reach (no box of the event has a MAUDE row in the month of initiation). Rankings: a model with the
-settings of S on the recall record of the owner, the unit and the product code; two plain rules; random.
-Result: 10 to 20 times random, but a second list of 2,000 adds only about 3 of 100 recalls (hit rate 1.5-1.9%).
+settings of S on the recall record of the owner, the unit and the product code, the clearances of the unit and the
+owner, and the owner's MAUDE record on its other devices (added in section 61); two plain rules; random.
+Result: a second list of 2,000 adds about 5 to 6 of 100 recalls (hit rate 2.2-3.1%), a list of 500 about 3.
 Cohorts 2017 and 2018; 2019 only with the argument "confirm".
 Limits: 2026 snapshot of the listing; the recall is tied to its owner through FEI or exact name.
 Usage: .venv/bin/python -W ignore scripts/prediction/exploratory/86_outside_listing.py [confirm]"""
@@ -13,7 +14,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-ROOT = "/Users/antonschedel/Documents/projects/thesis"
+ROOT = str(__import__("pathlib").Path(__file__).resolve().parents[3])
 sys.path.insert(0, ROOT + "/scripts/prediction")
 sys.path.insert(0, ROOT + "/scripts/prediction/exploratory")
 import reglist  # noqa: E402
@@ -36,6 +37,9 @@ ko = ko[~ko.g.str.startswith("self:")]
 first_T = B.D.groupby(BOX)["T"].min().reset_index().merge(ko, on="firm_key").groupby(["g", "product_code"])["T"].min()   # owner x code: first month in MAUDE
 code = pd.read_parquet(FC + "code.parquet")
 reach = {yr: set(B.parts(S)[yr][0].index) for yr in (2017, 2018, 2019)}
+# section 61: clearances linked to owners through the site keys, and the owner's devices in MAUDE
+CL = pd.read_parquet(ROOT + "/data/prediction/exploratory/clearances.parquet")[["firm_key", "product_code", "day"]].merge(ko, on="firm_key").rename(columns={"g": "owner"})
+DO = B.D[["firm_key", "product_code", "T", "vol12", "death12", "injury12", "hist36"]].merge(ko, on="firm_key").rename(columns={"g": "owner"})
 
 
 def units(yr):
@@ -60,6 +64,15 @@ def units(yr):
         if c_ not in U_:
             U[c_] = U[c_].fillna(999 if "m_since" in c_ else 0)
     U["o_recall_share"] = U.o_n36 / (U.o_listed + 1)
+    c = CL[CL.day < d0].assign(age=lambda d: (d0 - d.day) / 30.4)
+    U = U.merge(c.groupby(U_).agg(c_m_since=("age", "min")).reset_index(), on=U_, how="left")
+    U = U.merge(c[c.age <= 60].groupby(U_).size().rename("c_n60").reset_index(), on=U_, how="left")
+    U = U.merge(c[c.age <= 24].groupby("owner").size().rename("oc_n24").reset_index(), on="owner", how="left")
+    d = DO[DO["T"] == T0 - 1].assign(harm=lambda x: x.death12 + x.injury12, hist=lambda x: (x.hist36 > 0).astype(int))
+    U = U.merge(d.groupby("owner").agg(om_vol12=("vol12", "sum"), om_harm12=("harm", "sum"), om_boxes_hist=("hist", "sum")).reset_index(), on="owner", how="left")
+    U["c_m_since"] = U.c_m_since.fillna(999)
+    for c_ in ("c_n60", "oc_n24", "om_vol12", "om_harm12", "om_boxes_hist"):
+        U[c_] = U[c_].fillna(0)
     return U.drop(columns=["cday"]), d0
 
 

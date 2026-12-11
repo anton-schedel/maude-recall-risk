@@ -13,7 +13,7 @@ stored scores and caches exactly before the fixes of the review were applied (lo
 Run from the repo root: `.venv/bin/python -W ignore scripts/prediction/exploratory/<script>.py`. LightGBM needs OpenMP;
 `bench.py` preloads the one that ships with torch. Inputs and outputs live in `data/prediction/exploratory/` (not in git).
 
-## The design in six lines
+## The design in seven lines
 
 - Unit: device box = company key x product code, one row per month.
 - Two side models (a recall public in the last 36 months / none), trained each January on labels known that day.
@@ -24,6 +24,11 @@ Run from the repo root: `.venv/bin/python -W ignore scripts/prediction/explorato
 - the constant list (comparison): 2,000 slots, split between the sides by the recalls each side model expects
   (`bench.py`, `88_list_report.py`). No dynamic format catches more than a constant list of the same length (log
   section 54); the dynamic length is there so the list can follow a shift of the recall volume.
+- Devices outside MAUDE get slots on either list (registered owner x product code pairs without a report, ranked by
+  `86_outside_listing.py`; `91_mixed_list.py`; adopted 2026-12-09, log section 63). Every January the riskiest
+  outside device replaces the listed device with the lowest probability as long as its own probability is higher:
+  about 220 to 320 devices. It adds +0.61 (constant) / +0.86 (dynamic) points of all recalls; the reason is reach
+  beyond MAUDE.
 - Model S: LightGBM with 7 leaves, min_child_samples 300, 300 trees, mean of 3 seeds.
 - The list is shown in one order, by probability.
 
@@ -46,7 +51,12 @@ Run from the repo root: `.venv/bin/python -W ignore scripts/prediction/explorato
 | report | 88_list_report.py | every reported number of the adopted list; `ceiling` adds the same-year upper bound | `bench/list_report.log` |
 | analyses | reglist.py | FDA registration and listing: owner of a site, device types an owner lists | `bench/reglist_*.parquet`, `bench/key_owner.parquet` |
 | | 89_size_rule.py | the length of the list from the recall volume; dynamic list against the constant 2,000 | `bench/size_rule.log`, `bench/size_rule_k*.csv` |
-| | 86_outside_listing.py | can recalls outside MAUDE be predicted? second list over registered devices | `bench/outside_listing_<year>.parquet` |
+| | 90_list_checks.py | simple rules against S, calibration, where the list works (by device class, specialty, site size) | `bench/list_checks.log` |
+| | 91_mixed_list.py | the list with devices outside MAUDE in it (number set by the probabilities), constant and dynamic, against the MAUDE-only lists | `bench/mixed_list.log` |
+| | 92_owner_entries.py | proposal (not adopted): one entry per owner x product code, second copies of a listed device give their slot to the next device; with the rule R1 built the same way | `bench/owner_entries.log` |
+| | owners.py | owner of every box (registration number first, name last; listings of 2013 and 2026) and, per list year, which boxes are one list entry (same report registration number, or same owner and like names, both from before the list year) | `bench/box_owner.parquet`, `bench/box_entries_<year>.parquet`, `bench/box_entries_open_<year>.csv` |
+| | 93_owner_pairs_llm.py | a model (Claude Opus 5.5) judges pairs under one owner with unlike names: one company on the list date or bought later, with controls | `bench/owner_pairs_llm.csv` |
+| | 86_outside_listing.py | second list over registered devices outside MAUDE (owner and unit recall record, clearances, owner's MAUDE record) | `bench/outside_listing_<year>.parquet` |
 | | 87_slivinskis_replica.py | the case-control design of Slivinskis et al. with plain MAUDE counts | printed |
 
 Feature families (96 features with the counts): `extra` 16, `mfr` 15, `text` 8, `long` 7, `insp` 6, `company` 5,
@@ -84,6 +94,9 @@ Dynamic list (`89_size_rule.py`): with k tuned on 2017, 2,000 / 1,775 / 1,758 de
 - The precursor training set (07) takes reports that are candidates of recalls public after the cutoff as certain
   negatives. It feeds the family `text` only; the list does not need that family.
 - Company keys are built from the reports and recalls of all years, and they are site keys rather than companies.
+  Measured on the list of 2017 (log section 59): with keys built from data before 2017, 15.9% of the listed devices
+  are grouped differently by more than 10% of their reports (4.0% through later recalls alone); on the unchanged
+  boxes the list performs the same (72.2% of reachable recalls against 72.4%, hit rate 19.7% against 20.4%).
 - Deaths and injuries are counted by the event type of the latest report version.
 - The text model is cross-fitted by device box; a recall can have boxes in both halves.
 - The bootstrap treats events and devices as independent; several recalls of one device narrow the intervals a little.
