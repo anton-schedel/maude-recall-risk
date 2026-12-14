@@ -53,4 +53,3 @@ frozen dataset, which `scripts/freeze` builds from the public FDA downloads.
 ## Not yet in this repository
 
 - Final results and the human-labelled gold sets. They follow with the finished thesis.
-- A license.

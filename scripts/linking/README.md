@@ -385,6 +385,20 @@ reading, not ground truth: the human gold labels decide which reader is right.
   outage of November 24-26), ETA about December 11.
   Status 2026-12-09 11:00 UTC: 94.0% (6,774,367 pairs judged by both models), 6,866 pairs/h per model, 269 failed calls,
   ETA about 63 hours (night of December 11 to 12).
+  **Done** 2026-12-12 21:10 UTC (Qwen 7,207,746 / Gemma 7,207,369 of 7,207,821 prompts, 131 failed calls). Summary
+  (`17_core_coverage_summary.py core_t4`, twin expansion, 7,820,220 pairs judged by both): confirmed pairs 2.0% (T1-T3
+  5.4%; by sub-tier xcatmodel 4.8, gs1 2.5, fei 2.0, name 1.8%); both judges same product on 8.1% of pairs; recalls
+  warned strict 36.0% of 9,453 (Class I 62.6%, II 34.3%, III 8.8%), lenient 48.4%; earliest warning per recall median
+  23.2 months. On the confirmed pairs the more cautious judge calls the device same product 26%, same family 64%, other 10%.
+  T1-T3 and T4 together (`17_core_coverage_summary.py combine`): 10,588 recalls in either set, warned 5,313 (50.2%;
+  T1-T3 alone 4,177); 1,136 recalls get their first warning only through T4 (Class I 61), of these the best confirmed
+  pair is same product for 459, same family for 590, other for 87; 1,988 recalls have T4 pairs only. Class I warned
+  69.6 -> 77.0% of 823. Earliest warning, median 14.1 -> 19.7 months (1,240 recalls move earlier). Raw LLM labels, no
+  Opus tie-break on T4 yet.
 
-- `17_core_coverage_summary.py` (2026-10-21): coverage summary of the core_t1t3 run with twin expansion (pair shares,
+- `18_gold_agreement.py` (2026-12-14): the human annotators, Opus 5.5 and the two judges compared reader by reader on a
+  gold set, at three levels of strictness (same label; same side of a cut; at most one step apart on an ordered scale),
+  with kappa, and the problem question by judge verdict -> `data/gold/<set>/<set>_agreement.txt`, `.csv`, `.png`.
+  Opus on G2: `SET=g2 MODEL=claude-opus-5-5 PROVIDER=api` on 14.
+- `17_core_coverage_summary.py` (2026-10-21; argument `core_t1t3` | `core_t4` | `combine` since 2026-12-14): coverage summary of a core run with twin expansion (pair shares,
   recalls with >= 1 confirmed warning by class, lead times, report-level split) -> `data/linking/candidates/core_t1t3_coverage_summary.json`.

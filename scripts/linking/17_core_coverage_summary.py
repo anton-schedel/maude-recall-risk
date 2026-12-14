@@ -1,22 +1,54 @@
 #!/usr/bin/env python3
-"""Coverage summary of the core_t1t3 judge run with twin expansion (same definitions as docs/handoff-2026-10-14.md
+"""Coverage summary of a core judge run (core_t1t3, default, or core_t4) with twin expansion (same definitions as docs/handoff-2026-10-14.md
 section 2): strict = both models SAME_PROBLEM; lenient = either; not echo = neither model attributes the report to an
 earlier recall of the device (known_recall NONE/UNCLEAR); confirmed warning = strict and not echo.
 Pair shares, recall-level coverage (>= 1 confirmed warning) by class and tier, lead times, report-level split.
-Writes data/linking/candidates/core_t1t3_coverage_summary.json and prints a markdown summary.
-Usage: .venv/bin/python scripts/linking/17_core_coverage_summary.py"""
+Writes data/linking/candidates/<set>_coverage_summary.json and <set>_events.parquet (one row per recall: class, warned,
+earliest confirmed warning in days) and prints the summary. With both sets summarised, `combine` adds the recalls that get
+their first warning only through T4.
+Usage: .venv/bin/python scripts/linking/17_core_coverage_summary.py [core_t1t3|core_t4|combine]"""
 import json
 import pathlib
+import sys
 
 import pandas as pd
 
 C = pathlib.Path(__file__).resolve().parents[2] / "data" / "linking" / "candidates"
 M = 30.44
+SET = sys.argv[1] if len(sys.argv) > 1 else "core_t1t3"
+
+
+def combine():
+    """recalls of T1-T3 and T4 together: who is warned at all, and who only through T4"""
+    a, b = pd.read_parquet(C / "core_t1t3_events.parquet"), pd.read_parquet(C / "core_t4_events.parquet")
+    U = a.merge(b, on="res_event_number", how="outer", suffixes=("_13", "_4"))
+    U["cls"] = U.cls_13.fillna(U.cls_4)
+    for c in ("warned_13", "warned_4", "warned_len_13", "warned_len_4"):
+        U[c] = U[c].fillna(False).astype(bool)
+    U["warned"], U["only_t4"] = U.warned_13 | U.warned_4, U.warned_4 & ~U.warned_13
+    U["earliest"] = U[["earliest_days_13", "earliest_days_4"]].max(axis=1)
+    out = {"recalls_in_either_set": int(len(U)), "in_t1t3": int(U.cls_13.notna().sum()), "in_t4": int(U.cls_4.notna().sum()),
+           "in_t4_only": int(U.cls_13.isna().sum()),
+           "warned_t1t3": int(U.warned_13.sum()), "warned_t4": int(U.warned_4.sum()), "warned_either": int(U.warned.sum()),
+           "first_warning_only_through_t4": int(U.only_t4.sum()),
+           "warned_either_pct_of_recalls_in_either_set": round(100 * U.warned.mean(), 1),
+           "lenient_either_pct": round(100 * (U.warned_len_13 | U.warned_len_4).mean(), 1),
+           "by_class": {c: {"n": int(len(x)), "warned_t1t3_pct": round(100 * x.warned_13.mean(), 1), "warned_either_pct": round(100 * x.warned.mean(), 1),
+                            "only_t4": int(x.only_t4.sum())} for c, x in U.groupby("cls")},
+           "earliest_warning_months_median": {"t1t3": round(float(U.earliest_days_13.median()) / M, 1), "either": round(float(U.earliest.median()) / M, 1)},
+           "recalls_moved_earlier_by_t4": int((U.warned_13 & (U.earliest_days_4 > U.earliest_days_13)).sum())}
+    (C / "core_t1t4_combined_summary.json").write_text(json.dumps(out, indent=2))
+    print(json.dumps(out, indent=2))
+
+
+if SET == "combine":
+    combine()
+    sys.exit()
 
 
 def verdicts(tag):
     rows = []
-    with open(C / f"judge_results_core_t1t3__{tag}__compact.jsonl") as fh:
+    with open(C / f"judge_results_{SET}__{tag}__compact.jsonl") as fh:
         for line in fh:
             try:
                 rows.append(json.loads(line))
@@ -27,9 +59,9 @@ def verdicts(tag):
 
 q, g = verdicts("qwen3_8_flash_next_awq_int4"), verdicts("gemma_4_31b_it")
 V = q.merge(g, on="pair_id", how="outer", suffixes=("_q", "_g")).rename(columns={"pair_id": "rep_id"})
-S = pd.read_csv(C / "judge_sample_core_t1t3.csv.gz", dtype=str, keep_default_na=False,
+S = pd.read_csv(C / f"judge_sample_{SET}.csv.gz", dtype=str, keep_default_na=False,
                 usecols=["pair_id", "res_event_number", "tier", "class", "mdr_report_key", "days_before_recall", "known_recalls"])
-P = pd.read_parquet(C / "judge_dups_core_t1t3.parquet")[["pair_id", "rep_id"]].merge(S, on="pair_id").merge(V, on="rep_id", how="left")
+P = pd.read_parquet(C / f"judge_dups_{SET}.parquet")[["pair_id", "rep_id"]].merge(S, on="pair_id").merge(V, on="rep_id", how="left")
 P["days"] = pd.to_numeric(P.days_before_recall, errors="coerce")
 both = P.problem_match_q.notna() & P.problem_match_g.notna()
 sp = lambda s: s == "SAME_PROBLEM"
@@ -102,5 +134,6 @@ out["agreement_recalls"] = {"recalls with judged pairs": int(len(Ea)), "warned b
                             "warned by neither": int((~Ea.q & ~Ea.g).sum())}
 out["distinct_reports_with_confirmed_warning"] = int(B[B.confirmed].mdr_report_key.nunique())
 out["distinct_reports_judged_by_both"] = int(B.mdr_report_key.nunique())
-(C / "core_t1t3_coverage_summary.json").write_text(json.dumps(out, indent=2))
+(C / f"{SET}_coverage_summary.json").write_text(json.dumps(out, indent=2))
+E.join(first.rename("earliest_days")).reset_index().to_parquet(C / f"{SET}_events.parquet", index=False)
 print(json.dumps(out, indent=2))

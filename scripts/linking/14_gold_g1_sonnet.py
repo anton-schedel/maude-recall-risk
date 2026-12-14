@@ -21,7 +21,7 @@ Providers (PROVIDER env):
 
 Output: data/gold/g1/g1_sonnet55.jsonl (one line per pair: gid, parsed answer, raw text, stop reason, usage, models
 that answered), resumable.
-Usage: [SMOKE=1] [PROVIDER=cli|api] [WORKERS=4] .venv/bin/python scripts/linking/14_gold_g1_sonnet.py   (SMOKE: 2 pairs)
+Usage: [SET=g1|g2] [SMOKE=1] [PROVIDER=cli|api] [WORKERS=4] .venv/bin/python scripts/linking/14_gold_g1_sonnet.py   (SMOKE: 2 pairs)
        .venv/bin/python scripts/linking/14_gold_g1_sonnet.py --compare      (agreement with Qwen / Gemma)"""
 import hashlib
 import json
@@ -38,8 +38,9 @@ sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from rules import ROOT, load_env  # noqa: E402
 
 MODEL = os.environ.get("MODEL", "claude-sonnet-5-5")     # MODEL=claude-opus-5-5 for the Opus reference (2026-11-22)
-G1 = ROOT / "data" / "gold" / "g1"
-OUT = G1 / {"claude-sonnet-5-5": "g1_sonnet55.jsonl", "claude-opus-5-5": "g1_opus55.jsonl"}[MODEL]
+SET = os.environ.get("SET", "g1")                         # SET=g2: the 50 pairs of the second gold set (ids H001-H050)
+G1 = ROOT / "data" / "gold" / SET
+OUT = G1 / {"claude-sonnet-5-5": f"{SET}_sonnet55.jsonl", "claude-opus-5-5": f"{SET}_opus55.jsonl"}[MODEL]
 FIELDS = ["pair_id", "device_match", "problem_match", "known_recall", "recall_response", "confidence"]
 QS = ["device_match", "problem_match", "known_recall", "recall_response"]
 
@@ -56,10 +57,10 @@ def judge_instruction():
 
 
 def pair_blocks():
-    txt = (G1 / "g1_pairs_as_prompt.txt").read_text(encoding="utf-8")
-    parts = re.split(r"(?m)^(?==== PAIR G\d{3} ===)", txt)
-    blocks = {re.match(r"=== PAIR (G\d{3}) ===", p).group(1): p.rstrip("\n") + "\n" for p in parts if p.startswith("=== PAIR")}
-    assert len(blocks) == 100, len(blocks)
+    txt = (G1 / f"{SET}_pairs_as_prompt.txt").read_text(encoding="utf-8")
+    parts = re.split(r"(?m)^(?==== PAIR [GH]\d{3} ===)", txt)
+    blocks = {re.match(r"=== PAIR ([GH]\d{3}) ===", p).group(1): p.rstrip("\n") + "\n" for p in parts if p.startswith("=== PAIR")}
+    assert len(blocks) == {"g1": 100, "g2": 50}[SET], len(blocks)
     return blocks
 
 
@@ -146,7 +147,7 @@ def run():
 
 def compare():
     import pandas as pd
-    K = pd.read_csv(G1 / "g1_key.csv", dtype=str, keep_default_na=False).set_index("gid")
+    K = pd.read_csv(G1 / f"{SET}_key.csv", dtype=str, keep_default_na=False).set_index("gid")
     S = pd.DataFrame([{"gid": d["gid"], **{f"{q}_sonnet": (d["answer"] or {}).get(q) for q in QS}}
                       for d in map(json.loads, OUT.open())]).set_index("gid")
     D = K.join(S, how="inner")
