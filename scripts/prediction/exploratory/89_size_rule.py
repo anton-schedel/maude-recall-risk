@@ -1,5 +1,7 @@
 """The dynamic list, the main design: its length follows the recall volume (decision of 2026-11-02, confirmed
 2026-12-03; baselines sections 29 and 52 to 55). The constant list of 2,000 (`bench.py`) runs alongside as the comparison.
+The sizes written here are the slots of the adopted list; the catches printed here count boxes (site x product code),
+the second reading since 2026-12-14. The headline per owner x product code is reported by `94_entry_list.py`.
 
 Size of a side in list month m = k_side x number of devices of the side recalled in the last 12 months, counted from the
 recalls public before m and corrected for the publication delay (each device weighs 1 / F(months since initiation); F

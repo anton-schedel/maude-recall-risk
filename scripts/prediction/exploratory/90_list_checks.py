@@ -1,4 +1,6 @@
 """Checks on the constant list of S for the results chapter (baselines sections 56 and 58), development cohorts only.
+Counted per box (site x product code); the rule comparison and the breakdown per owner x product code, the adopted
+list entry since 2026-12-14, are in `94_entry_list.py`. The calibration is a property of the model and holds for both.
 
   1. Simple rules against S: R1 most own recalls in the last 36 months, R2 most reports in the last 12 months, R3 the
      slots of S filled by these rules per side. Coverage at 500 / 1,000 / 2,000 and hit rate of the first K.

@@ -1,7 +1,9 @@
 """The recall list and its evaluation bench (baselines sections 43, 45 and 47).
 
 Design of the list
-  - Unit: device box = company key x product code, one row per month T (loader `wl_features.py`).
+  - Model unit: device box = company key x product code, one row per month T (loader `wl_features.py`). The list
+    ENTRY is owner x product code since 2026-12-14 (`owners.py`, `94_entry_list.py`, baselines section 78): the
+    coverage and hit rates of this module count boxes and are the second reading.
   - Two side models, trained every January on device-months whose 12-month label is known on that day:
     "history" (a recall of the box public in the last 36 months) and "no history".
   - Every month both sides are re-ranked. The 2,000 slots are split between the sides by the number of recalled devices

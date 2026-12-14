@@ -1,5 +1,7 @@
 """All reported numbers of the constant recall list of 2,000 (model S, baselines sections 43, 45-47, 49 and 51), in one
 place. The dynamic list, the main design, is reported by `89_size_rule.py` (baselines sections 52 to 55).
+These numbers count boxes (site x product code) and MAUDE devices only: the second reading since 2026-12-14. The
+headline counts one entry per owner x product code and is reported by `94_entry_list.py` (sections 78 and 79).
 
 Reads the stored scores of S (bench.py writes them) and prints, per cohort 2017 / 2018 / 2019:
   1. headline: recalls of the year, reachable share, share on the list, coverage by side, hit rates by list position

@@ -1,6 +1,7 @@
-"""One entry per owner x product code on the list (baselines section 68, variant 152; a proposal, not adopted).
+"""One entry per owner x product code on the list (baselines section 68, variant 152; adopted as the list entry and
+the headline on 2026-12-14, section 78). In the output "adopted" names the list by boxes, the design before that.
 
-The adopted list ranks boxes (site x product code). About 135 of 2,000 slots go to a further site of an owner that is
+The list by boxes ranks site x product code. About 135 of 2,000 slots go to a further site of an owner that is
 already listed with the same product code. Here the same scores of S are used, but a box is skipped when its owner x
 product code is already on the list (history side first), and the slot goes to the next box of the side. The rule R1
 (most own recalls in 36 months) is built the same way for comparison. Nothing is trained.

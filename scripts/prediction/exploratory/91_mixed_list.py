@@ -1,4 +1,6 @@
 """The list with devices outside MAUDE in it (decision of 2026-12-09, baselines sections 62 and 63).
+Built on the list by boxes (site x product code), the second reading since 2026-12-14; `94_entry_list.py` applies the
+same rule to the adopted list with one entry per owner x product code.
 
 Devices outside MAUDE are owner x product code pairs of FDA's registration and listing data without a MAUDE report on
 1 January, ranked by the model of `86_outside_listing.py`. How many of them get a slot is decided every January by the
