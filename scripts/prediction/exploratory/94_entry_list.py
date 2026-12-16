@@ -14,7 +14,9 @@ Printed per cohort: (c) the adopted list (entries, measure per entry) with reach
 position and Class I; (a) the list by boxes with the measure per site x product code and (b) the same list with the
 measure per entry, so that the counting effect (b - a) and the freed-slot effect (c - b) stand apart; the rule R1
 (most own recalls in 36 months) with one entry per pair and the same length; the list size curve of the constant
-design; where the list works. Log: `bench/entry_list.log`.
+design; where the list works. Log: `bench/entry_list.log`; one row per recall and kind (reachable, side, on which
+list) is stored as `bench/entry_list_events.parquet` (read by `95_knowable.py`), the MAUDE part of the adopted list
+of every month as `bench/entry_list_months.parquet`.
 Usage: .venv/bin/python -W ignore scripts/prediction/exploratory/94_entry_list.py [dev]     (dev: 2017 and 2018 only)"""
 import sys
 
@@ -80,6 +82,7 @@ def main():
     A = A[A.product_code.str.len() == 3][["res_event_number", *U_, "day_init"]].drop_duplicates()
     class1 = set(rec[rec.cls == "Class I"].res_event_number)
     dyn = pd.read_csv(OUT + "size_rule_k2017_2018_2019.csv")
+    months = []                                   # the MAUDE part of the adopted list, every month
     res, where = {}, []                           # res[list name, kind][year] = (ids, caught, class I, reach, history side)
 
     for year in COHORTS:
@@ -152,6 +155,7 @@ def main():
             # (c) the adopted list: entries, outside slots, measure per entry
             L, k, k_hist, got_out, J = build(sizes, "entry", True)
             main_ = caught(L, "entry")
+            months.append(L[[*BOX, "entry", "list_mi", "has_hist", "p"]].assign(cohort=year, kind=kind))
             got = main_ | got_out
             keep_result("c entries + outside", kind, got, reach_e)
             hist = reach_e[reach_e].index; nohist = reach_e[~reach_e].index
@@ -212,6 +216,16 @@ def main():
             print(f"      reachable no-history recalls {int(nh.sum())}: entries of S, MAUDE only {pct(v['entries, MAUDE only'][nh].mean())}, R1 {pct(v['R1 entries'][nh].mean())}, "
                   f"S - R1 {boot(v['entries, MAUDE only'][nh], v['R1 entries'][nh], rng)}")
             print(f"      Class I recalls {int(c1.sum())}: on the adopted list {pct(v['c entries + outside'][c1].mean())}, on (a) {pct(v['a boxes, per site'][c1].mean())}, R1 {pct(v['R1 entries'][c1].mean())}")
+
+    names = {"c entries + outside": "on_adopted", "entries, MAUDE only": "on_entries_maude", "R1 entries": "on_r1", "a boxes, per site": "on_boxes_site"}
+    ev_rows = []
+    for kind in KINDS:                               # one row per recall and kind: reachable per entry, side, on which list
+        for year in COHORTS:
+            ids, _, _, reach, hist = res["c entries + outside", kind][year]
+            ev_rows.append(pd.DataFrame({"cohort": year, "kind": kind, "res_event_number": ids, "reach": reach, "history": hist,
+                                         **{col: res[name, kind][year][1].astype(bool) for name, col in names.items()}}))
+    pd.concat(ev_rows).to_parquet(OUT + "entry_list_events.parquet", index=False)
+    pd.concat(months).to_parquet(OUT + "entry_list_months.parquet", index=False)
 
     print(f"\n== where the adopted dynamic list works ({' + '.join(map(str, COHORTS[:2]))}; recalls on the list, by the product codes a recall names)")
     flag = pd.concat(where[:2]).set_index("res_event_number")

@@ -2,7 +2,9 @@
 """Recall stream (spec S3, S6): every recall event initiated 2008+ with its public day, mapped onto
 (firm_key, product_code) boxes (pred_rules.map_recall_boxes): the FEI box (= dominant registration number) if one
 exists or the FEI site belongs to the box's company,
-else the single best calibrated firm-name match within the code. Pre-2013 events serve the history side."""
+else the single best calibrated firm-name match within the code. Pre-2013 events serve the history side.
+Writes recalls.parquet and recall_boxes_names.parquet. The table every later script reads, recall_boxes.parquet, adds the
+sites a recall's device identifiers name and is written by exploratory/idboxes.py (run it after this script)."""
 import io
 import json
 import sys
@@ -52,7 +54,7 @@ BN = pd.read_parquet(PRED / "box_names.parquet")
 matcher = IdfFirmMatcher(sorted(BN.mfr_n.unique()), mode="min", decay=NAME_DECAY_DEFAULT)
 SC = pd.read_parquet(PRED / "site_company.parquet")
 RB = map_recall_boxes(REC, BN, matcher, calibrated_cutoff("min"), site_company=dict(zip(SC.site_key, SC.company_key))).drop_duplicates(["res_event_number", "firm_key", "product_code"])
-RB.to_parquet(PRED / "recall_boxes.parquet", index=False)
+RB.to_parquet(PRED / "recall_boxes_names.parquet", index=False)      # exploratory/idboxes.py completes it to recall_boxes.parquet
 mapped = REC.res_event_number.isin(RB.res_event_number)
 print(f"events 2008+: {len(REC):,} (public source: {REC.public_source.value_counts().to_dict()})")
 print(f"mapped onto >= 1 box: {mapped.mean():.1%}; 2013+: {mapped[REC.day_init >= ymd_to_day('20130101')].mean():.1%}; "

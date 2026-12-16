@@ -23,15 +23,15 @@ Run from the repo root: `.venv/bin/python -W ignore scripts/prediction/explorato
 - Two side models (a recall public in the last 36 months / none), trained each January on labels known that day.
 - Both sides are re-ranked every month. Two lists are built from the same ranking and both are reported:
 - the dynamic list (main design): per side, k x the delay-corrected number of devices recalled in the last 12
-  months, as the mean of the last 6 list months (`89_size_rule.py`; k history 2.958, k no history 3.255 for the final
-  years; log sections 29 and 52 to 55);
+  months, as the mean of the last 6 list months (`89_size_rule.py`; k history 2.627, k no history 2.877 for the final
+  years; log sections 29, 52 to 55 and 84);
 - the constant list (comparison): 2,000 slots, split between the sides by the recalls each side model expects
   (`bench.py`, `88_list_report.py`). No dynamic format catches more than a constant list of the same length (log
   section 54); the dynamic length is there so the list can follow a shift of the recall volume.
 - Devices outside MAUDE get slots on either list (registered owner x product code pairs without a report, ranked by
   `86_outside_listing.py`; `91_mixed_list.py`; adopted 2026-12-09, log section 63). Every January the riskiest
   outside device replaces the listed device with the lowest probability as long as its own probability is higher:
-  about 220 to 320 devices. It adds +0.61 (constant) / +0.86 (dynamic) points of all recalls; the reason is reach
+  about 180 to 270 devices. It adds about +0.7 (constant) / +1.1 (dynamic) points of all recalls; the reason is reach
   beyond MAUDE.
 - Model S: LightGBM with 7 leaves, min_child_samples 300, 300 trees, mean of 3 seeds.
 - The list is shown in one order, by probability.
@@ -40,6 +40,7 @@ Run from the repo root: `.venv/bin/python -W ignore scripts/prediction/explorato
 
 | step | script | does | writes |
 |---|---|---|---|
+| recalls | idboxes.py | completes the recall-to-box table: adds the sites a recall's device identifiers name (same registered owner, a product code the recall names, at least 3 earlier reports matched through the linking tiers T1-T3) to the mapping by FEI and name of `../03_recall_stream.py`. Run after 02, 03 and `owners.py`, before `../05_replay_panel.py D all` and the feature scripts (log sections 81 to 84) | `recall_boxes.parquet`, `bench/identifier_boxes.parquet` |
 | features | 24_extra_fields.py | per report: MAUDE fields the counts do not use (outcomes, source, reporter, ...) | `extra_fields/` |
 | | 18_text_crossfit.py | precursor text score per report (TF-IDF + logistic regression on judge labels, cutoff 2017-01, cross-fitted by device) | `feat_cache/text.parquet` |
 | | 42_mfr_label_sample.py | 40,000 manufacturer narratives 2011-2016 as the label sample | `mfr_label_sample.parquet` |
@@ -58,6 +59,7 @@ Run from the repo root: `.venv/bin/python -W ignore scripts/prediction/explorato
 | | 90_list_checks.py | simple rules against S, calibration, where the list works (by device class, specialty, site size) | `bench/list_checks.log` |
 | | 91_mixed_list.py | the list with devices outside MAUDE in it (number set by the probabilities), constant and dynamic, against the MAUDE-only lists | `bench/mixed_list.log` |
 | | 94_entry_list.py | **the report of the adopted design**: the list per entry (owner x product code) with the outside slots, dynamic and constant; reachable share, sides, hit rates by list position, Class I, the rule R1, the count per box next to it, list size curve, where the list works | `bench/entry_list.log` |
+| | 95_knowable.py | how many recalls were knowable in advance: the confirmed warnings of the judge run (linking study) next to the adopted list, per recall of 2017 + 2018, by side, root cause and report volume | `bench/knowable.log`, `bench/knowable_events.parquet` |
 | | 92_owner_entries.py | the adopted list entry (2026-12-14): one entry per owner x product code, second copies of a listed device give their slot to the next device; against the list by boxes, with the rule R1 built the same way | `bench/owner_entries.log` |
 | | owners.py | owner of every box (registration number first, name last; listings of 2013 and 2026) and, per list year, which boxes are one list entry (same report registration number, or same owner and like names, both from before the list year) | `bench/box_owner.parquet`, `bench/box_entries_<year>.parquet`, `bench/box_entries_open_<year>.csv` |
 | | 93_owner_pairs_llm.py | a model (Claude Opus 5.5) judges pairs under one owner with unlike names: one company on the list date or bought later, with controls | `bench/owner_pairs_llm.csv` |
@@ -79,40 +81,39 @@ print(B.compare("my_variant", ref=S))          # development cohorts only; confi
 
 Write the bar into `docs/prediction-baselines-2026-10.md` before the run, and add one line to `EXPERIMENTS.md` after it.
 
-## Current numbers
+## Current numbers (2026-12-16, log section 84)
 
 Per entry (owner x product code, the headline), with the slots for devices outside MAUDE (`94_entry_list.py`):
 
 | | 2017 | 2018 | 2019 |
 |---|---|---|---|
-| dynamic list (main design): recalls of the year on the list | 57.2% | 54.5% | 50.4% |
-| of the reachable recalls (history / no history) | 76.0% (96.5 / 37.6) | 71.5% (93.6 / 25.7) | 64.2% (91.0 / 27.9) |
-| first 100 / 250 / 500 entries recalled within 12 months | 69 / 52 / 41% | 79 / 55 / 40% | 72 / 50 / 37% |
-| whole January list recalled within 12 months | 19.3% | 20.0% | 17.6% |
-| constant list of 2,000: recalls of the year on the list | 56.1% | 55.0% | 51.5% |
-| whole January list recalled within 12 months | 20.3% | 19.2% | 18.3% |
-| Class I recalls on the list (dynamic) | 66.7% (2017 + 2018) | | 63.8% |
+| dynamic list (main design): recalls of the year on the list | 57.8% | 55.9% | 51.1% |
+| of the reachable recalls (history / no history) | 76.5% (96.0 / 39.0) | 72.9% (93.9 / 28.8) | 65.0% (90.9 / 29.4) |
+| first 100 / 250 / 500 entries recalled within 12 months | 75 / 53 / 42% | 76 / 57 / 43% | 73 / 53 / 38% |
+| whole January list recalled within 12 months | 19.1% | 20.9% | 18.9% |
+| constant list of 2,000: recalls of the year on the list | 56.8% | 56.5% | 51.7% |
+| whole January list recalled within 12 months | 20.5% | 19.9% | 19.1% |
+| Class I recalls on the list (dynamic) | 70.5% (2017 + 2018) | | 65.5% |
 
-About half of the rise over the count per box is the definition of "caught" (+1.9 points), the other half the freed
-slots (+1.85 on 2017 + 2018, +2.38 in 2019, intervals above 0). S is ahead of the rule R1 with one entry per pair by
-+1.66 (dynamic) / +2.17 (constant) points on 2017 + 2018 and +4.24 / +3.31 in 2019, and catches 36.5% of the reachable
-no-history recalls against 20.0% (2019: 33.9% against 9.0%). The first 100 are lower per entry than per box because
-the list by boxes held second copies of the same device at its top.
+Against the list and count per site (dynamic, 2017 + 2018): +0.8 points are the definition of "caught", +3.2 the freed
+slots (interval above 0). S is ahead of the rule R1 with one entry per pair by +2.17 (dynamic) / +2.59 (constant) points
+on 2017 + 2018 and +4.24 / +4.13 in 2019, and catches 37.4% of the reachable no-history recalls against 18.5% (2019: 34.7%
+against 9.2%).
 
 Per box (site x product code, the second reading; model S, constant list of 2,000, MAUDE only, `88_list_report.py`):
 
 | | 2017 | 2018 | 2019 |
 |---|---|---|---|
-| recalls of the year on the list | 51.9% | 50.5% | 45.9% |
-| of the reachable recalls | 72.4% | 69.3% | 63.2% |
-| first 100 of the list recalled within 12 months | 79% | 87% | 70% |
-| first 500 | 44% | 43% | 39% |
-| whole list | 20% | 20% | 17% |
-| Class I recalls on the list | 64% (2017 + 2018) | | 64% |
+| recalls of the year on the list | 51.1% | 51.6% | 46.1% |
+| of the reachable recalls | 70.5% | 69.9% | 62.6% |
+| first 100 of the list recalled within 12 months | 83% | 84% | 71% |
+| first 500 | 45% | 45% | 41% |
+| whole list | 22% | 21% | 20% |
+| Class I recalls on the list | 67% (2017 + 2018) | | 67% |
 
-Dynamic list per box (`89_size_rule.py`): with k tuned on 2017, 2,000 / 1,775 / 1,758 devices on average and 51.6 / 48.4 /
-44.0% of all recalls; with the k of the final years (tuned on 2017-2019), 2,169 / 1,925 / 1,906 devices and 53.0 /
-49.7 / 45.1%. A constant list of the same average length catches the same (within 1 point).
+Dynamic list per box (`89_size_rule.py`): with k tuned on 2017, 2,000 / 1,735 / 1,729 devices on average and 50.7 / 49.4 /
+43.3% of all recalls; with the k of the final years (tuned on 2017-2019), 2,196 / 1,905 / 1,898 devices and 52.6 / 51.0 /
+45.2%. A constant list of the same average length catches the same (within 1 point).
 
 ## Known limits of the code (from the review of 2026-12-03)
 

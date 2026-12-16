@@ -9,7 +9,8 @@ the rule variants A / B and the old >= 3-report universe (`panel_D`) were droppe
 | pred_rules.py | | paths, day/month helpers, rule D (`version_texts`, `report_days`), `firm_key_table`, `attach_name_keys`, `public_day`, `box_rows`, `precursor_labels`, test-year guard |
 | 01_report_stream.py | reports/, texts/, reports_log.json | one row per report + dated text entries (rule D) |
 | 02_firm_keys.py | firm_keys.parquet, box_names.parquet, site_company.parquet | names anchored on majority registration number (site key), unanchored names attached to the best anchored key within the product code (calibrated `rules.IdfFirmMatcher`), sites grouped into companies (`company_keys`, 2026-10-18) |
-| 03_recall_stream.py | recalls.parquet, recall_boxes.parquet | events 2008+, public day, mapped onto boxes (FEI or calibrated name match) |
+| 03_recall_stream.py | recalls.parquet, recall_boxes_names.parquet | events 2008+, public day, mapped onto boxes (FEI or calibrated name match) |
+| exploratory/idboxes.py | recall_boxes.parquet | the table every later script reads: the mapping of 03 plus the sites a recall's device identifiers name (after `exploratory/owners.py`, before 05) |
 | 04_box_months.py | box_dev_D, box_prob_D | monthly counts per box under rule D (the bounds A / B can still be built; not used) |
 | replay.py, 05_replay_panel.py | panel_{mode}.parquet | features visible at month T, next initiation after T (2013-07 .. 2020-12) |
 | pred_eval.py, 06_baselines.py | eval/baselines_*.csv | k alarms per month (plain / 12-month cooldown / one per device box), precision, coverage, lead-weighted score |
