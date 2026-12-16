@@ -16,7 +16,7 @@ All experiments below ran before the universe fix of 2026-12-03 (log section 50:
 report). They are differences between two models on the same rows and were not rerun; the current numbers of the
 adopted list are in `README.md`.
 
-**Adopted:** two side models (recall in the last 36 months / none); the dynamic list as the main design (length from
+**Adopted:** one list entry per owner x product code (2026-12-14, log section 78); two side models (recall in the last 36 months / none); the dynamic list as the main design (length from
 the recall volume, `89_size_rule.py`) with the constant list of 2,000 alongside (slots split by each side's expected recalls); slots of either list for the riskiest devices outside MAUDE, their number set every January by the probabilities (`91_mixed_list.py`, adopted 2026-12-09, log section 63);
 monthly re-ranking; clearances as the one external source with a lift; the simpler trees S; the list shown in
 probability order. **Everything else below did not hold.**
@@ -140,7 +140,8 @@ reader), 82 (loop rounds), 83 (device text, stopped), 84 (owner links), 85 (outs
 | (stopped) | word model trained directly on the device label | stopped before a result (text was tested in four forms before) | 45 |
 | (route A) | second list for devices outside MAUDE from earlier recalls and clearances | 500 devices: 12 / 15 unreachable recalls, hit rate 2-3%; ceiling 16-24% of them | 48 |
 
-Looks at the sealed cohort 2019: five (after-recall features, S, two stacks, the description of the probability order).
+Looks at the sealed cohort 2019: twelve up to 2026-12-16 (log section 84); the first five were the after-recall features, S,
+two stacks and the description of the probability order.
 
 ## 4. Not model experiments, results that stand
 
@@ -157,5 +158,5 @@ Looks at the sealed cohort 2019: five (after-recall features, S, two stacks, the
 | serious recalls | 64 / 64% of all Class I recalls on the list of 2,000 at initiation | 49, 50 |
 | site keys | the "company keys" are site keys (9,864 keys, 10,060 sites); kept as the unit, stated as a limitation (author, 2026-12-03) | 46 |
 | where the list works (2017 + 2018) | on the list: 73.8% of recalls of life-sustaining devices, 64.1% of Class I recalls, 63.4% implants, 71 to 75% cardiovascular and radiology; 31.6% device class I, about 40% surgery and anesthesiology, 30.6% for sites with at most 10 reports a year; listed devices recalled at 15 to 30% in every group | 58 |
-| how many recalls were knowable in advance: the judge run next to the adopted list, recalls of 2017 + 2018 (`95_knowable.py`) | of the 531 reachable no-history recalls 39.9% had a confirmed warning (both judges) visible on the list date and 50.3% a confirmed or possible one, three quarters at least 6 months earlier; the list holds 39.2% of the warned and 27.6% of the not warned: a warning hardly decides; 129 warned and missed recalls = 6.0% of all recalls, the most any better reading of reports could add; design faults are warned most (51.3%) and caught least (25.9%); with no report in 12 months 1.7% are on the list; history side 48.2% warned, not reachable 8.7% | 80 |
+| how many recalls were knowable in advance: the judge run next to the adopted list, recalls of 2017 + 2018 (`95_knowable.py`) | of the 529 reachable no-history recalls 40.1% had a confirmed warning (both judges) visible on the list date and 50.1% a confirmed or possible one, three quarters at least 6 months earlier; the list holds 44.8% of the warned and 27.4% of the not warned; 117 warned and missed recalls = 5.4% of all recalls, the most any better reading of reports could add; design faults are warned most (51.6%) and caught about as often as production faults (32.5 against 33.6%); with no report in 12 months 0.9% are on the list; history side 48.5% warned, not reachable 7.0% | 80, 84 |
 | keys built from all years, measured on the list of 2017 | with keys as of 2017, 15.9% of the listed devices are grouped differently by more than 10% of their reports (4.0% through later recalls alone); the list performs the same on unchanged boxes (72.2% vs 72.4% of reachable, hit rate 19.7 vs 20.4%); open with author how to treat it in the final years | 59 |

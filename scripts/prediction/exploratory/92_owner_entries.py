@@ -1,5 +1,6 @@
 """One entry per owner x product code on the list (baselines section 68, variant 152; adopted as the list entry and
-the headline on 2026-12-14, section 78). In the output "adopted" names the list by boxes, the design before that.
+the headline on 2026-12-14, section 78). In the output "by boxes" names the list per site x product
+code, the design before that.
 
 The list by boxes ranks site x product code. About 135 of 2,000 slots go to a further site of an owner that is
 already listed with the same product code. Here the same scores of S are used, but a box is skipped when its owner x
@@ -38,7 +39,7 @@ for yr in YRS:
     sizes = {"constant": {m: slot_split(jan, 2000) for m in range(T0, T0 + 12)}, "dynamic": {m: (int(d.history[m]), int(d.no_history[m])) for m in range(T0, T0 + 12)}}
     yU = set(map(tuple, ev[PU].values))                       # owner x code recalled in the year
     for kind in ("dynamic", "constant"):
-        lists = {k: [] for k in ("S adopted", "S one entry", "R1 adopted", "R1 one entry")}
+        lists = {k: [] for k in ("S by boxes", "S one entry", "R1 by boxes", "R1 one entry")}
         for m, G in X.groupby("list_mi"):
             h, n = sizes[kind][m]
             Gs = G.sort_values("p", ascending=False)
@@ -53,8 +54,8 @@ for yr in YRS:
                         continue
                     seen.add(u); keep.append(i); c += 1
             Gr = G.sort_values(["hist36", "months_since_recall", "vol12"], ascending=[False, True, False])
-            lists["S adopted"].append(a); lists["S one entry"].append(G.loc[keep])
-            lists["R1 adopted"].append(Gr.head(h + n)); lists["R1 one entry"].append(Gr.drop_duplicates(PU).head(h + n))
+            lists["S by boxes"].append(a); lists["S one entry"].append(G.loc[keep])
+            lists["R1 by boxes"].append(Gr.head(h + n)); lists["R1 one entry"].append(Gr.drop_duplicates(PU).head(h + n))
         for nm, parts in lists.items():
             Lm = pd.concat(parts)[[*PU, "list_mi"]].drop_duplicates()
             caught = set(ev.merge(Lm, left_on=[*PU, "init_mi"], right_on=[*PU, "list_mi"]).res_event_number)
@@ -68,9 +69,9 @@ for grp in ((2017, 2018), (2019,)):
         continue
     for kind in ("dynamic", "constant"):
         for mdl in ("S", "R1"):
-            a = np.concatenate([res[kind, mdl + " one entry"][y] for y in grp]); b = np.concatenate([res[kind, mdl + " adopted"][y] for y in grp])
+            a = np.concatenate([res[kind, mdl + " one entry"][y] for y in grp]); b = np.concatenate([res[kind, mdl + " by boxes"][y] for y in grp])
             w = rng.poisson(1, (4000, len(a))); lo, hi = np.percentile((w @ a - w @ b) / w.sum(1), [5, 95])
-            print(f"POOLED {grp} {kind} {mdl}: one entry - adopted {100*(a.mean()-b.mean()):+.2f} points of all recalls ({100*lo:+.2f} .. {100*hi:+.2f})")
+            print(f"POOLED {grp} {kind} {mdl}: one entry - by boxes {100*(a.mean()-b.mean()):+.2f} points of all recalls ({100*lo:+.2f} .. {100*hi:+.2f})")
         a = np.concatenate([res[kind, "S one entry"][y] for y in grp]); b = np.concatenate([res[kind, "R1 one entry"][y] for y in grp])
         w = rng.poisson(1, (4000, len(a))); lo, hi = np.percentile((w @ a - w @ b) / w.sum(1), [5, 95])
         print(f"POOLED {grp} {kind}: S - R1, both one entry {100*(a.mean()-b.mean()):+.2f} ({100*lo:+.2f} .. {100*hi:+.2f})")

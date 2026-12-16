@@ -53,7 +53,7 @@ Run from the repo root: `.venv/bin/python -W ignore scripts/prediction/explorato
 | | 52_feat_cache.py | families `extra`, `insp`, `mfr`, `text`, `code`, `company`, `long` | `feat_cache/<family>.parquet` |
 | loader | wl_features.py | one table of device-months with all families; the time convention; `known_label` | module |
 | list | bench.py | fits the side models, stores monthly scores, compares a variant with a reference (paired bootstrap) | `bench/scores_<name>.parquet` |
-| report | 88_list_report.py | every reported number of the adopted list; `ceiling` adds the same-year upper bound | `bench/list_report.log` |
+| report | 88_list_report.py | the constant list counted per box (site x product code), the second reading; the headline is `94_entry_list.py`; `ceiling` adds the same-year upper bound | `bench/list_report.log` |
 | analyses | reglist.py | FDA registration and listing: owner of a site, device types an owner lists | `bench/reglist_*.parquet`, `bench/key_owner.parquet` |
 | | 89_size_rule.py | the length of the list from the recall volume; dynamic list against the constant 2,000 | `bench/size_rule.log`, `bench/size_rule_k*.csv` |
 | | 90_list_checks.py | simple rules against S, calibration, where the list works (by device class, specialty, site size) | `bench/list_checks.log` |

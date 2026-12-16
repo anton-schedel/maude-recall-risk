@@ -328,8 +328,7 @@ back regularly: `rsync -av <user>@<chair-server>:thesis/data/linking/candidates/
 
 ### Final results core_t1t3 (2026-10-22)
 
-**Done** 2026-10-22 07:26 UTC (Gemma 4,339,855 / 4,340,019 prompts; Qwen 4,339,941). Previous local copy in
-`data/linking/candidates/_snapshot_2026-10-21/`. Coverage summary (14, twin expansion, 4,747,328 pairs judged by both):
+**Done** 2026-10-22 07:26 UTC (Gemma 4,339,855 / 4,340,019 prompts; Qwen 4,339,941). Coverage summary (17, twin expansion, 4,747,328 pairs judged by both):
 recalls warned strict 48.6% of 8,600 (Class I 75.2%, II 46.6%, III 16.6%), lenient 56.8%; conservative variant (last
 report version before initiation) 42.7%; confirmed pairs 5.4% (T1 / T2 / T3 8.7 / 6.2 / 3.8%); lead median 9.5 months
 (p75 18.7); earliest warning per recall median 14.1 months, >= 6 m 67.8%, >= 12 m 54.5%; reports with a confirmed
@@ -369,7 +368,7 @@ reading, not ground truth: the human gold labels decide which reader is right.
   earliest confirmed warning, 2 = Class I recalls, 3 = rest). Batch q1 (8,900 pairs, $62.31): all 3,944 priority-1 pairs,
   Opus same 147 (3.7%); 4,956 Class I pairs, Opus same 474 (9.6%). The rest runs through the `claude` CLI on the author's
   subscription from the end of the queue (`opus_t1t3_cli.jsonl`, started 2026-11-22; about 39 pairs a minute).
-  State 2026-12-03: 30,216 answers (1,892 Opus same, 6.3%), about 58,700 pairs left; paused, restarted only when the
+  State 2026-12-13: 51,451 answers, about 37,500 pairs left; paused, restarted only when the
   subscription allowance allows. One block: `.venv/bin/python scripts/linking/16_opus_adjudicate.py cli 5000 4` (5,000
   pairs, 4 workers, resumable; the last output line reports asked / failures). Stop: end the `16_opus_adjudicate.py cli`
   process and check that no `claude -p` process is left.
@@ -377,7 +376,7 @@ reading, not ground truth: the human gold labels decide which reader is right.
   811 Opus same): recalls with a warning 4,177 -> 4,237 (49.3%); earliest warning per recall, median 14.1 -> 14.3 months
   (117 recalls move earlier, median 1.5 months); >= 6 months 67.8 -> 67.9%, >= 12 months 54.5 -> 54.6%. These no longer
   change with the remaining pairs; only pair and report counts do (258,183 -> 259,026 pairs so far).
-- Not run: core_t4 (not finished), G2 (50 pairs). API spent so far $132.61.
+- Not run: core_t4 (its judge run finished on 2026-12-12, see below). API spent so far $132.61.
 
 **core_t4** started 2026-10-22 19:58 UTC (tmux `judge_t4`), paused 2026-10-25 for GPU work and restarted the same day
 15:52 UTC; about 7,900 pairs/h, ETA early December.
