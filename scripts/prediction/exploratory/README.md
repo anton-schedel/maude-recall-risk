@@ -17,8 +17,8 @@ Run from the repo root: `.venv/bin/python -W ignore scripts/prediction/explorato
 
 - Model unit: device box = company key x product code (a manufacturing site x product code), one row per month.
 - List entry: owner x product code (adopted 2026-12-14, log section 78). Boxes that are the same device of the same
-  owner are one entry (`owners.py`: same registration number on the reports, or same owner and like names, both
-  from before the list year; judged and researched pairs for the rest). A box is skipped when its entry is already
+  owner are one entry (`owners.py`: same registration number on the reports, same owner and like names, or same owner in
+  FDA's registry of 2013 and today; judged and researched pairs for the rest; nothing joins what is proven apart). A box is skipped when its entry is already
   on the list, and a recall is caught when a box of its entry is listed. The count per box is reported next to it.
 - Two side models (a recall public in the last 36 months / none), trained each January on labels known that day.
 - Both sides are re-ranked every month. Two lists are built from the same ranking and both are reported:
@@ -61,8 +61,8 @@ Run from the repo root: `.venv/bin/python -W ignore scripts/prediction/explorato
 | | 94_entry_list.py | **the report of the adopted design**: the list per entry (owner x product code) with the outside slots, dynamic and constant; reachable share, sides, hit rates by list position, Class I, the rule R1, the count per box next to it, list size curve, where the list works | `bench/entry_list.log` |
 | | 95_knowable.py | how many recalls were knowable in advance: the confirmed warnings of the judge run (linking study) next to the adopted list, per recall of 2017 + 2018, by side, root cause and report volume | `bench/knowable.log`, `bench/knowable_events.parquet` |
 | | 92_owner_entries.py | the adopted list entry (2026-12-14): one entry per owner x product code, second copies of a listed device give their slot to the next device; against the list by boxes, with the rule R1 built the same way | `bench/owner_entries.log` |
-| | owners.py | owner of every box (registration number first, name last; listings of 2013 and 2026) and, per list year, which boxes are one list entry (same report registration number, or same owner and like names, both from before the list year) | `bench/box_owner.parquet`, `bench/box_entries_<year>.parquet`, `bench/box_entries_open_<year>.csv` |
-| | 93_owner_pairs_llm.py | a model (Claude Opus 5.5) judges pairs under one owner with unlike names: one company on the list date or bought later, with controls | `bench/owner_pairs_llm.csv` |
+| | owners.py | owner of every box (registration number first, name last; listings of 2013 and 2026) and, per list year, which boxes are one list entry (same report registration number; same owner and like names; same owner in 2013 and today, or the site closed since; researched take-overs and sales with their year; a proven separation blocks every other evidence; log section 85) | `bench/box_owner.parquet`, `bench/box_first_report.parquet`, `bench/box_entries_<year>.parquet`, `bench/box_entries_open_<year>.csv` |
+| | 93_owner_pairs_llm.py | a model (Claude Opus 5.5) judges pairs under one owner with unlike names: one company on the list date or bought later, with controls; the web research on them is the hand-kept table `bench/owner_pairs_research.csv` (source per row) | `bench/owner_pairs_llm.csv` |
 | | 86_outside_listing.py | second list over registered devices outside MAUDE (owner and unit recall record, clearances, owner's MAUDE record) | `bench/outside_listing_<year>.parquet` |
 | | 87_slivinskis_replica.py | the case-control design of Slivinskis et al. with plain MAUDE counts | printed |
 
@@ -81,24 +81,24 @@ print(B.compare("my_variant", ref=S))          # development cohorts only; confi
 
 Write the bar into `docs/prediction-baselines-2026-10.md` before the run, and add one line to `EXPERIMENTS.md` after it.
 
-## Current numbers (2026-12-16, log section 84)
+## Current numbers (2026-12-17, log section 85)
 
 Per entry (owner x product code, the headline), with the slots for devices outside MAUDE (`94_entry_list.py`):
 
 | | 2017 | 2018 | 2019 |
 |---|---|---|---|
-| dynamic list (main design): recalls of the year on the list | 57.8% | 55.9% | 51.1% |
-| of the reachable recalls (history / no history) | 76.5% (96.0 / 39.0) | 72.9% (93.9 / 28.8) | 65.0% (90.9 / 29.4) |
-| first 100 / 250 / 500 entries recalled within 12 months | 75 / 53 / 42% | 76 / 57 / 43% | 73 / 53 / 38% |
-| whole January list recalled within 12 months | 19.1% | 20.9% | 18.9% |
-| constant list of 2,000: recalls of the year on the list | 56.8% | 56.5% | 51.7% |
-| whole January list recalled within 12 months | 20.5% | 19.9% | 19.1% |
+| dynamic list (main design): recalls of the year on the list | 58.7% | 56.4% | 51.5% |
+| of the reachable recalls (history / no history) | 76.9% (96.8 / 38.7) | 72.7% (94.3 / 28.1) | 65.3% (91.1 / 29.9) |
+| first 100 / 250 / 500 entries recalled within 12 months | 74 / 52 / 41% | 76 / 56 / 43% | 72 / 53 / 38% |
+| whole January list recalled within 12 months | 19.2% | 21.0% | 18.6% |
+| constant list of 2,000: recalls of the year on the list | 57.4% | 56.9% | 52.3% |
+| whole January list recalled within 12 months | 20.2% | 19.9% | 18.9% |
 | Class I recalls on the list (dynamic) | 70.5% (2017 + 2018) | | 65.5% |
 
-Against the list and count per site (dynamic, 2017 + 2018): +0.8 points are the definition of "caught", +3.2 the freed
-slots (interval above 0). S is ahead of the rule R1 with one entry per pair by +2.17 (dynamic) / +2.59 (constant) points
-on 2017 + 2018 and +4.24 / +4.13 in 2019, and catches 37.4% of the reachable no-history recalls against 18.5% (2019: 34.7%
-against 9.2%).
+Against the list and count per site (dynamic, 2017 + 2018): +1.3 points are the definition of "caught", +3.5 the freed
+slots (interval above 0). S is ahead of the rule R1 with one entry per pair by +2.08 (dynamic) / +2.31 (constant) points
+on 2017 + 2018 and +4.75 / +4.44 in 2019, and catches 37.1% of the reachable no-history recalls against 19.9% (2019: 36.5%
+against 9.9%).
 
 Per box (site x product code, the second reading; model S, constant list of 2,000, MAUDE only, `88_list_report.py`):
 

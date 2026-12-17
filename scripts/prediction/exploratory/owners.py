@@ -20,18 +20,24 @@ that are still registered belong to one owner today. Limit: ownership is that of
 Everything used is on the reports or in the listings; no recall is used.
 Output: data/prediction/exploratory/bench/box_owner.parquet (firm_key, product_code, owner, via, owner13, reg).
 
-Which boxes are ONE list entry is decided by `entries()`, not by the owner alone (section 75). Today's owner projects
-later take-overs back (Wright Medical and Stryker, merged in 2020, would be one entry in 2017). So two boxes of a
-product code are one entry only with evidence that was there on every list date:
-  - the same most frequent registration number on their reports received before the list year, or
-  - the same owner (today's listing or the listing of February 2013) AND a manufacturer-report name of one box
-    resembles one of the other (score >= 0.5), both names used before the list year: two signals that agree.
-Boxes under one owner whose names do not resemble each other stay separate entries: they are either a firm bought
-later (not one firm on the list date) or one firm under two unlike names, and the data cannot tell which. They are
-written to bench/box_entries_open_<year>.csv. `93_owner_pairs_llm.py` lets a model judge those that can meet on a
-list, and web research checked the unsure ones and every take-over year (bench/owner_pairs_research.csv, with a
-source per pair). A pair is joined as "model judgment" when the research verified it, or the model was sure and the
-research did not contradict it; for a take-over only from the first full year after the deal closed.
+Which boxes are ONE list entry is decided by `entries()`, not by the owner alone (sections 75, 77, 85). Today's owner
+projects later take-overs back (Wright Medical and Stryker, merged in 2020, would be one entry in 2017). Two boxes of a product
+code are one entry on one of these grounds, the first that applies:
+  report number          the same most frequent registration number on their reports received before the list year; for a box
+                         that starts during the list year, the number on its first report (it is on no list before that)
+  owner + names          the same owner (today's listing or that of February 2013) AND a name of one box resembles one of
+                         the other (score >= 0.5), names used before the list year or on the first report
+  model judgment         `93_owner_pairs_llm.py` and web research found one firm, or a take-over whose first full year is not after
+                         the list year (bench/owner_pairs_research.csv, a source per row; used when the research verified it, or
+                         the model was sure and the research did not contradict it)
+  site number            a box without a numbered report has the registration number its key is
+  owner 2013 and today   both numbers had one owner in February 2013 and have one owner today
+  owner 2013, closed     both had one owner in 2013, one site is no longer registered, and no research found that it left
+Except for the same report number, no ground joins two boxes the research found apart for the list year, also not
+through a third box: proven different firms, a take-over after the list date, a sale before it (`same_group_until` = last list
+year together; "S:<number>" = one plant sold to another firm, valid only for boxes whose reports carry that number). An
+unproven "different" counts only where the registry of 2013 does not name one owner for both.
+Boxes under one owner that no ground joins are written to bench/box_entries_open_<year>.csv.
 Usage: .venv/bin/python -W ignore scripts/prediction/exploratory/owners.py   (rebuilds and prints the shares)"""
 import os
 import sys
@@ -159,31 +165,103 @@ def number_counts():
     return C
 
 
+def first_reports():
+    """firm_key, product_code, num, mfr_n, year: the first manufacturer report of a box that carries a registration
+    number, and the year it was received. A box has no row on any list before its first report, so what this report
+    says is known on every list the box can be on."""
+    path = reglist.OUT + "box_first_report.parquet"
+    if os.path.exists(path):
+        return pd.read_parquet(path)
+    import glob
+    from pred_rules import mi_to_day
+    fk = pd.read_parquet(PRED / "firm_keys.parquet")[["mfr_n", "firm_key"]].drop_duplicates("mfr_n")
+    parts = []
+    for f in sorted(glob.glob(str(PRED / "reports" / "*.parquet"))):
+        R = pd.read_parquet(f, columns=["mdr_report_key", "product_code", "reg_no", "mfr_n", "source", "day_received"])
+        R = R[(R.source == "Manufacturer report") & (R.product_code != "")]
+        R["num"] = R.reg_no.map(strip)
+        R = R[R.num != ""].merge(fk, on="mfr_n").sort_values(["day_received", "mdr_report_key"])
+        parts.append(R.drop_duplicates(BOX)[[*BOX, "num", "mfr_n", "day_received"]])
+    F = pd.concat(parts).sort_values("day_received", kind="stable").drop_duplicates(BOX)
+    cuts = {y: mi_to_day(y * 12) for y in range(2010, 2028)}
+    F["year"] = pd.cut(F.day_received, [-1] + [cuts[y] for y in sorted(cuts)], labels=[y - 1 for y in sorted(cuts)], right=False).astype(float)
+    F[[*BOX, "num", "mfr_n", "year"]].to_parquet(path, index=False)
+    return F[[*BOX, "num", "mfr_n", "year"]]
+
+
 def entries(year):
     """firm_key, product_code -> entry for the lists of `year` (boxes with the same entry are one list entry) and why
     (`evidence`). The registration number of a box is the most frequent one on its manufacturer reports received
-    before 1 January of `year`."""
+    before 1 January of `year`; for a box whose first report arrives during `year`, the number on that first report."""
     T = box_owner().drop(columns="reg")
     C = number_counts()
     dom = (C[C.year < year].groupby([*BOX, "num"]).n.sum().reset_index().sort_values("n", ascending=False)
            .drop_duplicates(BOX).rename(columns={"num": "reg"})[[*BOX, "reg"]])
-    T = T.merge(dom, on=BOX, how="left")
+    F = first_reports()
+    F = F[F.year == year].merge(dom[BOX], on=BOX, how="left", indicator=True)
+    F = F[F._merge == "left_only"]                                    # boxes that start during the list year
+    T = T.merge(pd.concat([dom, F.rename(columns={"num": "reg"})[[*BOX, "reg"]]]), on=BOX, how="left")
+    lookups()
+    n13, n26 = lookups.y2013[0], {k: str(v) for k, v in reglist.owner_lookups()[0].items()}
     bn = pd.read_parquet(reglist.OUT + "box_name_years.parquet")       # written by number_counts()
     bn["n"] = bn.mfr_n.map(norm_firm)
-    seen = bn[(bn.n != "") & (bn.first_year < year)]                  # only names used on the box before the list year
+    seen = bn[(bn.n != "") & (bn.first_year < year)][[*BOX, "n"]]      # only names used on the box before the list year
+    seen = pd.concat([seen, F.assign(n=F.mfr_n.map(norm_firm))[[*BOX, "n"]]])
+    seen = seen[seen.n != ""]
     names = seen.groupby(BOX).n.agg(lambda s: sorted(set(s))[:8]).to_dict()
     M = IdfFirmMatcher(sorted(set(bn.n) - {""}), mode="max", decay=NAME_DECAY_DEFAULT)
     entry, why, open_ = {}, {}, []
-    judged = {}
+    judged, apart, left = {}, {}, set()
+    main_owner = {}                                                   # owner of 2013 -> the owner most of its sites have today
+    for v, o in n13.items():
+        if v in n26:
+            main_owner.setdefault(o, []).append(n26[v])
+    main_owner = {o: max(sorted(set(x)), key=x.count) for o, x in main_owner.items()}
     if os.path.exists(RESEARCH):       # 93_owner_pairs_llm.py + web research (section 77): verdicts on open pairs
         V = pd.read_csv(RESEARCH)
+        V = V[~(V.a.str.startswith("S:") & (V.same_group_since_research > year))].reset_index(drop=True)     # plant not sold yet
         has = V.relation_research.notna()
         rel = V.relation_research.where(has, V.relation_model)
         since = V.same_group_since_research.where(has, V.same_group_since_model)
+        until = V.same_group_until if "same_group_until" in V else pd.Series(float("nan"), index=V.index)   # last list year before a sale
         sure = (V.certainty == "verified") | ((V.certainty == "likely") & (V.confidence == "high")) | (~has & (V.confidence == "high"))
-        V = V[sure & ((rel == "same_company") | ((rel == "same_group_after_takeover") & (since <= year)))]
+        # found apart: a later take-over, a sale before the list year, a proven "different companies"; an unproven "different"
+        # only where FDA's 2013 registry does not name one owner for both sites (the registry was right in every such case)
+        o2013 = lambda k: n13.get(strip(k[2:])) if k.startswith("F:") else None
+        one13 = pd.Series([bool(o2013(a)) and o2013(a) == o2013(b) for a, b in zip(V.a, V.b)], index=V.index)
+        proven = V.certainty == "verified"
+        usable = proven | (V.certainty == "likely") | (~has & (V.confidence == "high"))
+        sep = (usable & (rel == "same_group_after_takeover") & (since > year)) | (usable & (until < year)) | (
+            (rel == "different_companies") & (proven | (usable & ~one13)))
+        for a, b in V.loc[sep, ["a", "b"]].values:
+            apart.setdefault(a, set()).add(b)
+            apart.setdefault(b, set()).add(a)
+        # sites the research found outside the group of their owner of 2013 (sold or spun off): no rule joins them by that owner
+        in_group = lambda k: strip(k[2:]) in n26 and str(n26[strip(k[2:])]) == main_owner.get(o2013(k))
+        left = {k for a, b in V.loc[sep & one13, ["a", "b"]].values for k, other in ((a, b), (b, a)) if in_group(other) and not in_group(k)}
+        V = V[sure & ((rel == "same_company") | ((rel == "same_group_after_takeover") & (since <= year))) & ~(until < year)]
         judged = {tuple(sorted((a, b))) for a, b in zip(V.a, V.b)}
+    # number -> the name under which the research judged it; "S:<number>" is a verdict on one plant (sold to another firm) and
+    # holds only for boxes whose reports carry that number, "F:<number>" one on the firm behind a key
+    ruled = sorted({*apart, *(k for pair in judged for k in pair)})
+    site_key = {strip(k[2:]): k for p in ("F:", "S:") for k in ruled if k.startswith(p)}
     for code, g in T.groupby("product_code"):
+        # the number on the reports; without one, the registration number the key itself is
+        num = {k: r if isinstance(r, str) and r else (strip(k[2:]) if k.startswith("F:") else "") for k, r in zip(g.firm_key, g.reg)}
+
+        def owned(a, b):
+            """the same number (one of them from the key), or both numbers had the same owner in February 2013 and have the
+            same owner today, or one of the two sites is no longer registered today and no research found that it left the
+            group -> the evidence, else "" """
+            x, y = num[a], num[b]
+            if x and x == y:
+                return "site number"
+            if not n13.get(x) or n13.get(x) != n13.get(y):
+                return ""
+            if x in n26 and y in n26:
+                return "owner 2013 and today" if n26[x] == n26[y] else ""
+            return "" if a in left or b in left else "owner 2013, site closed since"
+
         keys = list(g.firm_key)
         parent = {k: k for k in keys}
 
@@ -193,11 +271,39 @@ def entries(year):
                 k = parent[k]
             return k
 
+        members = {k: [k] for k in keys}
+        reported = dict(zip(g.firm_key, g.reg))
+
+        def sites(k):
+            """the keys whose research verdicts hold for the box: the site whose number its reports carry; without a verdict
+            on that site the box's own key, unless the number belongs to another owner (then the typed name is wrong)"""
+            v, own = num[k], strip(k[2:]) if k.startswith("F:") else ""
+            if v in site_key and (v != own or site_key[v].startswith("S:")) and isinstance(reported.get(k), str):
+                return {site_key[v]}
+            listed = v in n13 or v in n26
+            return {k} if not listed or v == own or (n13.get(v) and n13.get(v) == n13.get(own)) else set()
+
+        def named(k):
+            """the keys whose "one firm" verdicts may join the box: its own key too, unless its plant was sold to another firm"""
+            s = sites(k)
+            return s if any(x.startswith("S:") for x in s) else s | {k}
+
+        def join(a, b, reason, hard=False):
+            """put the entries of a and b together, unless that would join two boxes the research found apart"""
+            ra, rb = find(a), find(b)
+            if ra == rb:
+                return True
+            if not hard and any(y in apart.get(x, ()) for m in members[ra] for x in sites(m) for n in members[rb] for y in sites(n)):
+                return False
+            parent[rb] = ra
+            members[ra] += members.pop(rb)
+            why[(b, code)] = reason
+            return True
+
         for v, h in g[g.reg.notna() & (g.reg != "")].groupby("reg"):
             ks = list(h.firm_key)
             for k in ks[1:]:
-                if find(k) != find(ks[0]):
-                    parent[find(k)] = find(ks[0]); why[(k, code)] = "report number"
+                join(ks[0], k, "report number", hard=True)
         for col, label in (("owner", "owner today + names"), ("owner13", "owner 2013 + names")):
             for v, h in g[g[col].notna() & ~g[col].astype(str).str.startswith("self:")].groupby(col):
                 ks = list(h.firm_key)
@@ -206,10 +312,12 @@ def entries(year):
                         if find(a) == find(b):
                             continue
                         if max([M.score_names(x, y) for x in names.get((a, code), []) for y in names.get((b, code), [])] or [0]) >= NAME_EVIDENCE:
-                            parent[find(b)] = find(a); why[(b, code)] = label
-                        elif tuple(sorted((a, b))) in judged:
-                            parent[find(b)] = find(a); why[(b, code)] = "model judgment"
+                            reason = label
+                        elif any(x == y or tuple(sorted((x, y))) in judged for x in named(a) for y in named(b)):
+                            reason = "model judgment"
                         else:
+                            reason = owned(a, b)
+                        if not reason or not join(a, b, reason):
                             open_.append((code, a, b, label.split(" +")[0]))
         for k in keys:
             entry[(k, code)] = code + ":" + find(k)
