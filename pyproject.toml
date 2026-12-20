@@ -25,8 +25,35 @@ dependencies = [
 
 [dependency-groups]
 # pypdf: reading source PDFs by hand, not used by the pipeline
-dev = ["pytest", "pypdf[crypto]"]
+dev = [
+    "pytest",
+    "pypdf[crypto]",
+    "ruff>=0.17.8",
+    "pyright>=1.1.414",
+    "pandas-stubs>=3.1.2.261202",
+]
 
 [tool.uv]
 # A collection of scripts, not an installable package.
 package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+# the folders that scripts put on the import path (`sys.path.insert` at the top of a script)
+src = ["scripts/prediction", "scripts/prediction/exploratory", "scripts/linking"]
+
+[tool.ruff.lint]
+# E, W, F: style and errors; I: import order; B, SIM: likely bugs and needless complexity; UP: current syntax;
+# ANN: every function states its types; D1: every module, class and public function has a docstring
+select = ["E", "W", "F", "I", "B", "SIM", "UP", "ANN", "D1"]
+# B905: zip() without strict=; the pipeline zips columns of one table, which always have the same length
+ignore = ["B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN", "D1"]
+
+[tool.pyright]
+# same folders as above, so that the editor and `pyright` find the shared modules
+extraPaths = ["scripts/prediction", "scripts/prediction/exploratory", "scripts/linking"]
+pythonVersion = "3.12"

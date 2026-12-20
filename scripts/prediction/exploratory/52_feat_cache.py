@@ -15,221 +15,327 @@ alone; every feature is visible before month T (time convention: `wl_features.py
             months since the device's first report
 The families `clear` (57) and `rhist` (58) have their own scripts. Removed 2026-11-09: `contag` and `emerg` (future
 information in their inputs, baselines section 35).
+
 Writes data/prediction/exploratory/feat_cache/<family>.parquet.
+
 Usage: .venv/bin/python scripts/prediction/exploratory/52_feat_cache.py [family ...]   (default: all)"""
-import glob
+
 import json
 import sys
 import zipfile
+from collections.abc import Callable
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-ROOT = str(__import__("pathlib").Path(__file__).resolve().parents[3])
-sys.path.insert(0, ROOT + "/scripts/prediction")
-from pred_rules import PRED, VAL_END_MI, day_to_mi, mi_to_day  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pred_rules import (  # noqa: E402
+    EXTERNAL_DIR,
+    FEAT_CACHE_DIR,
+    PRED,
+    SITE_KEY_PREFIX,
+    VAL_END_MI,
+    MonthIndex,
+    day_to_mi,
+    mi_to_day,
+)
 
-S = ROOT + "/data/prediction/exploratory/"
-OUT = S + "feat_cache/"
+EXPLORATORY = PRED / "exploratory"
+INSPECTIONS = EXTERNAL_DIR / "fda_dashboard_2026-10-25"
+CLASSIFICATION_ZIP = EXTERNAL_DIR / "openfda_2026-10-12" / "device-classification-0001-of-0001.json.zip"
 BOX = ["firm_key", "product_code"]
-T0, T1 = 2013 * 12 + 6, VAL_END_MI
-MI0, MI1 = 2008 * 12, VAL_END_MI + 1
+FIRST_T: MonthIndex = 2013 * 12 + 6  # the tables hold the months FIRST_T .. LAST_T
+LAST_T: MonthIndex = VAL_END_MI
+GRID_START: MonthIndex = 2008 * 12  # months [GRID_START, GRID_END) are kept in the running totals
+GRID_END: MonthIndex = VAL_END_MI + 1
+DAYS_PER_MONTH = 30.44
+UNDEFINED = -1  # value of a share or a mean when there is no report to compute it from
+# family extra: the 0/1 columns of 24_extra_fields.py whose share over 12 months becomes a feature
+EXTRA_FLAGS = [
+    "fda_req",
+    "src_foreign",
+    "src_consumer",
+    "src_hp",
+    "src_userfac",
+    "src_voluntary",
+    "rep_us",
+    "occ_physician",
+    "occ_patient",
+    "op_lay",
+    "returned",
+    "evaluated",
+    "reprocessed",
+    "out_hosp",
+    "out_reqint",
+    "out_lifethr",
+    "out_disab",
+]
+REPORT_COLUMNS = ["mdr_report_key", "day_received", "day_last", "n_suppl", "product_code", "mfr_n"]
+# family insp
+EMBARGO_DAYS = 180  # an inspection or action is used only this long after its date
+INSPECTION_WINDOW_DAYS = 730
+# family mfr: the labels of the distilled manufacturer reader (43_mfr_distill.py)
+MFR_LABELS = ["confirmed", "confirmed_cause", "manufacturing", "beyond", "action"]
+# family code: the classification columns that are kept
+CODE_COLUMNS = ["product_code", "k_class", "k_implant", "k_life", "k_third", "k_vmsr", "k_specialty"]
 
 
-def roll(df, keys, cols):
-    """dense month grid per key; returns (keys frame, window(T, a, b) -> sums over months [T+a, T+b))"""
-    k = df[keys].drop_duplicates().reset_index(drop=True)
-    k["_i"] = np.arange(len(k))
-    m = df.groupby([*keys, "mi"])[cols].sum().reset_index().merge(k, on=keys)
-    m = m[(m.mi >= MI0) & (m.mi < MI1)]
-    g = np.zeros((len(k), MI1 - MI0 + 1, len(cols)), dtype=np.float32)
-    g[m._i.values, m.mi.values - MI0 + 1, :] = m[cols].values
-    cs = g.cumsum(axis=1)
-    del g
-    return k.drop(columns="_i"), (lambda T, a, b: cs[:, T + b - MI0] - cs[:, max(T + a - MI0, 0)])
+class MonthlyTotals:
+    """Running monthly totals of some columns per key, on a dense month grid."""
+
+    def __init__(self, table: pd.DataFrame, keys: list[str], columns: list[str]) -> None:
+        """Sum `columns` of `table` per key and month (column mi) and keep the running totals."""
+        numbered = table[keys].drop_duplicates().reset_index(drop=True)
+        numbered["_i"] = np.arange(len(numbered))
+        monthly = table.groupby([*keys, "mi"])[columns].sum().reset_index().merge(numbered, on=keys)
+        monthly = monthly[(monthly.mi >= GRID_START) & (monthly.mi < GRID_END)]
+        grid = np.zeros((len(numbered), GRID_END - GRID_START + 1, len(columns)), dtype=np.float32)
+        grid[monthly._i.to_numpy(), monthly.mi.to_numpy() - GRID_START + 1, :] = monthly[columns].to_numpy()
+        self._cumulative = grid.cumsum(axis=1)
+        self.keys = numbered.drop(columns="_i")  # one row per key, in the row order of the totals
+
+    def window(self, T: MonthIndex, first: int, end: int) -> np.ndarray:
+        """Sums over the months [T + first, T + end), one row per key and one column per summed column."""
+        return self._cumulative[:, T + end - GRID_START] - self._cumulative[:, max(T + first - GRID_START, 0)]
 
 
-def save(name, F):
-    F.to_parquet(OUT + name + ".parquet", index=False)
-    print(f"{name}: {len(F):,} rows, {len([c for c in F.columns if c not in (*BOX, 'T')])} features", flush=True)
+def save(family: str, table: pd.DataFrame) -> None:
+    """Write the table of a family and print its size."""
+    table.to_parquet(FEAT_CACHE_DIR / f"{family}.parquet", index=False)
+    n_features = len([column for column in table.columns if column not in (*BOX, "T")])
+    print(f"{family}: {len(table):,} rows, {n_features} features", flush=True)
 
 
-def fam_extra():
-    FLAGS = ["fda_req", "src_foreign", "src_consumer", "src_hp", "src_userfac", "src_voluntary", "rep_us", "occ_physician",
-             "occ_patient", "op_lay", "returned", "evaluated", "reprocessed", "out_hosp", "out_reqint", "out_lifethr", "out_disab"]
-    R = pd.concat([pd.read_parquet(f, columns=["mdr_report_key", "day_received", "day_last", "n_suppl", "product_code", "mfr_n"])
-                   for f in sorted(glob.glob(str(PRED / "reports" / "*.parquet")))])
-    R = R.merge(pd.read_parquet(PRED / "firm_keys.parquet")[["mfr_n", "firm_key"]], on="mfr_n")
-    R = R[R.product_code != ""]
-    vis = R.day_received.where(R.n_suppl == 0, R.day_last)
-    mp = {d: day_to_mi(d) for d in np.unique(vis)}
-    R["mi"] = vis.map(mp).astype(int)
-    R = R[(R.mi >= MI0) & (R.mi < MI1)][["mdr_report_key", *BOX, "mi"]]
-    X = pd.concat([pd.read_parquet(f, columns=["mdr_report_key", *FLAGS]) for f in sorted(glob.glob(S + "extra_fields/*.parquet"))]).drop_duplicates("mdr_report_key")
-    R = R.merge(X, on="mdr_report_key")
-    R["n"] = 1
-    k, w = roll(R, BOX, ["n", *FLAGS])
-    out = []
-    for T in range(T0, T1 + 1):
-        s = w(T, -12, 0)
-        f = k.copy()
+def family_extra() -> None:
+    """MAUDE fields the count features do not use: share of the reports of the last 12 months per flag."""
+    reports = pd.concat(
+        [pd.read_parquet(path, columns=REPORT_COLUMNS) for path in sorted((PRED / "reports").glob("*.parquet"))]
+    )
+    reports = reports.merge(pd.read_parquet(PRED / "firm_keys.parquet")[["mfr_n", "firm_key"]], on="mfr_n")
+    reports = reports[reports.product_code != ""]
+    # rule D: a report without follow-up counts at receipt, else at its last follow-up
+    visible_day = reports.day_received.where(reports.n_suppl == 0, reports.day_last)
+    month_of_day = {day: day_to_mi(day) for day in np.unique(visible_day)}
+    reports["mi"] = visible_day.map(month_of_day).astype(int)
+    reports = reports[(reports.mi >= GRID_START) & (reports.mi < GRID_END)][["mdr_report_key", *BOX, "mi"]]
+    flags = pd.concat(
+        [
+            pd.read_parquet(path, columns=["mdr_report_key", *EXTRA_FLAGS])
+            for path in sorted((EXPLORATORY / "extra_fields").glob("*.parquet"))
+        ]
+    ).drop_duplicates("mdr_report_key")
+    reports = reports.merge(flags, on="mdr_report_key")
+    reports["n"] = 1
+    totals = MonthlyTotals(reports, BOX, ["n", *EXTRA_FLAGS])
+    months: list[pd.DataFrame] = []
+    for T in range(FIRST_T, LAST_T + 1):
+        last_year = totals.window(T, -12, 0)
+        n_reports = last_year[:, 0]
+        table = totals.keys.copy()
         with np.errstate(invalid="ignore", divide="ignore"):
-            for i, c in enumerate(FLAGS):
-                f["x_" + c] = np.where(s[:, 0] > 0, s[:, 1 + i] / s[:, 0], -1)
-        f["T"] = T
-        out.append(f[s[:, 0] > 0])
-    save("extra", pd.concat(out))
+            for i, flag in enumerate(EXTRA_FLAGS):
+                table["x_" + flag] = np.where(n_reports > 0, last_year[:, 1 + i] / n_reports, UNDEFINED)
+        table["T"] = T
+        months.append(table[n_reports > 0])
+    save("extra", pd.concat(months))
 
 
-def fam_insp():
-    X = ROOT + "/data/external/fda_dashboard_2026-10-25/"
-    EMB = 180
-    sc = pd.read_parquet(PRED / "site_company.parquet")
-    fei2co = {}
-    for a, b in zip(sc.site_key, sc.company_key):
-        if a.startswith("F:") and a[2:].lstrip("0"):
-            fei2co.setdefault(a[2:].lstrip("0"), b)
-    co = lambda s: s.astype(str).str.lstrip("0").map(fei2co)
-    od = lambda c: pd.to_datetime(c, errors="coerce").map(lambda t: t.toordinal() if pd.notna(t) else np.nan)
-    I = pd.read_excel(X + "inspections_classifications.xlsx")
-    I = I[I["Product Type"].astype(str).str.contains("Device")]
-    I["company"], I["end"] = co(I["FEI Number"]), od(I["Inspection End Date"])
-    I["oai"] = I.Classification.astype(str).str.contains("OAI")
-    I["cited"] = I["Posted Citations"].astype(str).eq("Yes")
-    I = I.dropna(subset=["company", "end"]).groupby(["company", "Inspection ID"]).agg(end=("end", "first"), oai=("oai", "any"), cited=("cited", "any")).reset_index()
-    A = pd.read_excel(X + "compliance_actions.xlsx")
-    A = A[A["Product Type"].astype(str).str.contains("Device")]
-    A["company"], A["day"] = co(A["FEI Number"]), od(A["Action Taken Date"])
-    A = A.dropna(subset=["company", "day"])
-    out = []
-    for T in range(T0, T1 + 1):
-        t0 = mi_to_day(T)
-        v = I[I.end < t0 - EMB]
-        w = v[v.end >= t0 - EMB - 730]
-        f = w.groupby("company").agg(i_insp24=("end", "size"), i_oai24=("oai", "sum"), i_cited24=("cited", "sum"))
-        f = f.join(((t0 - v.groupby("company").end.max()) / 30.44).rename("i_m_since_insp"), how="outer")
-        f = f.join(((t0 - v[v.cited].groupby("company").end.max()) / 30.44).rename("i_m_since_cited"), how="outer")
-        va = A[A.day < t0 - EMB]
-        f = f.join(va[va.day >= t0 - EMB - 730].groupby("company").size().rename("i_wl24"), how="outer")
-        f["T"] = T
-        out.append(f.reset_index().rename(columns={"index": "company", "company": "company"}))
-    F = pd.concat(out).rename(columns={"company": "firm_key"})
-    save("insp", F)   # company level: merged on firm_key, T
+def family_insp() -> None:
+    """FDA inspections, 483 citations and warning letters of the company, known after the embargo."""
+    site_company = pd.read_parquet(PRED / "site_company.parquet")
+    company_of_fei: dict[str, str] = {}
+    for site_key, company_key in zip(site_company.site_key, site_company.company_key):
+        if site_key.startswith(SITE_KEY_PREFIX) and site_key[2:].lstrip("0"):
+            company_of_fei.setdefault(site_key[2:].lstrip("0"), company_key)
+
+    def company(fei: pd.Series) -> pd.Series:
+        return fei.astype(str).str.lstrip("0").map(company_of_fei)
+
+    def to_day(dates: pd.Series) -> pd.Series:
+        """Day ordinal of each date; missing where the date cannot be read."""
+        return pd.to_datetime(dates, errors="coerce").map(lambda date: date.toordinal() if pd.notna(date) else np.nan)
+
+    inspections = pd.read_excel(INSPECTIONS / "inspections_classifications.xlsx")
+    inspections = inspections[inspections["Product Type"].astype(str).str.contains("Device")]
+    inspections["company"] = company(inspections["FEI Number"])
+    inspections["end"] = to_day(inspections["Inspection End Date"])
+    inspections["oai"] = inspections.Classification.astype(str).str.contains("OAI")  # official action indicated
+    inspections["cited"] = inspections["Posted Citations"].astype(str).eq("Yes")
+    inspections = (
+        inspections.dropna(subset=["company", "end"])
+        .groupby(["company", "Inspection ID"])
+        .agg(end=("end", "first"), oai=("oai", "any"), cited=("cited", "any"))
+        .reset_index()
+    )
+    actions = pd.read_excel(INSPECTIONS / "compliance_actions.xlsx")
+    actions = actions[actions["Product Type"].astype(str).str.contains("Device")]
+    actions["company"] = company(actions["FEI Number"])
+    actions["day"] = to_day(actions["Action Taken Date"])
+    actions = actions.dropna(subset=["company", "day"])
+
+    months: list[pd.DataFrame] = []
+    for T in range(FIRST_T, LAST_T + 1):
+        list_day = mi_to_day(T)
+        known = inspections[inspections.end < list_day - EMBARGO_DAYS]
+        recent = known[known.end >= list_day - EMBARGO_DAYS - INSPECTION_WINDOW_DAYS]
+        table = recent.groupby("company").agg(
+            i_insp24=("end", "size"), i_oai24=("oai", "sum"), i_cited24=("cited", "sum")
+        )
+        since_inspection = (list_day - known.groupby("company").end.max()) / DAYS_PER_MONTH
+        table = table.join(since_inspection.rename("i_m_since_insp"), how="outer")
+        since_citation = (list_day - known[known.cited].groupby("company").end.max()) / DAYS_PER_MONTH
+        table = table.join(since_citation.rename("i_m_since_cited"), how="outer")
+        known_actions = actions[actions.day < list_day - EMBARGO_DAYS]
+        recent_actions = known_actions[known_actions.day >= list_day - EMBARGO_DAYS - INSPECTION_WINDOW_DAYS]
+        table = table.join(recent_actions.groupby("company").size().rename("i_wl24"), how="outer")
+        table["T"] = T
+        months.append(table.reset_index().rename(columns={"index": "company", "company": "company"}))
+    save("insp", pd.concat(months).rename(columns={"company": "firm_key"}))  # company level: merged on firm_key, T
 
 
-def fam_mfr():
-    """distilled manufacturer reader (43): per label the 12-month count and mean, and the rise of the last 6 months
-    against the two years before"""
-    LAB = ["confirmed", "confirmed_cause", "manufacturing", "beyond", "action"]
-    A = pd.read_parquet(S + "mfr_scores.parquet")
-    A["n"] = 1.0
-    for l in LAB:
-        A[l] = A["p_" + l].astype(np.float32)
-    k, w = roll(A, BOX, ["n", *LAB])
-    del A
-    out = []
-    for T in range(T0, T1 + 1):
-        w6, wb, w12 = w(T, -6, 0), w(T, -30, -6), w(T, -12, 0)
-        f = k.copy()
+def family_mfr() -> None:
+    """Distilled manufacturer reader (43): per label the 12-month count and mean, and the rise of the last 6 months
+    against the two years before."""
+    scored = pd.read_parquet(EXPLORATORY / "mfr_scores.parquet")
+    scored["n"] = 1.0
+    for label in MFR_LABELS:
+        scored[label] = scored["p_" + label].astype(np.float32)
+    totals = MonthlyTotals(scored, BOX, ["n", *MFR_LABELS])
+    del scored
+    months: list[pd.DataFrame] = []
+    for T in range(FIRST_T, LAST_T + 1):
+        last_6, before, last_12 = totals.window(T, -6, 0), totals.window(T, -30, -6), totals.window(T, -12, 0)
+        table = totals.keys.copy()
         with np.errstate(invalid="ignore", divide="ignore"):
-            for i, l in enumerate(LAB):
-                f[f"a_{l}_n12"] = w12[:, 1 + i]
-                f[f"a_{l}_mean12"] = np.where(w12[:, 0] > 0, w12[:, 1 + i] / w12[:, 0], -1)
-                m6 = np.where(w6[:, 0] > 0, w6[:, 1 + i] / w6[:, 0], np.nan)
-                mb = np.where(wb[:, 0] > 0, wb[:, 1 + i] / wb[:, 0], np.nan)
-                f[f"a_{l}_rise"] = np.nan_to_num((m6 + 0.01) / (mb + 0.01), nan=-1)
-        f["T"] = T
-        out.append(f[w12[:, 0] > 0])
-    save("mfr", pd.concat(out))
+            for i, label in enumerate(MFR_LABELS):
+                table[f"a_{label}_n12"] = last_12[:, 1 + i]
+                table[f"a_{label}_mean12"] = np.where(last_12[:, 0] > 0, last_12[:, 1 + i] / last_12[:, 0], UNDEFINED)
+                mean_6 = np.where(last_6[:, 0] > 0, last_6[:, 1 + i] / last_6[:, 0], np.nan)
+                mean_before = np.where(before[:, 0] > 0, before[:, 1 + i] / before[:, 0], np.nan)
+                table[f"a_{label}_rise"] = np.nan_to_num((mean_6 + 0.01) / (mean_before + 0.01), nan=UNDEFINED)
+        table["T"] = T
+        months.append(table[last_12[:, 0] > 0])
+    save("mfr", pd.concat(months))
 
 
-def fam_text():
-    save("text", pd.read_parquet(S + "text_crossfit_devmonth.parquet").query("T >= @T0 and T <= @T1"))
+def family_text() -> None:
+    """Cross-fitted precursor text scores (18_text_crossfit), copied for the months of the tables."""
+    scores = pd.read_parquet(EXPLORATORY / "text_crossfit_devmonth.parquet")
+    save("text", scores[(scores["T"] >= FIRST_T) & (scores["T"] <= LAST_T)])
 
 
-def fam_code():
-    z = zipfile.ZipFile(ROOT + "/data/external/openfda_2026-10-12/device-classification-0001-of-0001.json.zip")
-    cl = pd.DataFrame(json.load(z.open(z.namelist()[0]))["results"])
-    cl = cl.drop_duplicates("product_code").assign(
-        k_class=lambda d: pd.to_numeric(d.device_class, errors="coerce").fillna(0),
-        k_implant=lambda d: d.implant_flag.eq("Y").astype(int), k_life=lambda d: d.life_sustain_support_flag.eq("Y").astype(int),
-        k_third=lambda d: d.third_party_flag.eq("Y").astype(int), k_vmsr=lambda d: d.summary_malfunction_reporting.eq("Eligible").astype(int),
-        k_specialty=lambda d: d.medical_specialty.astype("category").cat.codes)[["product_code", "k_class", "k_implant", "k_life", "k_third", "k_vmsr", "k_specialty"]]
-    rec = pd.read_parquet(PRED / "recalls.parquet", columns=["res_event_number", "day_public"])
-    rb = pd.read_parquet(PRED / "recall_boxes.parquet").merge(rec, on="res_event_number")
-    rb["mi"] = rb.day_public.map(day_to_mi)
-    rb["one"] = 1.0
-    ev = rb.drop_duplicates(["res_event_number", "product_code"])
-    kc, wc = roll(ev, ["product_code"], ["one"])
-    bd = pd.read_parquet(PRED / "box_dev_D.parquet")
-    kv, wv = roll(bd, ["product_code"], ["n"])
-    firms = bd[bd.n > 0][["product_code", "firm_key", "mi"]]
-    out = []
-    for T in range(T0, T1 + 1):
-        f = kc.copy()
-        f["k_code_recalls60"] = wc(T, -60, 0)[:, 0]
-        f["k_code_recalls12"] = wc(T, -12, 0)[:, 0]
-        g = kv.copy()
-        g["k_code_reports12"] = wv(T, -12, 0)[:, 0]
-        nf = firms[(firms.mi >= T - 12) & (firms.mi < T)].groupby("product_code").firm_key.nunique().rename("k_code_firms12")
-        f = g.merge(f, on="product_code", how="outer").merge(nf.reset_index(), on="product_code", how="left")
-        f["T"] = T
-        out.append(f)
-    F = pd.concat(out).merge(cl, on="product_code", how="left").fillna(0)
-    F["k_code_recall_per_firm"] = F.k_code_recalls60 / (F.k_code_firms12 + 1)
-    save("code", F)   # product-code level: merged on product_code, T
+def family_code() -> None:
+    """Product-code level: the openFDA classification, the recalls and the reports of the code."""
+    with zipfile.ZipFile(CLASSIFICATION_ZIP) as archive, archive.open(archive.namelist()[0]) as raw:
+        classification = pd.DataFrame(json.load(raw)["results"])
+    classification = classification.drop_duplicates("product_code").assign(
+        k_class=lambda frame: pd.to_numeric(frame.device_class, errors="coerce").fillna(0),
+        k_implant=lambda frame: frame.implant_flag.eq("Y").astype(int),
+        k_life=lambda frame: frame.life_sustain_support_flag.eq("Y").astype(int),
+        k_third=lambda frame: frame.third_party_flag.eq("Y").astype(int),
+        k_vmsr=lambda frame: frame.summary_malfunction_reporting.eq("Eligible").astype(int),
+        k_specialty=lambda frame: frame.medical_specialty.astype("category").cat.codes,
+    )[CODE_COLUMNS]
+    recalls = pd.read_parquet(PRED / "recalls.parquet", columns=["res_event_number", "day_public"])
+    recall_boxes = pd.read_parquet(PRED / "recall_boxes.parquet").merge(recalls, on="res_event_number")
+    recall_boxes["mi"] = recall_boxes.day_public.map(day_to_mi)
+    recall_boxes["one"] = 1.0
+    code_recalls = MonthlyTotals(
+        recall_boxes.drop_duplicates(["res_event_number", "product_code"]), ["product_code"], ["one"]
+    )
+    box_counts = pd.read_parquet(PRED / "box_dev_D.parquet")
+    code_reports = MonthlyTotals(box_counts, ["product_code"], ["n"])
+    reporting_firms = box_counts[box_counts.n > 0][["product_code", "firm_key", "mi"]]
+    months: list[pd.DataFrame] = []
+    for T in range(FIRST_T, LAST_T + 1):
+        recalled = code_recalls.keys.copy()
+        recalled["k_code_recalls60"] = code_recalls.window(T, -60, 0)[:, 0]
+        recalled["k_code_recalls12"] = code_recalls.window(T, -12, 0)[:, 0]
+        reported = code_reports.keys.copy()
+        reported["k_code_reports12"] = code_reports.window(T, -12, 0)[:, 0]
+        n_firms = (
+            reporting_firms[(reporting_firms.mi >= T - 12) & (reporting_firms.mi < T)]
+            .groupby("product_code")
+            .firm_key.nunique()
+            .rename("k_code_firms12")
+        )
+        table = reported.merge(recalled, on="product_code", how="outer").merge(
+            n_firms.reset_index(), on="product_code", how="left"
+        )
+        table["T"] = T
+        months.append(table)
+    table = pd.concat(months).merge(classification, on="product_code", how="left").fillna(0)
+    table["k_code_recall_per_firm"] = table.k_code_recalls60 / (table.k_code_firms12 + 1)
+    save("code", table)  # product-code level: merged on product_code, T
 
 
-def fam_company():
-    bd = pd.read_parquet(PRED / "box_dev_D.parquet")
-    kc, wc = roll(bd, ["firm_key"], ["n"])
-    first = bd[bd.n > 0].groupby("firm_key").mi.min()
-    rec = pd.read_parquet(PRED / "recalls.parquet", columns=["res_event_number", "day_public"])
-    rb = pd.read_parquet(PRED / "recall_boxes.parquet").merge(rec, on="res_event_number")
-    rb["mi"] = rb.day_public.map(day_to_mi)
-    out = []
-    for T in range(T0, T1 + 1):
-        f = kc.copy()
-        f["co_reports12"], f["co_reports60"] = wc(T, -12, 0)[:, 0], wc(T, -60, 0)[:, 0]
-        f["co_codes12"] = f.firm_key.map(bd[(bd.mi >= T - 12) & (bd.mi < T) & (bd.n > 0)].groupby("firm_key").product_code.nunique()).fillna(0)
-        f["co_age"] = (T - f.firm_key.map(first)).clip(lower=0).fillna(0)
-        f["T"] = T
-        out.append(f[f.co_reports60 > 0])
-    F = pd.concat(out)
-    # recalls of the company in OTHER product codes (needs the device's code): computed per device below
-    R36 = []
-    for T in range(T0, T1 + 1):
-        r = rb[(rb.mi < T) & (rb.mi >= T - 60)][["firm_key", "product_code", "res_event_number", "mi"]]
-        R36.append(r.assign(T=T))
-    R36 = pd.concat(R36)
-    save("company", F)   # company level
-    R36.to_parquet(OUT + "company_recalls_raw.parquet", index=False)
+def family_company() -> None:
+    """Company level: reports, product codes and age of the company; also writes the company's recalls per month."""
+    box_counts = pd.read_parquet(PRED / "box_dev_D.parquet")
+    company_reports = MonthlyTotals(box_counts, ["firm_key"], ["n"])
+    first_report = box_counts[box_counts.n > 0].groupby("firm_key").mi.min()
+    recalls = pd.read_parquet(PRED / "recalls.parquet", columns=["res_event_number", "day_public"])
+    recall_boxes = pd.read_parquet(PRED / "recall_boxes.parquet").merge(recalls, on="res_event_number")
+    recall_boxes["mi"] = recall_boxes.day_public.map(day_to_mi)
+    months: list[pd.DataFrame] = []
+    for T in range(FIRST_T, LAST_T + 1):
+        table = company_reports.keys.copy()
+        table["co_reports12"] = company_reports.window(T, -12, 0)[:, 0]
+        table["co_reports60"] = company_reports.window(T, -60, 0)[:, 0]
+        last_year = box_counts[(box_counts.mi >= T - 12) & (box_counts.mi < T) & (box_counts.n > 0)]
+        table["co_codes12"] = table.firm_key.map(last_year.groupby("firm_key").product_code.nunique()).fillna(0)
+        table["co_age"] = (T - table.firm_key.map(first_report)).clip(lower=0).fillna(0)
+        table["T"] = T
+        months.append(table[table.co_reports60 > 0])
+    # recalls of the company in OTHER product codes need the device's code: the raw recalls public in [T-60, T) are
+    # written here and counted per device by wl_features.py
+    recalls_by_month = []
+    for T in range(FIRST_T, LAST_T + 1):
+        public = recall_boxes[(recall_boxes.mi < T) & (recall_boxes.mi >= T - 60)]
+        recalls_by_month.append(public[["firm_key", "product_code", "res_event_number", "mi"]].assign(T=T))
+    save("company", pd.concat(months))  # company level
+    pd.concat(recalls_by_month).to_parquet(FEAT_CACHE_DIR / "company_recalls_raw.parquet", index=False)
 
 
-def fam_long():
-    bd = pd.read_parquet(PRED / "box_dev_D.parquet")
-    k, w = roll(bd, BOX, ["n", "n_death", "n_injury"])
-    first = bd[bd.n > 0].groupby(BOX).mi.min().rename("first").reset_index()
-    out = []
-    for T in range(T0, T1 + 1):
-        f = k.copy()
-        s36, s60 = w(T, -36, 0), w(T, -60, 0)
-        y1, y2, y3 = w(T, -12, 0)[:, 0], w(T, -24, -12)[:, 0], w(T, -36, -24)[:, 0]
-        f["l_n36"], f["l_n60"] = s36[:, 0], s60[:, 0]
-        f["l_death36"], f["l_injury36"] = s36[:, 1], s36[:, 2]
-        f["l_slope3y"] = (y1 - y3) / 2
-        f["l_ratio_y1_y2"] = (y1 + 1) / (y2 + 1)
-        f["T"] = T
-        out.append(f[s60[:, 0] > 0])
-    F = pd.concat(out).merge(first, on=BOX, how="left")
-    F["l_age"] = (F["T"] - F["first"]).clip(lower=0)
-    save("long", F.drop(columns="first"))
+def family_long() -> None:
+    """Device level, long windows: reports and harm over 36 / 60 months, the trend over 3 years, the device's age."""
+    box_counts = pd.read_parquet(PRED / "box_dev_D.parquet")
+    totals = MonthlyTotals(box_counts, BOX, ["n", "n_death", "n_injury"])
+    first_report = box_counts[box_counts.n > 0].groupby(BOX).mi.min().rename("first").reset_index()
+    months: list[pd.DataFrame] = []
+    for T in range(FIRST_T, LAST_T + 1):
+        table = totals.keys.copy()
+        last_36, last_60 = totals.window(T, -36, 0), totals.window(T, -60, 0)
+        year_1 = totals.window(T, -12, 0)[:, 0]  # reports of the last year, the year before, and the one before that
+        year_2 = totals.window(T, -24, -12)[:, 0]
+        year_3 = totals.window(T, -36, -24)[:, 0]
+        table["l_n36"], table["l_n60"] = last_36[:, 0], last_60[:, 0]
+        table["l_death36"], table["l_injury36"] = last_36[:, 1], last_36[:, 2]
+        table["l_slope3y"] = (year_1 - year_3) / 2
+        table["l_ratio_y1_y2"] = (year_1 + 1) / (year_2 + 1)
+        table["T"] = T
+        months.append(table[last_60[:, 0] > 0])
+    table = pd.concat(months).merge(first_report, on=BOX, how="left")
+    table["l_age"] = (table["T"] - table["first"]).clip(lower=0)
+    save("long", table.drop(columns="first"))
 
 
-FAMS = {"extra": fam_extra, "insp": fam_insp, "mfr": fam_mfr, "text": fam_text,
-        "code": fam_code, "company": fam_company, "long": fam_long}
+def main() -> None:
+    """Build the families named on the command line (default: all)."""
+    families: dict[str, Callable[[], None]] = {
+        "extra": family_extra,
+        "insp": family_insp,
+        "mfr": family_mfr,
+        "text": family_text,
+        "code": family_code,
+        "company": family_company,
+        "long": family_long,
+    }
+    FEAT_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    for family in sys.argv[1:] or list(families):
+        families[family]()
+
+
 if __name__ == "__main__":
-    import os
-    os.makedirs(OUT, exist_ok=True)
-    for name in (sys.argv[1:] or list(FAMS)):
-        FAMS[name]()
+    main()

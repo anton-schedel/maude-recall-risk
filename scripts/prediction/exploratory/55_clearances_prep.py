@@ -1,6 +1,7 @@
 """EXPLORATORY (new information source, 2026-10-27): new market clearances per device box. openFDA bulk 510(k) and PMA
 (data/external/openfda_2026-10-27/, export 2026-10-26). A clearance = a 510(k) decision (substantially equivalent) or a
 PMA original / supplement approval, visible 30 days after the decision.
+
 Link to a device box (company key, product code), in this order:
 1. learned from IDs, time-correct: MAUDE reports cite the 510(k) / PMA number of their device (report index pma_pmn).
    For a clearance of applicant A in product code P, the company whose reports (received before the clearance is
@@ -10,141 +11,301 @@ Link to a device box (company key, product code), in this order:
    below the name fallback's 83.2%.)
 2. registration & listing (openFDA snapshot 2026-10-26): sites that list the clearance's number with the role
    complaint file establishment (21 CFR 820.198, the unit that files the MDRs), manufacturer or specification developer
-   (not contract manufacturers / sterilizers, relabelers, exporters) -> company keys via site_company, kept if the company
-   has a box in the code; one company with the complaint-file role, else exactly one company, else no link.
+   (not contract manufacturers / sterilizers, relabelers, exporters) -> company keys via site_company, kept if the
+   company has a box in the code; one company with the complaint-file role, else exactly one company, else no link.
 3. fallback, names: IDF firm matcher restricted to the names of the same product code (box_names), mode "min" with its
    calibrated cutoff (mode "max" linked wrong firms in a spot check).
+
 Order chosen on the check below: learned before listing (where both exist and disagree, learned is right more often).
 Check (uses future reports, evaluation only): agreement with the companies that cite the clearance's own number
 (>= 3 reports). For PMA supplements the learned link and the check share the P number, so the independent figure is
 the one for 510(k)s. The openFDA registration / FEI numbers were tried and dropped: they are attached per product
 (median 7, up to 126 sites per clearance), not per clearance.
+
 Writes data/prediction/exploratory/clearances.parquet (firm_key, product_code, day, kind, number, link, reason, ...).
-Usage: .venv/bin/python scripts/prediction/exploratory/55_clearances_prep.py"""
-import glob
+
+Usage: .venv/bin/python scripts/prediction/exploratory/55_clearances_prep.py
+"""
+
 import json
 import re
 import sys
 from datetime import date
+from pathlib import Path
+from typing import Any, cast
 
 import numpy as np
 import pandas as pd
 
-ROOT = str(__import__("pathlib").Path(__file__).resolve().parents[3])
-sys.path.insert(0, ROOT + "/scripts/prediction")
-sys.path.insert(0, ROOT + "/scripts/linking")
-from pred_rules import PRED, calibrated_cutoff  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "linking"))
+from pred_rules import EXTERNAL_DIR, PRED, ROOT, SITE_KEY_PREFIX, Day, calibrated_cutoff  # noqa: E402
 from rules import NAME_DECAY_DEFAULT, IdfFirmMatcher, norm_firm  # noqa: E402
 
-X = ROOT + "/data/external/openfda_2026-10-27/"
-day = lambda s: date(int(s[:4]), int(s[5:7]), int(s[8:10])).toordinal() if s and len(s) >= 10 else None
-rows = []
-for r in json.load(open(X + "device-510k-0001-of-0001.json"))["results"]:
-    if (r.get("decision_code") or "").startswith("SE"):
-        rows.append(("510k", r.get("k_number"), r.get("applicant") or "", r.get("product_code") or "", r.get("decision_date"),
-                     r.get("clearance_type") or "", ""))
-for r in json.load(open(X + "device-pma-0001-of-0001.json"))["results"]:
-    if (r.get("decision_code") or "") in ("APPR", "APCB", "APRL", "APWD", "OK30"):
-        kind = "pma_supp" if r.get("supplement_number") else "pma_orig"
-        rows.append((kind, r.get("pma_number"), r.get("applicant") or "", r.get("product_code") or "", r.get("decision_date"),
-                     r.get("supplement_type") or "", r.get("supplement_reason") or ""))
-K = pd.DataFrame(rows, columns=["kind", "number", "applicant", "product_code", "decision_date", "supplement_type", "reason"])
-K["day"] = K.decision_date.map(day)
-K = K.dropna(subset=["day"]).reset_index(drop=True)
-K["day"] = K.day.astype(int) + 30
-K["app_n"] = K.applicant.map(norm_firm)
-print("clearances:", K.kind.value_counts().to_dict(), flush=True)
-
-# 2. name link (fallback)
-bn = pd.read_parquet(PRED / "box_names.parquet")
-matcher = IdfFirmMatcher(sorted(bn.mfr_n.unique()), mode="min", decay=NAME_DECAY_DEFAULT)
-nid = {n: i for i, n in enumerate(matcher.names)}
-cut = calibrated_cutoff("min")
-name_key = {}
-for code, g in bn.groupby("product_code"):
-    apps = K.app_n[K.product_code == code].unique()
-    if not len(apps):
-        continue
-    cand = [nid[n] for n in g.mfr_n.unique()]
-    k_of = dict(zip(g.mfr_n, g.firm_key))
-    for a in apps:
-        m = matcher.match(a, ("box", code), cand, cut)[:1]
-        if m:
-            name_key[(code, a)] = k_of[m[0][1]]
-K["name_key"] = [name_key.get((c, a)) for c, a in zip(K.product_code, K.app_n)]
-
-# citations: reports naming a 510(k) / PMA number, with company key, box code and day received
-parts = []
-for f in sorted(glob.glob(ROOT + "/data/linking/report_index/*.csv.gz")):
-    r = pd.read_csv(f, usecols=["mdr_report_key", "date_received", "product_code", "pma_pmn"], dtype=str, keep_default_na=False)
-    parts.append(r[r.pma_pmn.str.match(r"^[KP]\d{6}$")])
-I = pd.concat(parts)
-rep = pd.concat([pd.read_parquet(f, columns=["mdr_report_key", "mfr_n"]) for f in sorted(glob.glob(str(PRED / "reports" / "*.parquet")))])
-rep["mdr_report_key"] = rep.mdr_report_key.astype(str)
-fk = pd.read_parquet(PRED / "firm_keys.parquet")[["mfr_n", "firm_key"]]
-I = I.merge(rep, on="mdr_report_key").merge(fk, on="mfr_n")
-I["rday"] = pd.to_datetime(I.date_received, format="%Y%m%d", errors="coerce").map(lambda t: t.toordinal() if pd.notna(t) else np.nan)
-I = I.dropna(subset=["rday"])
-I["rday"] = I.rday.astype("int64")      # merge_asof below needs the same integer type as the clearance day
-print(f"reports citing a 510(k) / PMA number: {len(I):,}", flush=True)
-
-# 1. learned link: per clearance, the company with the most citations of the applicant's numbers in the same code
-# among reports received before the clearance is visible
-own = K[["number", "app_n", "product_code"]].drop_duplicates()
-C = I.rename(columns={"pma_pmn": "number"}).merge(own, on=["number", "product_code"])[["app_n", "product_code", "firm_key", "rday"]]
-C = C.sort_values("rday")
-C["cum"] = C.groupby(["app_n", "product_code", "firm_key"]).cumcount() + 1
-QC = K[["app_n", "product_code", "day"]].reset_index().merge(C[["app_n", "product_code", "firm_key"]].drop_duplicates(), on=["app_n", "product_code"])
-QC = pd.merge_asof(QC.sort_values("day"), C, left_on="day", right_on="rday",
-                   by=["app_n", "product_code", "firm_key"], direction="backward", allow_exact_matches=False)
-QC = QC.dropna(subset=["cum"]).sort_values(["index", "cum"], ascending=[True, False]).drop_duplicates("index")
-K["learned_key"] = QC.set_index("index").firm_key.reindex(K.index)
-
-# 2. registration & listing crosswalk
-ROLE = {"Complaint File Establishment per 21 CFR 820.198": "complaint", "Manufacture Medical Device": "mfr",
-        "Remanufacture Medical Device": "mfr", "Develop Specifications But Do Not Manufacture At This Facility": "spec"}
-rows = []
-for f in sorted(glob.glob(X + "device-registrationlisting-*.json")):
-    for r in json.load(open(f))["results"]:
-        roles = {ROLE[t] for t in r.get("establishment_type") or [] if t in ROLE}
-        num = re.sub(r"S\d+$", "", (r.get("k_number") or r.get("pma_number") or "").strip().upper())
-        reg = ((r.get("registration") or {}).get("registration_number") or "").lstrip("0")
-        if roles and num and reg:
-            rows.append((num, reg, "complaint" in roles))
-L = pd.DataFrame(rows, columns=["number", "reg", "complaint"]).drop_duplicates()
-sc = pd.read_parquet(PRED / "site_company.parquet")
-s2c = {k[2:].lstrip("0"): c for k, c in zip(sc.site_key, sc.company_key) if k.startswith("F:")}
-L["co"] = L.reg.map(s2c)
-L = L.dropna(subset=["co"])
-boxes = set(zip(bn.firm_key, bn.product_code))
-lk = {n: (set(d.co), set(d.co[d.complaint])) for n, d in L.groupby("number")}
+OPENFDA = EXTERNAL_DIR / "openfda_2026-10-27"
+REPORT_INDEX = ROOT / "data" / "linking" / "report_index"
+OUT = PRED / "exploratory" / "clearances.parquet"
+VISIBLE_AFTER_DAYS = 30  # a clearance is visible this long after its decision
+SUBSTANTIALLY_EQUIVALENT = "SE"  # start of the decision code of a cleared 510(k)
+PMA_APPROVED = ("APPR", "APCB", "APRL", "APWD", "OK30")  # decision codes of an approved PMA or supplement
+CLEARANCE_COLUMNS = ["kind", "number", "applicant", "product_code", "decision_date", "supplement_type", "reason"]
+CLEARANCE_NUMBER = r"^[KP]\d{6}$"  # a 510(k) or PMA number as cited on a report
+# establishment types of the listing that can stand for the company behind a clearance -> role
+ROLE = {
+    "Complaint File Establishment per 21 CFR 820.198": "complaint",
+    "Manufacture Medical Device": "mfr",
+    "Remanufacture Medical Device": "mfr",
+    "Develop Specifications But Do Not Manufacture At This Facility": "spec",
+}
+MIN_CITATIONS = 3  # a company counts for the check if it cites the clearance's own number this often
+LINK_COLUMNS = ("name_key", "learned_key", "list_key", "firm_key")
+CHECK_FROM, CHECK_TO = date(2013, 1, 1).toordinal(), date(2021, 1, 1).toordinal()
+OUTPUT_COLUMNS = [
+    "firm_key",
+    "product_code",
+    "day",
+    "kind",
+    "number",
+    "link",
+    "app_n",
+    "name_key",
+    "list_key",
+    "supplement_type",
+    "reason",
+]
 
 
-def listing_key(num, code):
-    if num not in lk:
-        return None
-    comp = sorted(c for c in lk[num][1] if (c, code) in boxes)
-    allc = sorted(c for c in lk[num][0] if (c, code) in boxes)
-    return comp[0] if len(comp) == 1 else (allc[0] if len(allc) == 1 else None)
+def decision_day(text: str | None) -> Day | None:
+    """Day of a date written YYYY-MM-DD; None if it is missing or too short."""
+    return date(int(text[:4]), int(text[5:7]), int(text[8:10])).toordinal() if text and len(text) >= 10 else None
 
 
-K["list_key"] = [listing_key(n, c) for n, c in zip(K.number, K.product_code)]
-K["link"] = np.select([K.learned_key.notna(), K.list_key.notna(), K.name_key.notna()], ["learned", "listing", "name"], None)
-K["firm_key"] = K.learned_key.fillna(K.list_key).fillna(K.name_key)
+def load_json(path: Path) -> list[dict]:
+    """The records of one openFDA JSON file."""
+    with open(path) as raw:
+        return json.load(raw)["results"]
 
-# check against the companies citing the clearance's own number (future reports; evaluation only)
-cite = I.groupby(["pma_pmn", "firm_key"]).size()
-cos = cite[cite >= 3].reset_index().groupby("pma_pmn").firm_key.apply(set)
-ev = K[K.number.isin(cos.index) & K.firm_key.notna()].copy()
-for c in ("name_key", "learned_key", "list_key", "firm_key"):
-    ev[c + "_ok"] = pd.Series([k in cos[n] if isinstance(k, str) else np.nan for k, n in zip(ev[c], ev.number)], index=ev.index, dtype=float)
-print(f"check against own-number citations (n={len(ev):,} clearances; correct share, all / 510(k) only = independent):")
-for c in ("name_key", "learned_key", "list_key", "firm_key"):
-    print(f"  {c:12s} coverage {ev[c].notna().mean():.1%}  correct {ev[c + '_ok'].mean():.1%} / {ev[ev.kind == '510k'][c + '_ok'].mean():.1%}")
-print("  final link by source:", ev.groupby("link").firm_key_ok.mean().round(3).to_dict())
-t = (K.day >= date(2013, 1, 1).toordinal()) & (K.day < date(2021, 1, 1).toordinal()) & K.product_code.isin(set(bn.product_code))
-print(f"linked 2013-2020 (codes with MAUDE boxes): {K[t].firm_key.notna().mean():.1%}; link source {K[t].link.value_counts(dropna=False, normalize=True).round(3).to_dict()}")
-K = K.dropna(subset=["firm_key"])
-K[["firm_key", "product_code", "day", "kind", "number", "link", "app_n", "name_key", "list_key", "supplement_type", "reason"]].to_parquet(
-    ROOT + "/data/prediction/exploratory/clearances.parquet", index=False)
-print(K.groupby("kind").size().to_dict())
+
+def load_clearances() -> pd.DataFrame:
+    """Cleared 510(k)s and approved PMAs and supplements, with the day they become visible and the normalised
+    applicant (app_n)."""
+    rows = []
+    for record in load_json(OPENFDA / "device-510k-0001-of-0001.json"):
+        if (record.get("decision_code") or "").startswith(SUBSTANTIALLY_EQUIVALENT):
+            rows.append(
+                (
+                    "510k",
+                    record.get("k_number"),
+                    record.get("applicant") or "",
+                    record.get("product_code") or "",
+                    record.get("decision_date"),
+                    record.get("clearance_type") or "",
+                    "",
+                )
+            )
+    for record in load_json(OPENFDA / "device-pma-0001-of-0001.json"):
+        if (record.get("decision_code") or "") in PMA_APPROVED:
+            kind = "pma_supp" if record.get("supplement_number") else "pma_orig"
+            rows.append(
+                (
+                    kind,
+                    record.get("pma_number"),
+                    record.get("applicant") or "",
+                    record.get("product_code") or "",
+                    record.get("decision_date"),
+                    record.get("supplement_type") or "",
+                    record.get("supplement_reason") or "",
+                )
+            )
+    clearances = pd.DataFrame(rows, columns=CLEARANCE_COLUMNS)
+    clearances["day"] = clearances.decision_date.map(decision_day)
+    clearances = clearances.dropna(subset=["day"]).reset_index(drop=True)
+    clearances["day"] = clearances.day.astype(int) + VISIBLE_AFTER_DAYS
+    clearances["app_n"] = clearances.applicant.map(norm_firm)
+    return clearances
+
+
+def name_links(clearances: pd.DataFrame, box_names: pd.DataFrame) -> list[str | None]:
+    """Link 3 (fallback): per clearance the company whose report name in the same product code matches the applicant
+    best, None without a match at the calibrated cutoff."""
+    matcher = IdfFirmMatcher(sorted(box_names.mfr_n.unique()), mode="min", decay=NAME_DECAY_DEFAULT)
+    name_id = {name: i for i, name in enumerate(matcher.names)}
+    cutoff = calibrated_cutoff("min")
+    key_of_applicant: dict[tuple[str, str], str] = {}
+    for code, code_names in box_names.groupby("product_code"):
+        applicants = clearances.app_n[clearances.product_code == code].unique()
+        if not len(applicants):
+            continue
+        candidates = [name_id[name] for name in code_names.mfr_n.unique()]
+        key_of_name = dict(zip(code_names.mfr_n, code_names.firm_key))
+        for applicant in applicants:
+            matches = matcher.match(applicant, ("box", code), candidates, cutoff)[:1]
+            if matches:
+                key_of_applicant[(str(code), applicant)] = key_of_name[matches[0][1]]
+    return [
+        key_of_applicant.get((code, applicant)) for code, applicant in zip(clearances.product_code, clearances.app_n)
+    ]
+
+
+def load_citations() -> pd.DataFrame:
+    """Reports naming a 510(k) / PMA number: mdr_report_key, product_code, pma_pmn, firm_key, rday (day received)."""
+    parts: list[pd.DataFrame] = []
+    for path in sorted(REPORT_INDEX.glob("*.csv.gz")):
+        index = pd.read_csv(
+            path,
+            usecols=["mdr_report_key", "date_received", "product_code", "pma_pmn"],
+            dtype=str,
+            keep_default_na=False,
+        )
+        parts.append(index[index.pma_pmn.str.match(CLEARANCE_NUMBER)])
+    citations = pd.concat(parts)
+    reports = pd.concat(
+        [
+            pd.read_parquet(path, columns=["mdr_report_key", "mfr_n"])
+            for path in sorted((PRED / "reports").glob("*.parquet"))
+        ]
+    )
+    reports["mdr_report_key"] = reports.mdr_report_key.astype(str)
+    firm_keys = pd.read_parquet(PRED / "firm_keys.parquet")[["mfr_n", "firm_key"]]
+    citations = citations.merge(reports, on="mdr_report_key").merge(firm_keys, on="mfr_n")
+    citations["rday"] = pd.to_datetime(citations.date_received, format="%Y%m%d", errors="coerce").map(
+        lambda received: received.toordinal() if pd.notna(received) else np.nan
+    )
+    citations = citations.dropna(subset=["rday"])
+    citations["rday"] = citations.rday.astype("int64")  # merge_asof needs the same integer type as the clearance day
+    return citations
+
+
+def learned_links(clearances: pd.DataFrame, citations: pd.DataFrame) -> pd.Series:
+    """Link 1: per clearance, the company with the most citations of the applicant's numbers in the same code among
+    the reports received before the clearance is visible. Indexed like `clearances`, missing without such a report."""
+    own_numbers = clearances[["number", "app_n", "product_code"]].drop_duplicates()
+    cited = citations.rename(columns={"pma_pmn": "number"}).merge(own_numbers, on=["number", "product_code"])
+    cited = cited[["app_n", "product_code", "firm_key", "rday"]].sort_values("rday")
+    by = ["app_n", "product_code", "firm_key"]
+    cited["cum"] = cited.groupby(by).cumcount() + 1  # citations of the applicant by the company up to that day
+    candidates = (
+        clearances[["app_n", "product_code", "day"]]
+        .reset_index()
+        .merge(cited[by].drop_duplicates(), on=["app_n", "product_code"])
+    )
+    candidates = pd.merge_asof(
+        candidates.sort_values("day"),
+        cited,
+        left_on="day",
+        right_on="rday",
+        by=by,
+        direction="backward",
+        allow_exact_matches=False,
+    )
+    best = (
+        candidates.dropna(subset=["cum"])
+        .sort_values(["index", "cum"], ascending=[True, False])
+        .drop_duplicates("index")
+    )
+    return best.set_index("index").firm_key.reindex(clearances.index)
+
+
+def listing_links(clearances: pd.DataFrame, box_names: pd.DataFrame) -> list[str | None]:
+    """Link 2: per clearance the company whose site lists the clearance's number, from the registration and listing.
+
+    One company with the complaint-file role, else exactly one company, else no link; only companies with a box in the
+    clearance's product code count.
+    """
+    rows = []
+    for path in sorted(OPENFDA.glob("device-registrationlisting-*.json")):
+        for record in load_json(path):
+            roles = {ROLE[kind] for kind in record.get("establishment_type") or [] if kind in ROLE}
+            number = re.sub(r"S\d+$", "", (record.get("k_number") or record.get("pma_number") or "").strip().upper())
+            registration = ((record.get("registration") or {}).get("registration_number") or "").lstrip("0")
+            if roles and number and registration:
+                rows.append((number, registration, "complaint" in roles))
+    listed = pd.DataFrame(rows, columns=["number", "reg", "complaint"]).drop_duplicates()
+    site_company = pd.read_parquet(PRED / "site_company.parquet")
+    company_of_site = {
+        site_key[2:].lstrip("0"): company_key
+        for site_key, company_key in zip(site_company.site_key, site_company.company_key)
+        if site_key.startswith(SITE_KEY_PREFIX)
+    }
+    listed["co"] = listed.reg.map(company_of_site)
+    listed = listed.dropna(subset=["co"])
+    boxes = set(zip(box_names.firm_key, box_names.product_code))
+    # number -> (all companies that list it, those with the complaint-file role)
+    companies_of_number = {
+        number: (set(sites.co), set(sites.co[sites.complaint])) for number, sites in listed.groupby("number")
+    }
+
+    def listing_key(number: str, code: str) -> str | None:
+        if number not in companies_of_number:
+            return None
+        every, with_complaint_file = companies_of_number[number]
+        complaint_companies = sorted(company for company in with_complaint_file if (company, code) in boxes)
+        all_companies = sorted(company for company in every if (company, code) in boxes)
+        if len(complaint_companies) == 1:
+            return complaint_companies[0]
+        return all_companies[0] if len(all_companies) == 1 else None
+
+    return [listing_key(number, code) for number, code in zip(clearances.number, clearances.product_code)]
+
+
+def print_check(clearances: pd.DataFrame, citations: pd.DataFrame, box_names: pd.DataFrame) -> None:
+    """Check the links against the companies citing the clearance's own number (future reports; evaluation only)."""
+    n_citations = citations.groupby(["pma_pmn", "firm_key"]).size()
+    citing_companies = n_citations[n_citations >= MIN_CITATIONS].reset_index().groupby("pma_pmn").firm_key.apply(set)
+    checked = clearances[clearances.number.isin(citing_companies.index) & clearances.firm_key.notna()].copy()
+    for column in LINK_COLUMNS:
+        checked[column + "_ok"] = pd.Series(
+            [
+                key in citing_companies[number] if isinstance(key, str) else np.nan
+                for key, number in zip(checked[column], checked.number)
+            ],
+            index=checked.index,
+            dtype=float,
+        )
+    print(
+        f"check against own-number citations (n={len(checked):,} clearances; "
+        "correct share, all / 510(k) only = independent):"
+    )
+    for column in LINK_COLUMNS:
+        print(
+            f"  {column:12s} coverage {checked[column].notna().mean():.1%}  "
+            f"correct {checked[column + '_ok'].mean():.1%} / "
+            f"{checked[checked.kind == '510k'][column + '_ok'].mean():.1%}"
+        )
+    print("  final link by source:", checked.groupby("link").firm_key_ok.mean().round(3).to_dict())
+    in_panel_years = (
+        (clearances.day >= CHECK_FROM)
+        & (clearances.day < CHECK_TO)
+        & clearances.product_code.isin(set(box_names.product_code))
+    )
+    link_sources = clearances[in_panel_years].link.value_counts(dropna=False, normalize=True).round(3).to_dict()
+    print(
+        f"linked 2013-2020 (codes with MAUDE boxes): {clearances[in_panel_years].firm_key.notna().mean():.1%}; "
+        f"link source {link_sources}"
+    )
+
+
+def main() -> None:
+    """Link every clearance to a device box, print the check and write the linked clearances."""
+    clearances = load_clearances()
+    print("clearances:", clearances.kind.value_counts().to_dict(), flush=True)
+    box_names = pd.read_parquet(PRED / "box_names.parquet")
+    clearances["name_key"] = name_links(clearances, box_names)
+    citations = load_citations()
+    print(f"reports citing a 510(k) / PMA number: {len(citations):,}", flush=True)
+    clearances["learned_key"] = learned_links(clearances, citations)
+    clearances["list_key"] = listing_links(clearances, box_names)
+    clearances["link"] = np.select(
+        [clearances.learned_key.notna(), clearances.list_key.notna(), clearances.name_key.notna()],
+        ["learned", "listing", "name"],
+        cast(Any, None),  # no link: the type checker does not accept None as the default
+    )
+    clearances["firm_key"] = clearances.learned_key.fillna(clearances.list_key).fillna(clearances.name_key)
+    print_check(clearances, citations, box_names)
+    clearances = clearances.dropna(subset=["firm_key"])
+    clearances[OUTPUT_COLUMNS].to_parquet(OUT, index=False)
+    print(clearances.groupby("kind").size().to_dict())
+
+
+if __name__ == "__main__":
+    main()

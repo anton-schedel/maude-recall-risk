@@ -73,10 +73,11 @@ the judge run and an LLM; the list does not need them (EXPERIMENTS.md # 51).
 ## Adding an experiment
 
 ```python
-from bench import Bench, PARAMS_S, S
-B = Bench()
-B.run("my_variant", params=PARAMS_S, extra=my_frame, keys=["firm_key", "product_code", "T"])
-print(B.compare("my_variant", ref=S))          # development cohorts only; confirm=True opens 2019
+from bench import MODEL_S, PARAMS_S, Bench
+
+bench = Bench()
+bench.run("my_variant", params=PARAMS_S, extra=my_frame, keys=["firm_key", "product_code", "T"])
+print(bench.compare("my_variant", ref=MODEL_S))  # development cohorts only; confirm=True opens 2019
 ```
 
 Write the bar into `docs/prediction-baselines-2026-10.md` before the run, and add one line to `EXPERIMENTS.md` after it.
