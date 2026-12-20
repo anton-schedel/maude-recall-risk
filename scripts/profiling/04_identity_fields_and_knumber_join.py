@@ -10,200 +10,324 @@ d) reporting lag: date_of_event -> date_received on n=3000 (2024)
 
 Output: data/profile/deep_checks_<date>.json
 """
+
+import datetime
 import json
 import os
 import time
-import datetime
-import pathlib
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
+from pathlib import Path
+from typing import Any
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
-for line in (ROOT / ".env").read_text().splitlines():
-    if "=" in line and not line.strip().startswith("#"):
-        k, v = line.split("=", 1)
-        os.environ.setdefault(k.strip(), v.strip().strip('"'))
-API_KEY = os.environ.get("FDA_API_KEY")
+type Record = dict[str, Any]  # one record, or one whole answer, of the openFDA API
 
+ROOT = Path(__file__).resolve().parents[2]
 BASE = "https://api.fda.gov"
-OUT = ROOT / "data" / "profile" / f"deep_checks_{datetime.date.today().isoformat()}.json"
+SNAPSHOT = datetime.date.today().isoformat()
+OUT = ROOT / "data" / "profile" / f"deep_checks_{SNAPSHOT}.json"
+
 SLEEP = 0.3  # keyed tier: 240/min
-N_CALLS = 0
+TRIES = 3
+TIMEOUT_SECONDS = 60
+BLOCKED_WAIT_SECONDS = 30  # after "forbidden" or "too many requests"
+ERROR_WAIT_SECONDS = 5
+
+EMPTY_VALUES = ("", "N/A", "NA", "UNK", "UNKNOWN", "*")
+IDENTITY_YEARS = range(2016, 2027)
+IDENTITY_SKIPS = (0, 7000)
+IDENTITY_DEVICE_FIELDS = ["udi_di", "model_number", "catalog_number", "lot_number"]
+ANCHOR_RECALLS = [
+    "Z-1667-2025",
+    "Z-1609-2024",
+    "Z-0427-2026",
+    "Z-2334-2025",
+    "Z-0120-2021",
+    "Z-0610-2020",
+    "Z-1285-2024",
+    "Z-0094-2024",
+    "Z-0002-2025",
+    "Z-0154-2023",
+]
+K_NUMBERS_SHOWN = 5
+K_NUMBERS_CHECKED = 3
+LOOKBACK_YEARS = 2  # reports in the 24 months before the recall
+CLEARANCE_FILL_CODES = ("FRN", "QFG", "MEA")
+SUMMARY_REPORT_YEARS = range(2019, 2027)
+LAG_SKIPS = (0, 20000, 40000)
+MAX_LAG_DAYS = 3650
+LONG_LAG_DAYS = 180
 
 
-def api(ep, **params):
-    global N_CALLS
-    params["api_key"] = API_KEY
-    url = f"{BASE}/{ep}.json?" + urllib.parse.urlencode(params)
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(url, timeout=60) as r:
-                d = json.load(r)
-            N_CALLS += 1
-            time.sleep(SLEEP)
-            return d
-        except urllib.error.HTTPError as e:
-            N_CALLS += 1
-            if e.code == 404:
+class OpenFda:
+    """The openFDA API with a key: every call is counted and followed by a short wait."""
+
+    def __init__(self, api_key: str | None) -> None:
+        """Keep the key and start with no calls made."""
+        self.api_key = api_key
+        self.calls = 0
+
+    def get(self, endpoint: str, **params: str | int | None) -> Record | None:
+        """GET with retry; the parsed answer, None if nothing matches or every try fails."""
+        params["api_key"] = self.api_key
+        url = f"{BASE}/{endpoint}.json?" + urllib.parse.urlencode(params)
+        for _ in range(TRIES):
+            try:
+                with urllib.request.urlopen(url, timeout=TIMEOUT_SECONDS) as response:
+                    answer = json.load(response)
+                self.calls += 1
                 time.sleep(SLEEP)
-                return None
-            time.sleep(30 if e.code in (403, 429) else 5)
-        except Exception:
-            time.sleep(5)
-    return None
+                return answer
+            except urllib.error.HTTPError as error:
+                self.calls += 1
+                if error.code == 404:
+                    time.sleep(SLEEP)
+                    return None
+                time.sleep(BLOCKED_WAIT_SECONDS if error.code in (403, 429) else ERROR_WAIT_SECONDS)
+            except Exception:
+                time.sleep(ERROR_WAIT_SECONDS)
+        return None
+
+    def records(self, endpoint: str, search: str, skip: int = 0, limit: int = 1000) -> list[Record]:
+        """One page of the records that match a search."""
+        answer = self.get(endpoint, search=search, skip=skip, limit=limit)
+        return answer.get("results", []) if answer else []
+
+    def total(self, endpoint: str, search: str) -> int:
+        """Number of records that match a search."""
+        answer = self.get(endpoint, search=search, limit=1)
+        return answer["meta"]["results"]["total"] if answer else 0
+
+    def top_values(self, field: str, limit: int, search: str | None = None) -> list[Record]:
+        """The most frequent values of a report field with their record counts."""
+        if search is None:
+            answer = self.get("device/event", count=field, limit=limit)
+        else:
+            answer = self.get("device/event", count=field, limit=limit, search=search)
+        return answer["results"] if answer else []
 
 
-def recs(ep, search, skip=0, limit=1000):
-    d = api(ep, search=search, skip=skip, limit=limit)
-    return d.get("results", []) if d else []
+def load_env() -> None:
+    """Read the settings in .env into the environment (values already set stay)."""
+    for line in (ROOT / ".env").read_text().splitlines():
+        if "=" in line and not line.strip().startswith("#"):
+            name, value = line.split("=", 1)
+            os.environ.setdefault(name.strip(), value.strip().strip('"'))
 
 
-def total(ep, search):
-    d = api(ep, search=search, limit=1)
-    return d["meta"]["results"]["total"] if d else 0
-
-
-def nonempty(v):
-    if v is None:
+def nonempty(value: object) -> bool:
+    """Whether a field holds a real value (not missing, blank, a placeholder or an empty list)."""
+    if value is None:
         return False
-    if isinstance(v, str):
-        return v.strip() not in ("", "N/A", "NA", "UNK", "UNKNOWN", "*")
-    if isinstance(v, (list, dict)):
-        return len(v) > 0
+    if isinstance(value, str):
+        return value.strip() not in EMPTY_VALUES
+    if isinstance(value, (list, dict)):
+        return len(value) > 0
     return True
 
 
-out = {"snapshot_date": datetime.date.today().isoformat()}
+def year_range(year: int) -> str:
+    """Search term for all reports received in one calendar year."""
+    return f"date_received:[{year}0101 TO {year}1231]"
 
-# -------------------------------------------------- a) identity fill, n=2000/yr
-print("== a) identity fields per year (n=2000)", flush=True)
-ident = {}
-for y in range(2016, 2027):
-    sample = []
-    for skip in (0, 7000):
-        sample.extend(recs("device/event", f"date_received:[{y}0101 TO {y}1231]", skip))
-    n = len(sample)
-    if not n:
-        continue
-    devs = [(r.get("device") or [{}])[0] for r in sample]
-    ident[y] = {
-        "n": n,
-        "udi_di": round(sum(nonempty(d.get("udi_di")) for d in devs) / n, 3),
-        "model_number": round(sum(nonempty(d.get("model_number")) for d in devs) / n, 3),
-        "catalog_number": round(sum(nonempty(d.get("catalog_number")) for d in devs) / n, 3),
-        "lot_number": round(sum(nonempty(d.get("lot_number")) for d in devs) / n, 3),
-        "pma_pmn_number": round(sum(nonempty(r.get("pma_pmn_number")) for r in sample) / n, 3),
-        "summary_flag_Y": round(sum(r.get("summary_report_flag") == "Y" for r in sample) / n, 3),
+
+def first_device(record: Record) -> Record:
+    """The first device of a report, an empty record if it has none."""
+    return (record.get("device") or [{}])[0]
+
+
+def identity_by_year(api: OpenFda) -> dict[int, Record]:
+    """a) Share of sampled reports with each identity field, per year (years without a sample are left out)."""
+    identity: dict[int, Record] = {}
+    for year in IDENTITY_YEARS:
+        sample: list[Record] = []
+        for skip in IDENTITY_SKIPS:
+            sample.extend(api.records("device/event", year_range(year), skip))
+        size = len(sample)
+        if not size:
+            continue
+        devices = [first_device(record) for record in sample]
+        identity[year] = {
+            "n": size,
+            **{
+                name: round(sum(nonempty(device.get(name)) for device in devices) / size, 3)
+                for name in IDENTITY_DEVICE_FIELDS
+            },
+            "pma_pmn_number": round(sum(nonempty(record.get("pma_pmn_number")) for record in sample) / size, 3),
+            "summary_flag_Y": round(sum(record.get("summary_report_flag") == "Y" for record in sample) / size, 3),
+        }
+        print(f"  {year}: {identity[year]}", flush=True)
+    return identity
+
+
+def reports_of_k_number(api: OpenFda, k_number: str, initiated: str) -> Record:
+    """Reports that carry one K-number: all, those in the 24 months before the recall, and their top firms."""
+    total = api.total("device/event", f'pma_pmn_number:"{k_number}"')
+    before_recall = 0
+    if initiated and total:
+        window_start = str(int(initiated[:4]) - LOOKBACK_YEARS) + initiated[4:8]
+        before_recall = api.total(
+            "device/event", f'pma_pmn_number:"{k_number}" AND date_received:[{window_start} TO {initiated}]'
+        )
+    firms: list[tuple[str, int]] = []
+    if total:
+        sample = api.records("device/event", f'pma_pmn_number:"{k_number}"', limit=20)
+        firms = list(Counter(first_device(record).get("manufacturer_d_name", "?") for record in sample).most_common(2))
+    return {"maude_total": total, "maude_24mo_pre": before_recall, "top_firms": firms}
+
+
+def k_number_join(api: OpenFda) -> dict[str, Record]:
+    """b) For each anchor recall: its K-numbers and the reports that carry them."""
+    checks: dict[str, Record] = {}
+    for recall_number in ANCHOR_RECALLS:
+        found = api.records("device/recall", f'product_res_number.exact:"{recall_number}"', limit=1) or api.records(
+            "device/recall", f'product_res_number:"{recall_number}"', limit=1
+        )
+        if not found:
+            checks[recall_number] = {"error": "recall not found"}
+            continue
+        recall = found[0]
+        k_numbers = recall.get("k_numbers") or []
+        openfda_k_numbers = (recall.get("openfda") or {}).get("k_number") or []
+        if isinstance(openfda_k_numbers, str):
+            openfda_k_numbers = [openfda_k_numbers]
+        initiated = (recall.get("event_date_initiated") or "").replace("-", "")[:8]
+        entry: Record = {
+            "firm": recall.get("recalling_firm"),
+            "code": recall.get("product_code"),
+            "initiated": recall.get("event_date_initiated"),
+            "k_numbers": k_numbers[:K_NUMBERS_SHOWN],
+            "openfda_k": openfda_k_numbers[:K_NUMBERS_SHOWN],
+            "per_k": {},
+        }
+        for k_number in (k_numbers or openfda_k_numbers)[:K_NUMBERS_CHECKED]:
+            reports = reports_of_k_number(api, k_number, initiated)
+            entry["per_k"][k_number] = reports
+            print(
+                f"  {recall_number} {k_number}: total {reports['maude_total']}, "
+                f"24mo-pre {reports['maude_24mo_pre']}, firms {reports['top_firms']}",
+                flush=True,
+            )
+        checks[recall_number] = entry
+    return checks
+
+
+def clearance_fill_by_code(api: OpenFda) -> dict[str, Record]:
+    """How many infusion reports carry any pma_pmn_number, per key code (codes without a sample are left out)."""
+    fill: dict[str, Record] = {}
+    for code in CLEARANCE_FILL_CODES:
+        sample = api.records(
+            "device/event",
+            f"device.device_report_product_code:{code} AND date_received:[20200101 TO 20261231]",
+            limit=1000,
+        )
+        if sample:
+            share = sum(nonempty(record.get("pma_pmn_number")) for record in sample) / len(sample)
+            values = Counter(
+                record.get("pma_pmn_number") for record in sample if nonempty(record.get("pma_pmn_number"))
+            )
+            fill[code] = {"n": len(sample), "share": round(share, 3), "top_values": values.most_common(5)}
+            print(f"  {code}: pma_pmn fill {share:.0%}, top {values.most_common(3)}", flush=True)
+    return fill
+
+
+def summary_reports_per_year(api: OpenFda) -> dict[int, int]:
+    """c) Number of summary reports received per year."""
+    per_year: dict[int, int] = {}
+    for year in SUMMARY_REPORT_YEARS:
+        per_year[year] = api.total("device/event", f'summary_report_flag:"Y" AND {year_range(year)}')
+        print(f"  summary reports {year}: {per_year[year]:,}", flush=True)
+    return per_year
+
+
+def summarized_events_2024(api: OpenFda) -> Record | None:
+    """c) How many events one summary report of 2024 stands for; None if the sample has none."""
+    sample = api.records("device/event", f'summary_report_flag:"Y" AND {year_range(2024)}', limit=500)
+    counts = [
+        int(record["noe_summarized"])
+        for record in sample
+        if str(record.get("noe_summarized", "")).isdigit() and int(record["noe_summarized"]) > 0
+    ]
+    counts.sort()
+    if not counts:
+        return None
+    return {
+        "n": len(counts),
+        "median": counts[len(counts) // 2],
+        "p90": counts[int(len(counts) * 0.9)],
+        "max": counts[-1],
+        "sum": sum(counts),
     }
-    print(f"  {y}: {ident[y]}", flush=True)
-out["identity_by_year"] = ident
 
-# -------------------------------------------------- b) K-number join on anchors
-print("== b) K-number join validation", flush=True)
-ANCHORS = ["Z-1667-2025", "Z-1609-2024", "Z-0427-2026", "Z-2334-2025",
-           "Z-0120-2021", "Z-0610-2020", "Z-1285-2024", "Z-0094-2024",
-           "Z-0002-2025", "Z-0154-2023"]
-kcheck = {}
-for rn in ANCHORS:
-    rec = recs("device/recall", f'product_res_number.exact:"{rn}"', limit=1) or \
-          recs("device/recall", f'product_res_number:"{rn}"', limit=1)
-    if not rec:
-        kcheck[rn] = {"error": "recall not found"}
-        continue
-    r = rec[0]
-    ks = r.get("k_numbers") or []
-    ok = (r.get("openfda") or {}).get("k_number") or []
-    if isinstance(ok, str):
-        ok = [ok]
-    init = (r.get("event_date_initiated") or "").replace("-", "")[:8]
-    entry = {
-        "firm": r.get("recalling_firm"),
-        "code": r.get("product_code"),
-        "initiated": r.get("event_date_initiated"),
-        "k_numbers": ks[:5],
-        "openfda_k": ok[:5],
-        "per_k": {},
+
+def reporting_lag_2024(api: OpenFda) -> Record | None:
+    """d) Days from the event to the receipt of the report, on a sample of 2024; None without valid dates."""
+    sample: list[Record] = []
+    for skip in LAG_SKIPS:
+        sample.extend(api.records("device/event", year_range(2024), skip))
+    lags: list[int] = []
+    for record in sample:
+        event_date, received_date = record.get("date_of_event"), record.get("date_received")
+        if event_date and received_date and len(event_date) == 8 and len(received_date) == 8:
+            try:
+                event_day = datetime.date(int(event_date[:4]), int(event_date[4:6]), int(event_date[6:8]))
+                received_day = datetime.date(int(received_date[:4]), int(received_date[4:6]), int(received_date[6:8]))
+                lag = (received_day - event_day).days
+                if 0 <= lag <= MAX_LAG_DAYS:
+                    lags.append(lag)
+            except ValueError:
+                pass
+    lags.sort()
+    if not lags:
+        return None
+    return {
+        "n": len(lags),
+        "median": lags[len(lags) // 2],
+        "p75": lags[int(len(lags) * 0.75)],
+        "p90": lags[int(len(lags) * 0.9)],
+        "share_gt_180d": round(sum(lag > LONG_LAG_DAYS for lag in lags) / len(lags), 3),
     }
-    for k in (ks or ok)[:3]:
-        tot = total("device/event", f'pma_pmn_number:"{k}"')
-        pre = 0
-        if init and tot:
-            y0 = str(int(init[:4]) - 2) + init[4:8]
-            pre = total("device/event", f'pma_pmn_number:"{k}" AND date_received:[{y0} TO {init}]')
-        firms = []
-        if tot:
-            sample = recs("device/event", f'pma_pmn_number:"{k}"', limit=20)
-            firms = list(Counter((s.get("device") or [{}])[0].get("manufacturer_d_name", "?")
-                                 for s in sample).most_common(2))
-        entry["per_k"][k] = {"maude_total": tot, "maude_24mo_pre": pre, "top_firms": firms}
-        print(f"  {rn} {k}: total {tot}, 24mo-pre {pre}, firms {firms}", flush=True)
-    kcheck[rn] = entry
-out["k_join"] = kcheck
 
-# how many infusion reports carry any pma_pmn_number (per key codes)
-for code in ("FRN", "QFG", "MEA"):
-    sample = recs("device/event", f"device.device_report_product_code:{code} AND date_received:[20200101 TO 20261231]", limit=1000)
-    if sample:
-        share = sum(nonempty(r.get("pma_pmn_number")) for r in sample) / len(sample)
-        vals = Counter(r.get("pma_pmn_number") for r in sample if nonempty(r.get("pma_pmn_number")))
-        out.setdefault("pma_fill_by_code", {})[code] = {
-            "n": len(sample), "share": round(share, 3), "top_values": vals.most_common(5)}
-        print(f"  {code}: pma_pmn fill {share:.0%}, top {vals.most_common(3)}", flush=True)
 
-# -------------------------------------------------- c) new fields
-print("== c) new-field distributions", flush=True)
-d = api("device/event", count="patient.sequence_number_outcome.exact", limit=30)
-out["patient_outcomes"] = d["results"] if d else []
-d = api("device/event", count="product_problems.exact", limit=25,
-        search="device.device_report_product_code:FRN")
-out["frn_product_problems"] = d["results"] if d else []
-d = api("device/event", count="type_of_report.exact", limit=15)
-out["type_of_report"] = d["results"] if d else []
+def main() -> None:
+    """Run the four checks in order and write the result."""
+    load_env()
+    api = OpenFda(os.environ.get("FDA_API_KEY"))
+    out: Record = {"snapshot_date": SNAPSHOT}
 
-summ = {}
-for y in range(2019, 2027):
-    yr = f"date_received:[{y}0101 TO {y}1231]"
-    n_sum = total("device/event", f'summary_report_flag:"Y" AND {yr}')
-    summ[y] = n_sum
-    print(f"  summary reports {y}: {n_sum:,}", flush=True)
-out["summary_reports_per_year"] = summ
-# noe_summarized: how many events does one summary report represent?
-sample = recs("device/event", 'summary_report_flag:"Y" AND date_received:[20240101 TO 20241231]', limit=500)
-noe = [int(r["noe_summarized"]) for r in sample
-       if str(r.get("noe_summarized", "")).isdigit() and int(r["noe_summarized"]) > 0]
-noe.sort()
-if noe:
-    out["noe_summarized_2024"] = {
-        "n": len(noe), "median": noe[len(noe) // 2],
-        "p90": noe[int(len(noe) * .9)], "max": noe[-1], "sum": sum(noe)}
-    print(f"  noe_summarized 2024: {out['noe_summarized_2024']}", flush=True)
+    print("== a) identity fields per year (n=2000)", flush=True)
+    out["identity_by_year"] = identity_by_year(api)
 
-# -------------------------------------------------- d) reporting lag
-print("== d) reporting lag", flush=True)
-sample = []
-for skip in (0, 20000, 40000):
-    sample.extend(recs("device/event", "date_received:[20240101 TO 20241231]", skip))
-lags = []
-for r in sample:
-    de, dr = r.get("date_of_event"), r.get("date_received")
-    if de and dr and len(de) == 8 and len(dr) == 8:
-        try:
-            d0 = datetime.date(int(de[:4]), int(de[4:6]), int(de[6:8]))
-            d1 = datetime.date(int(dr[:4]), int(dr[4:6]), int(dr[6:8]))
-            lag = (d1 - d0).days
-            if 0 <= lag <= 3650:
-                lags.append(lag)
-        except ValueError:
-            pass
-lags.sort()
-if lags:
-    out["reporting_lag_days_2024"] = {
-        "n": len(lags), "median": lags[len(lags) // 2],
-        "p75": lags[int(len(lags) * .75)], "p90": lags[int(len(lags) * .9)],
-        "share_gt_180d": round(sum(l > 180 for l in lags) / len(lags), 3)}
-    print(f"  lag 2024: {out['reporting_lag_days_2024']}", flush=True)
+    print("== b) K-number join validation", flush=True)
+    out["k_join"] = k_number_join(api)
+    clearance_fill = clearance_fill_by_code(api)
+    if clearance_fill:
+        out["pma_fill_by_code"] = clearance_fill
 
-out["api_calls"] = N_CALLS
-OUT.write_text(json.dumps(out, indent=1))
-print(f"DONE {N_CALLS} calls -> {OUT}", flush=True)
+    print("== c) new-field distributions", flush=True)
+    out["patient_outcomes"] = api.top_values("patient.sequence_number_outcome.exact", 30)
+    out["frn_product_problems"] = api.top_values(
+        "product_problems.exact", 25, search="device.device_report_product_code:FRN"
+    )
+    out["type_of_report"] = api.top_values("type_of_report.exact", 15)
+    out["summary_reports_per_year"] = summary_reports_per_year(api)
+    summarized = summarized_events_2024(api)
+    if summarized:
+        out["noe_summarized_2024"] = summarized
+        print(f"  noe_summarized 2024: {out['noe_summarized_2024']}", flush=True)
+
+    print("== d) reporting lag", flush=True)
+    lag = reporting_lag_2024(api)
+    if lag:
+        out["reporting_lag_days_2024"] = lag
+        print(f"  lag 2024: {out['reporting_lag_days_2024']}", flush=True)
+
+    out["api_calls"] = api.calls
+    OUT.write_text(json.dumps(out, indent=1))
+    print(f"DONE {api.calls} calls -> {OUT}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
