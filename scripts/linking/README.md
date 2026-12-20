@@ -194,6 +194,10 @@ firm guard from that column and silently lost name variants. Cap removed, chain 
     `--set repeat_recalls` = E2: every (follow-up recall B, prior recall A) pair, judge decides
     SAME_PROBLEM / RELATED / DIFFERENT + expansion. Run 2026-09-13 with Qwen3.8 Flash Next and
     Gemma 4 31B (48,178 pairs, 7,500 events).
+    Repaired 2026-12-20, no stored result affected: the mode had stopped on an assertion since the four-question
+    prompt of the later sets was added, and a fresh draw followed the later 60-month default. The draw now uses the
+    36 months of the run and a fixed order (newest earlier recall first, same day by event number); it gives the
+    48,178 pairs of the stored sample again, with other pair ids only among earlier recalls of the same day.
   - **11** `--set repeat_recalls`: per-event repeat share by class and model, model agreement,
     MiniLM reason-sim cross-check -> `candidates/repeat_recalls_summary.json`.
   - `rules.prior_recalls()` (shared prior-recall table), `rules.load_env()`.

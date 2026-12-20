@@ -559,6 +559,10 @@ def score_pools(model: SentenceTransformer, pools: PoolInputs) -> tuple[pd.DataF
     narratives, meta = pools.narratives, pools.meta
     print(f"embedding {len(narratives):,} narratives ...", flush=True)
     embeddings = embed_chunked(model, narratives.narrative)
+    if SET:
+        # the text is large (about 1 GB for the first-recall set) and not needed any more: free it before the pairs
+        # are scored; the sample mode still needs it for the graded pairs and the candidate listing
+        narratives.drop(columns=["narrative"], inplace=True)
     row_of_report = {key: position for position, key in enumerate(narratives.mdr_report_key.tolist())}
     print("embedding recall reasons ...", flush=True)
     events = list(meta.keys())

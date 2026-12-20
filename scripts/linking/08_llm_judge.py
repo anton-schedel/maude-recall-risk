@@ -118,6 +118,9 @@ COMPACT_FIELDS_REPEAT = ["pair_id", "relation", "expansion", "confidence"]
 COMPACT_FIELDS_STRATIFIED = ["pair_id", "device_match", "problem_match", "confidence"]
 REDACTION = r"\(B\)\(\d\)"
 MIN_NARRATIVE_CHARS = 20  # below this a report has no usable event description
+# the repeat test compares a recall with the recalls of the 36 months before it (run of 2026-09-13), not with the
+# 60 months that the later rules use as their default
+REPEAT_WINDOW_DAYS = 1095
 # v1.0: full text (2.7% exceeded the old 1,500 cap; the cut part was the conclusion)
 NARRATIVE_CHARS = 6000
 # entries beyond the 15 most recent keep id, date and product only (chronic lines like Alaris have up to ~90)
@@ -452,7 +455,9 @@ def build_repeat_sample(files: Files) -> pd.DataFrame:
     before B). Recall-level texts only; the judge never sees reports here.
     """
     keys = load_event_keys()
-    prior = prior_recalls(keys).sort_values(["ev", "init_p"], ascending=[True, False]).reset_index(drop=True)
+    # newest earlier recall first; earlier recalls of the same day by event number, so that the order is fixed
+    prior = prior_recalls(keys, REPEAT_WINDOW_DAYS).sort_values(["ev", "init_p", "ev_p"], ascending=[True, False, True])
+    prior = prior.reset_index(drop=True)
     recalls, _ = load_recalls()
     rows = []
     pair: Any
@@ -678,9 +683,8 @@ def with_known_questions(base: str) -> str:
 def instruction(set_name: str, output_format: str) -> str:
     """Return the instruction the judge of a set receives, in the given answer format."""
     text = INSTR_REPEAT if set_name == "repeat_recalls" else INSTR
-    four_questions = with_known_questions(text)
     if set_name in PAIR_SETS:
-        text = four_questions
+        text = with_known_questions(text)
     if output_format == "compact":
         # same questions and labels, only the answer shape changes: positional arrays, no keys, no rationale
         fields = compact_fields(set_name)
