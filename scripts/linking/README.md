@@ -47,7 +47,7 @@ FEI-anchored positive names + LLM-judged cross-firm pairs → `data/linking/name
 
 Unguarded token counts are kept as `*_raw` columns for transparency.
 
-### Pair-level sanity audit (archive/03_tier_sanity_audit.py, 2026-09-02, 30 events per sub-tier; v3 labels: T2 = premarket, T3 = catalog/model/brand/gs1, T1_lot = T1_token)
+### Pair-level sanity audit (`03_tier_sanity_audit.py`, removed, see below; 2026-09-02, 30 events per sub-tier; v3 labels: T2 = premarket, T3 = catalog/model/brand/gs1, T1_lot = T1_token)
 Manufacturer agreement of actually matched report↔recall pairs (fuzzy name ≥70 or exact FEI):
 T4_fei 100%, T4_name 100% (by construction), T3_gs1 87%, T3_catmodel 87%, T3_brand 74%,
 T1_udi 71%, T1_lot 73%, T2 73%, **T5_code 12%**. Inspection shows the "disagreements" in
@@ -140,13 +140,15 @@ the archived scripts keep their old numbers):
   rewrites only booklet, codebook and zip (G2 rebuilt this way; G1 keeps its first package with the Excel sheet).
 - `15_gold_collect_answers.py` — reads the returned booklets (`--set g2 file1.html file2.html ...`), checks every answer
   against its drop-down options, writes `data/gold/<set>/<set>_human_answers.csv` (PRIVATE with the key).
-- `archive/` — superseded or one-off scripts kept for reproducibility, their outputs in
-  `data/linking/archive/`: `03_tier_sanity_audit.py` (v3 pair audit, `tier_sanity_audit.json`
-  carries v3 labels), `09_ambiguity_and_window.py` (competitor recalls / lead time / window study of
-  2026-09-06, `ambiguity_window_summary.json`; needs a v6 re-run of
-  `identifier_coverage_events_windows.csv` before it can run again), `12_post_recall_reporting.py`
-  (echo profile ±24 m, `post_recall_reporting.json`, superseded by 03 `DIRECTION=post`'s
-  `echo_12m_after_vs_before`), `run_judge_loop.sh` (pause/resume loop for the `claude` CLI usage window).
+- Removed on 2026-12-20: the folder `archive/` with four superseded one-off scripts. They belonged to earlier
+  versions of the data and could no longer run. They stay in the git history as they ran
+  (`git show 4e5a456:scripts/linking/archive/<name>`), their outputs stay in `data/linking/archive/`:
+  `03_tier_sanity_audit.py` (v3 pair audit, `tier_sanity_audit.json` carries v3 labels),
+  `09_ambiguity_and_window.py` (competitor recalls / lead time / window study of 2026-09-06,
+  `ambiguity_window_summary.json`), `12_post_recall_reporting.py` (echo profile ±24 m,
+  `post_recall_reporting.json`, superseded by 03 `DIRECTION=post`'s `echo_12m_after_vs_before`),
+  `run_judge_loop.sh` (pause/resume loop for the `claude` CLI usage window, written for the judge script under
+  its earlier name).
 - Not produced by a numbered script (ad hoc, documented in the notes): `data/linking/echo/`,
   `data/linking/morpheus/`, `candidates/keys_first_recall_all.parquet`.
 - Housekeeping 2026-09-14: smoke outputs, superseded subsets and run logs deleted; the
@@ -170,7 +172,7 @@ firm guard from that column and silently lost name variants. Cap removed, chain 
 
 ## Echo, report integrity and the LLM judge on Morpheus (2026-09-08 → 2026-09-14)
 
-- Post-recall reporting echo (archive/12, 2026-09-08): device-level reports per month from -24 to
+- Post-recall reporting echo (`12_post_recall_reporting.py`, removed, see above; 2026-09-08): device-level reports per month from -24 to
   +24 around initiation vs the category baseline (3,919 events): median 12 m after/before ratio 1.24
   (baseline 1.10); 31% of events more than double, 16% more than 5×; the median profile peaks in the
   initiation month. Output `data/linking/archive/post_recall_reporting.json`; same ratio now in
