@@ -22,129 +22,224 @@ Output layout: data/freeze/2026-08-31/
   filtered/event_all/<quarter>-<part>.jsonl.gz
   freeze_manifest.jsonl
 """
+
 import gzip
 import hashlib
 import io
 import json
-import pathlib
 import time
 import urllib.request
 import zipfile
+from pathlib import Path
+from typing import Any, Literal, NamedTuple
+
+type Record = dict[str, Any]  # one openFDA record, or one line of the manifest
+type DownloadStatus = Literal["cached", "downloaded"]
 
 FREEZE_DATE = "2026-08-31"
-CODES = {"FRN", "QFG", "OYC", "LZG", "LKK", "MEA", "MEB", "LZH",
-         "QJY", "MRH", "LDR", "OPP", "FIH", "LZF"}
+INFUSION_PRODUCT_CODES = {
+    "FRN",
+    "QFG",
+    "OYC",
+    "LZG",
+    "LKK",
+    "MEA",
+    "MEB",
+    "LZH",
+    "QJY",
+    "MRH",
+    "LDR",
+    "OPP",
+    "FIH",
+    "LZF",
+}
 YEARS = set(range(2013, 2027))
 
-ROOT = pathlib.Path(__file__).resolve().parents[2]
+DOWNLOAD_INDEX_URL = "https://api.fda.gov/download.json"
+USER_AGENT = "thesis-freeze/1.0"
+CHUNK_BYTES = 1 << 20
+DOWNLOAD_TRIES = 5
+DOWNLOAD_TIMEOUT_SECONDS = 300
+INDEX_TIMEOUT_SECONDS = 120
+RETRY_WAIT_SECONDS = 10  # multiplied by the number of the failed try
+
+ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "data" / "freeze" / FREEZE_DATE
-RAW_EV = BASE / "raw_bulk" / "event"
-VIEW_ALL = BASE / "filtered" / "event_all"
-for p in (RAW_EV, VIEW_ALL):
-    p.mkdir(parents=True, exist_ok=True)
+RAW_BULK_DIR = BASE / "raw_bulk"
+RAW_EVENT_DIR = RAW_BULK_DIR / "event"
+EVENT_VIEW_DIR = BASE / "filtered" / "event_all"
 MANIFEST = BASE / "freeze_manifest.jsonl"
 
 
-def log_manifest(entry):
-    with open(MANIFEST, "a") as fh:
-        fh.write(json.dumps(entry) + "\n")
+class PartitionCounts(NamedTuple):
+    """Record counts of one event partition."""
+
+    records: int
+    in_scope: int  # records with an infusion product code
 
 
-def download(url, dest, tries=5):
-    if dest.exists() and dest.stat().st_size > 0:
+def log_manifest(entry: Record) -> None:
+    """Append one line to the manifest."""
+    with open(MANIFEST, "a") as handle:
+        handle.write(json.dumps(entry) + "\n")
+
+
+def download(url: str, destination: Path, tries: int = DOWNLOAD_TRIES) -> DownloadStatus:
+    """Download a file unless it is already there; retry with a growing wait."""
+    if destination.exists() and destination.stat().st_size > 0:
         return "cached"
-    tmp = dest.with_suffix(dest.suffix + ".part")
-    for i in range(tries):
+    partial = destination.with_suffix(destination.suffix + ".part")
+    for attempt in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "thesis-freeze/1.0"})
-            with urllib.request.urlopen(req, timeout=300) as r, open(tmp, "wb") as out:
+            request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with (
+                urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT_SECONDS) as response,
+                open(partial, "wb") as out,
+            ):
                 while True:
-                    chunk = r.read(1 << 20)
+                    chunk = response.read(CHUNK_BYTES)
                     if not chunk:
                         break
                     out.write(chunk)
-            tmp.rename(dest)
+            partial.rename(destination)
             return "downloaded"
-        except Exception as e:
-            print(f"  retry {i+1} {url}: {e}", flush=True)
-            time.sleep(10 * (i + 1))
+        except Exception as error:
+            print(f"  retry {attempt + 1} {url}: {error}", flush=True)
+            time.sleep(RETRY_WAIT_SECONDS * (attempt + 1))
     raise RuntimeError(f"download failed: {url}")
 
 
-def sha256(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+def sha256(path: Path) -> str:
+    """Checksum of a file, read in chunks."""
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(CHUNK_BYTES), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
-def in_scope(rec):
-    for d in rec.get("device") or []:
-        if (d.get("device_report_product_code") or "").strip().upper() in CODES:
+def in_scope(record: Record) -> bool:
+    """Whether any device of the report has an infusion product code."""
+    for device in record.get("device") or []:
+        if (device.get("device_report_product_code") or "").strip().upper() in INFUSION_PRODUCT_CODES:
             return True
     return False
 
 
-def quarter_of(url):
+def quarter_of(url: str) -> tuple[str, str]:
+    """Quarter and part name of an event partition, taken from its address."""
     parts = url.rstrip("/").split("/")
     return parts[-2], parts[-1].replace(".json.zip", "")
 
 
-def main():
-    with urllib.request.urlopen("https://api.fda.gov/download.json", timeout=120) as r:
-        dl = json.load(r)["results"]["device"]
+def read_download_index() -> Record:
+    """The openFDA list of bulk files for the device endpoints."""
+    with urllib.request.urlopen(DOWNLOAD_INDEX_URL, timeout=INDEX_TIMEOUT_SECONDS) as response:
+        return json.load(response)["results"]["device"]
 
-    log_manifest({"type": "freeze_header", "freeze_date": FREEZE_DATE,
-                  "codes": sorted(CODES), "years": [min(YEARS), max(YEARS)],
-                  "views": ["event_all"],
-                  "export_dates": {ep: dl[ep].get("export_date")
-                                   for ep in ("event", "recall", "enforcement")}})
 
-    for ep in ("recall", "enforcement"):
-        url = dl[ep]["partitions"][0]["file"]
-        dest = BASE / "raw_bulk" / f"device-{ep}.json.zip"
-        status = download(url, dest)
-        log_manifest({"type": ep, "file": url, "status": status,
-                      "sha256": sha256(dest), "bytes": dest.stat().st_size})
-        print(f"{ep}: {status} {dest.stat().st_size/1e6:.0f} MB", flush=True)
+def log_header(download_index: Record) -> None:
+    """Write the header line of this run: the freeze settings and the export date of each endpoint."""
+    log_manifest(
+        {
+            "type": "freeze_header",
+            "freeze_date": FREEZE_DATE,
+            "codes": sorted(INFUSION_PRODUCT_CODES),
+            "years": [min(YEARS), max(YEARS)],
+            "views": ["event_all"],
+            "export_dates": {
+                endpoint: download_index[endpoint].get("export_date") for endpoint in ("event", "recall", "enforcement")
+            },
+        }
+    )
 
-    parts = [p["file"] for p in dl["event"]["partitions"]
-             if any(f"/{y}q" in p["file"] for y in YEARS)]
-    parts.sort()
-    print(f"event partitions selected: {len(parts)}", flush=True)
 
-    tot_all = tot_inf = 0
-    for i, url in enumerate(parts):
-        q, name = quarter_of(url)
-        raw = RAW_EV / f"{q}-{name}.json.zip"
-        out_all = VIEW_ALL / f"{q}-{name}.jsonl.gz"
-        if out_all.exists():
+def freeze_whole_file(endpoint: str, download_index: Record) -> None:
+    """Freeze the single bulk file of the recall or the enforcement endpoint."""
+    url = download_index[endpoint]["partitions"][0]["file"]
+    destination = RAW_BULK_DIR / f"device-{endpoint}.json.zip"
+    status = download(url, destination)
+    log_manifest(
+        {
+            "type": endpoint,
+            "file": url,
+            "status": status,
+            "sha256": sha256(destination),
+            "bytes": destination.stat().st_size,
+        }
+    )
+    print(f"{endpoint}: {status} {destination.stat().st_size / 1e6:.0f} MB", flush=True)
+
+
+def event_partition_urls(download_index: Record) -> list[str]:
+    """Addresses of the event partitions of the frozen years, sorted."""
+    urls = [
+        partition["file"]
+        for partition in download_index["event"]["partitions"]
+        if any(f"/{year}q" in partition["file"] for year in YEARS)
+    ]
+    urls.sort()
+    return urls
+
+
+def freeze_event_partition(url: str, raw_zip: Path, view_file: Path) -> PartitionCounts:
+    """Download one event partition, write all its records to the working view and log the partition."""
+    status = download(url, raw_zip)
+    digest = sha256(raw_zip)
+    with zipfile.ZipFile(raw_zip) as archive, archive.open(archive.namelist()[0]) as handle:
+        data = json.load(io.TextIOWrapper(handle, encoding="utf-8"))
+    results = data.get("results", [])
+    kept = 0
+    temporary = view_file.with_suffix(".tmp")
+    with gzip.open(temporary, "wt", encoding="utf-8") as view:
+        for record in results:
+            view.write(json.dumps(record, separators=(",", ":")) + "\n")
+            if in_scope(record):
+                kept += 1
+    temporary.rename(view_file)
+    log_manifest(
+        {
+            "type": "event_partition",
+            "file": url,
+            "status": status,
+            "sha256": digest,
+            "bytes": raw_zip.stat().st_size,
+            "records": len(results),
+            "kept_in_scope": kept,
+        }
+    )
+    return PartitionCounts(records=len(results), in_scope=kept)
+
+
+def main() -> None:
+    """Freeze the recall and enforcement files and every event partition that is not done yet."""
+    for folder in (RAW_EVENT_DIR, EVENT_VIEW_DIR):
+        folder.mkdir(parents=True, exist_ok=True)
+
+    download_index = read_download_index()
+    log_header(download_index)
+    for endpoint in ("recall", "enforcement"):
+        freeze_whole_file(endpoint, download_index)
+
+    urls = event_partition_urls(download_index)
+    print(f"event partitions selected: {len(urls)}", flush=True)
+
+    total_records = total_in_scope = 0
+    for position, url in enumerate(urls):
+        quarter, name = quarter_of(url)
+        view_file = EVENT_VIEW_DIR / f"{quarter}-{name}.jsonl.gz"
+        if view_file.exists():
             continue
-        status = download(url, raw)
-        digest = sha256(raw)
-        with zipfile.ZipFile(raw) as zf:
-            with zf.open(zf.namelist()[0]) as fh:
-                data = json.load(io.TextIOWrapper(fh, encoding="utf-8"))
-        results = data.get("results", [])
-        n, kept = len(results), 0
-        tmp_all = out_all.with_suffix(".tmp")
-        with gzip.open(tmp_all, "wt", encoding="utf-8") as ga:
-            for rec in results:
-                ga.write(json.dumps(rec, separators=(",", ":")) + "\n")
-                if in_scope(rec):
-                    kept += 1
-        tmp_all.rename(out_all)
-        del data, results
-        tot_all += n
-        tot_inf += kept
-        log_manifest({"type": "event_partition", "file": url, "status": status,
-                      "sha256": digest, "bytes": raw.stat().st_size,
-                      "records": n, "kept_in_scope": kept})
-        print(f"[{i+1}/{len(parts)}] {q}-{name}: {n:,} records, in-scope {kept:,} "
-              f"(totals all {tot_all:,} / infusion {tot_inf:,})", flush=True)
+        counts = freeze_event_partition(url, RAW_EVENT_DIR / f"{quarter}-{name}.json.zip", view_file)
+        total_records += counts.records
+        total_in_scope += counts.in_scope
+        print(
+            f"[{position + 1}/{len(urls)}] {quarter}-{name}: {counts.records:,} records, in-scope {counts.in_scope:,} "
+            f"(totals all {total_records:,} / infusion {total_in_scope:,})",
+            flush=True,
+        )
 
-    print(f"DONE. This run: all {tot_all:,}, infusion {tot_inf:,}", flush=True)
+    print(f"DONE. This run: all {total_records:,}, infusion {total_in_scope:,}", flush=True)
     print(f"Manifest: {MANIFEST}", flush=True)
 
 
