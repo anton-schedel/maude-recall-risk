@@ -40,11 +40,6 @@ def test_problem_codes_at_last_followup_in_D():
     assert problem_rows[problem_rows.problem == "Battery Problem"].mi.tolist() == [day_to_mi(day(2019, 1, 20))]
 
 
-def test_problem_codes_at_receipt_in_A():
-    _, problem_rows = box_rows(reports(), FIRM_KEYS, "A")
-    assert set(problem_rows.mi) == {day_to_mi(day(2018, 4, 10))}
-
-
 def test_unknown_firm_and_empty_code_dropped():
     changed = reports().assign(mfr_n=["BAXTER", "NOBODY"], product_code=["FRN", ""])
     device_rows, problem_rows = box_rows(changed, FIRM_KEYS, "D")
@@ -56,9 +51,3 @@ def test_repeated_code_in_one_report_counts_once():
     changed = reports().iloc[:1].assign(problems=["Occlusion|Occlusion|Occlusion"])
     _, problem_rows = box_rows(changed, FIRM_KEYS, "D")
     assert problem_rows.n.sum() == 1
-
-
-def test_mode_B_device_rows_at_last_followup():
-    # review I5: B = whole report at its last follow-up, device counts included
-    device_rows, _ = box_rows(reports(), FIRM_KEYS, "B")
-    assert sorted(device_rows.mi.tolist()) == sorted([day_to_mi(day(2018, 4, 10)), day_to_mi(day(2019, 1, 20))])

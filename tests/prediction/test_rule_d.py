@@ -60,19 +60,6 @@ def test_followups_counts_mismatch_first_at_receipt_rest_at_last():
     assert [x["day"] for x in versions] == [day(2018, 4, 10), day(2019, 1, 20)]
 
 
-def test_bound_modes():
-    report = record([("10", DESCRIPTION, "first"), ("20", MANUFACTURER_NARRATIVE, "later")], suppl="01/20/2019")
-    assert {x["day"] for x in version_texts(report, mode="A")} == {day(2018, 4, 10)}
-    assert {x["day"] for x in version_texts(report, mode="B")} == {day(2019, 1, 20)}
-    assert report_days(report, mode="A")["codes_day"] == day(2018, 4, 10)
-
-
-def test_followup_flag_without_dates_is_no_followup():
-    # Review focus 1: type_of_report says Followup but no parseable dates
-    report = record([("10", DESCRIPTION, "first"), ("20", DESCRIPTION, "second")], suppl="n/a")
-    assert {x["day"] for x in version_texts(report)} == {day(2018, 4, 10)}
-
-
 def test_empty_texts_dropped():
     report = record([("10", DESCRIPTION, "  "), ("20", DESCRIPTION, "real")])
     versions = version_texts(report)

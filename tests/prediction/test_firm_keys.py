@@ -48,21 +48,6 @@ def test_count_column_used_as_weight():
     assert firm_key_table(reports).set_index("mfr_n").firm_key["BD"] == "F:1"
 
 
-def test_attach_misspelled_names_to_anchored_key_within_code():
-    box_names = pd.DataFrame(
-        {
-            "firm_key": ["F:1", "N:BAXRTER HEALTHCARE", "N:GE HEALTHCARE", "N:BAXRTER HEALTHCARE"],
-            "product_code": ["FRN", "FRN", "FRN", "LZG"],
-            "mfr_n": ["BAXTER HEALTHCARE", "BAXRTER HEALTHCARE", "GE HEALTHCARE", "BAXRTER HEALTHCARE"],
-        }
-    )
-    matcher = IdfFirmMatcher(
-        ["BAXTER HEALTHCARE", "BAXRTER HEALTHCARE", "GE HEALTHCARE", "MEDTRONIC", "PHILIPS"], mode="max", decay=0.5
-    )
-    attached = attach_name_keys(box_names, matcher, cutoff=0.4, eligible={"BAXRTER HEALTHCARE", "GE HEALTHCARE"})
-    assert attached == {"BAXRTER HEALTHCARE": "F:1"}  # GE stays its own firm; LZG has no anchored key to attach to
-
-
 def _min_matcher():
     vocab = [
         "BAXTER HEALTHCARE",

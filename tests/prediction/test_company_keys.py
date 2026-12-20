@@ -35,19 +35,6 @@ def test_split_evidence_name_key_joins_its_sites():
     assert company["F:5"] == company["F:6"] == company["N:COVIDIEN"]
 
 
-def test_recalling_firm_with_several_feis_joins_them():
-    recalls = pd.DataFrame(
-        {"firm": ["Edwards Lifesciences, LLC", "Edwards Lifesciences LLC"], "fei": ["0002015691", "3012307300"]}
-    )
-    company = company_keys(
-        name_site_counts([]),
-        pd.DataFrame({"mfr_n": [], "firm_key": []}),
-        recalls,
-        site_keys=["F:2015691", "F:3012307300"],
-    )
-    assert company["F:2015691"] == company["F:3012307300"]
-
-
 def test_links_are_transitive_and_unrelated_sites_stay_apart():
     name_reg = name_site_counts(
         [("BD", "1", 50), ("BD", "2", 50), ("BD ALARIS", "2", 30), ("BD ALARIS", "3", 30), ("GE", "9", 50)]

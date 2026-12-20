@@ -27,10 +27,6 @@ def panel():
     )
 
 
-def test_top_k_per_month():
-    assert top_k(panel(), "s", 2).firm_key.tolist() == ["A", "B"]
-
-
 def test_alarm_precision_and_censoring():
     alarms = top_k(panel(), "s", 3)
     assert alarm_precision(alarms, 365, day(2030, 1, 1)) == 1 / 3

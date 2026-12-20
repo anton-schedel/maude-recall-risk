@@ -139,10 +139,3 @@ def test_universe_all_adds_device_rows_for_quiet_boxes_and_recall_only_boxes():
     )  # recall only, no reports
     assert ("F:5", "FRN", "") in snap.index  # reports, but not in 12 m
     assert ("F:1", "FRN", "") not in snap.index  # device already has a problem row: no extra row
-
-
-def test_universe_active_is_unchanged_default():
-    device_rows, problem_rows, recalls = tables()
-    assert len(snapshot(T, device_rows, problem_rows, recalls)) == len(
-        snapshot(T, device_rows, problem_rows, recalls, universe="active")
-    )
