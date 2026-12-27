@@ -374,15 +374,21 @@ reading, not ground truth: the human gold labels decide which reader is right.
   earliest confirmed warning, 2 = Class I recalls, 3 = rest). Batch q1 (8,900 pairs, $62.31): all 3,944 priority-1 pairs,
   Opus same 147 (3.7%); 4,956 Class I pairs, Opus same 474 (9.6%). The rest runs through the `claude` CLI on the author's
   subscription from the end of the queue (`opus_t1t3_cli.jsonl`, started 2026-11-22; about 39 pairs a minute).
-  State 2026-12-13: 51,451 answers, about 37,500 pairs left; paused, restarted only when the
-  subscription allowance allows. One block: `.venv/bin/python scripts/linking/16_opus_adjudicate.py cli 5000 4` (5,000
+  Batch q2 (2026-12-26, 7,000 pairs from the front of the queue, all priority 2 = Class I, $49.97): Opus same 666
+  (9.5%), one answer unparsed. State 2026-12-27: CLI 70,453 answers (4,336 Opus same), 11,476 of the 97,829 queued
+  pairs left (all Class I); paused, restarted only when the subscription allowance allows. One block: `.venv/bin/python scripts/linking/16_opus_adjudicate.py cli 5000 4` (5,000
   pairs, 4 workers, resumable; the last output line reports asked / failures). Stop: end the `16_opus_adjudicate.py cli`
   process and check that no `claude -p` process is left.
 - **Recall-level numbers with the tie-break, all lead-time pairs read** (13,262 of 101,830 one-judge-same prompts read,
   811 Opus same): recalls with a warning 4,177 -> 4,237 (49.3%); earliest warning per recall, median 14.1 -> 14.3 months
   (117 recalls move earlier, median 1.5 months); >= 6 months 67.8 -> 67.9%, >= 12 months 54.5 -> 54.6%. These no longer
   change with the remaining pairs; only pair and report counts do (258,183 -> 259,026 pairs so far).
-- Not run: core_t4 (its judge run finished on 2026-12-12, see below). API spent so far $132.61.
+- Not run yet: Opus on core_t4. Decided (author, 2026-12-27): start it after the T1-T3 queue is finished. Counted on
+  2026-12-27 with the same rule (exactly one judge same, no earlier recall named): 102,451 prompts (120,410 pairs with
+  twins); 3,581 of them sit on at least one of 1,164 recalls without a confirmed T4 pair and go first (about $26 at
+  the T1-T3 batch price), the other 98,870 only move lead times and counts (about $730, or about 30 hours on the
+  subscription). Needs a set option in `16_opus_adjudicate.py`, which reads only the T1-T3 files. API spent so far
+  $182.58.
 
 **core_t4** started 2026-10-22 19:58 UTC (tmux `judge_t4`), paused 2026-10-25 for GPU work and restarted the same day
 15:52 UTC; about 7,900 pairs/h, ETA early December.
