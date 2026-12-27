@@ -60,6 +60,13 @@ Run from the repo root: `.venv/bin/python -W ignore scripts/prediction/explorato
 | | 91_mixed_list.py | the list with devices outside MAUDE in it (number set by the probabilities), constant and dynamic, against the MAUDE-only lists | `bench/mixed_list.log` |
 | | 94_entry_list.py | **the report of the adopted design**: the list per entry (owner x product code) with the outside slots, dynamic and constant; reachable share, sides, hit rates by list position, Class I, the rule R1, the count per box next to it, list size curve, where the list works | `bench/entry_list.log` |
 | | 95_knowable.py | how many recalls were knowable in advance: the confirmed warnings of the judge run (linking study) next to the adopted list, per recall of 2017 + 2018, by side, root cause and report volume | `bench/knowable.log`, `bench/knowable_events.parquet` |
+| | 96_explain.py | the model as explainer (log sections 86 and 89): for every caught recall a language model names the problems in the reports of the listed entry as visible on the list date (texts R up to 40 reports, H with earlier recalls, T device type only, M memory probe, W up to 400 reports in two stages); a second model compares each statement with FDA's recall reason, next to FDA's problem codes, the last recall and a chance text; steps `inputs`, `write`, `judge`, `report`, `sample` (pairs for labelling by hand); Morpheus | `bench/explain.log`, `bench/explain_events.parquet`, `bench/explain_texts__<writer>.jsonl`, `bench/explain_judged__<writer>__by_<judge>.jsonl` |
+| | 97_rank_problems.py | ranking the problems that 96 finds, by properties known on the list date (log section 90): learned on 2017, tested on 2018; no better than the choice of the language model |
+| | 98_tune_ranker.py | tunes the reranker and the embeddings on the verdicts of the linking judges, recalls before 2017 (log section 91); needs a GPU |
+| | 99_test_ranker.py | test of 98 on the recalls of 2018: gain over the language model not above zero (log section 91) |
+| | 100_reason_model.py | reasons of earlier recalls as candidates for the reason of the next one, and their labels (log section 92) |
+| | 101_test_reason.py | the reason model on 2017 and 2018, cross-validated: share of recalls matched by 1 to 10 reasons against simple rules (log section 92) |
+| | 102_screen_reports.py | embeddings screen every report of the 36 months before the list date, the language model reads until a batch names nothing new (log section 92, step 5); needs a GPU; no result yet |
 | | 92_owner_entries.py | the adopted list entry (2026-12-14): one entry per owner x product code, second copies of a listed device give their slot to the next device; against the list by boxes, with the rule R1 built the same way | `bench/owner_entries.log` |
 | | owners.py | owner of every box (registration number first, name last; listings of 2013 and 2026) and, per list year, which boxes are one list entry (same report registration number; same owner and like names; same owner in 2013 and today, or the site closed since; researched take-overs and sales with their year; a proven separation blocks every other evidence; log section 85) | `bench/box_owner.parquet`, `bench/box_first_report.parquet`, `bench/box_entries_<year>.parquet`, `bench/box_entries_open_<year>.csv` |
 | | 93_owner_pairs_llm.py | a model (Claude Opus 5.5) judges pairs under one owner with unlike names: one company on the list date or bought later, with controls; the web research on them is the hand-kept table `bench/owner_pairs_research.csv` (source per row) | `bench/owner_pairs_llm.csv` |
@@ -100,6 +107,13 @@ Against the list and count per site (dynamic, 2017 + 2018): +1.3 points are the 
 slots (interval above 0). S is ahead of the rule R1 with one entry per pair by +2.08 (dynamic) / +2.31 (constant) points
 on 2017 + 2018 and +4.75 / +4.44 in 2019, and catches 37.1% of the reachable no-history recalls against 19.9% (2019: 36.5%
 against 9.9%).
+
+Explanations (`96_explain.py`, log section 86, 2026-12-22; 1,203 caught recalls of 2017 + 2018, 2019 not opened): a text
+written from up to 40 reports of the listed device names the problem of the later recall for 29.9% (FDA's problem codes
+23.9%, the device type alone 16.0%, the text of another device 1.2%); 46.3% where the reports held a confirmed warning,
+80.5% where the text cites such a report. Reading up to 400 reports in two stages gives the same share (29.8%, log section
+89), although a statement of the batch lists names the problem for 52.1%: it is found and not chosen. The judge model is
+not validated by hand yet.
 
 Per box (site x product code, the second reading; model S, constant list of 2,000, MAUDE only, `88_list_report.py`):
 
